@@ -9,19 +9,28 @@ description: Test controls, navigation, forms and user-visible functionality.
 Test controls, navigation, forms and user-visible functionality. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: url, repo, build.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A user-reported symptom points at interaction: click/tap does nothing, button appears disabled when it should not be, form rejects valid input, navigation lands on the wrong route.
+- A new feature ships and its control surface needs a sweep before release.
+- Dead-click or repeated-click telemetry has flagged a component — pair with `ui-dead-click-detection`.
+
+Do **not** invoke when:
+- The symptom is purely visual, performance, or accessibility.
+- The action would submit payments, send messages, delete data, or trigger any irreversible side effect without the explicit `allow_irreversible` scope flag.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Route and selector(s) for the control surface under test.
+- Expected outcome stated in observable terms ("after submit, URL should contain `/success` and server should return 200").
+- Credentials for a non-privileged synthetic account if auth is required.
+- List of irreversible actions to skip (defaults: payment, purchase, send message, delete, publish).
 
 ## Workflow
-Verify links, buttons, forms, validation, disabled states, navigation and outcomes. Do not submit sensitive or irreversible forms. Record expected vs actual behaviour and reproducibility.
+1. Enumerate the actionable elements on the target route: links, buttons, form controls, menu items.
+2. For each, note disabled state and preconditions. Skip anything flagged irreversible.
+3. Execute in order: hover → focus → activate (Enter/Space/click). Record for each: observable outcome, network calls made, URL change, DOM state change, console errors.
+4. Compare observed vs expected. If no expectation was supplied, mark `INCONCLUSIVE` and record what was observed — do not invent an expectation after the fact.
+5. For forms: test valid, invalid, boundary, and empty submissions. Submit only against staging or synthetic data.
+6. Produce findings with reproduction steps that another agent or human can replay unchanged.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

@@ -9,19 +9,28 @@ description: Assess lab and field performance evidence.
 Assess lab and field performance evidence. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: url, repo, staging.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A measured regression: Core Web Vitals in field data crossed a budget; a route feels "slow" with evidence.
+- Pre-release gate on a performance-sensitive route (landing, checkout, dashboard first paint).
+- A heavy change landed: new vendor script, image asset, font, framework upgrade.
+
+Do **not** invoke when:
+- Only one user reported slowness and no telemetry supports it — ask for a reproduction or a field metric first.
+- The target is not user-facing rendered HTML (API, batch job).
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Route(s) under test.
+- Budgets if any (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 by default when unspecified).
+- Lab network/CPU profile (defaults: simulated 4G, 4x CPU slowdown for mid-range mobile).
+- Field data source if available (CrUX, RUM provider).
 
 ## Workflow
-Measure LCP, INP, CLS and supporting metrics only when available. Distinguish synthetic lab tests from field data. Use CrUX only for aggregated eligible Chrome field performance; never present it as interaction analytics.
+1. State the data type up front: **lab** (Lighthouse/WebPageTest synthetic run) vs **field** (CrUX/RUM aggregated real users). Never mix them in one metric statement.
+2. Run 3 synthetic passes minimum; report the median, not the best run.
+3. Core Web Vitals: LCP, INP, CLS. Supporting: TTFB, FCP, TBT, resource breakdown.
+4. For each metric that breaches budget: name the responsible layer (server response, render-blocking resource, long task, layout shift source, slow interaction handler). Attach evidence (trace span, waterfall, element, stack).
+5. For field data: state sample size, device/connection mix, and whether the route meets CrUX eligibility. If not eligible, say so instead of omitting.
+6. Do not present CrUX as click or session analytics — it is aggregated performance only.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

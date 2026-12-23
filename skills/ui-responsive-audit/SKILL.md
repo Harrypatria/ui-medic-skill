@@ -9,19 +9,27 @@ description: Validate responsive behaviour across viewport and input modes.
 Validate responsive behaviour across viewport and input modes. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: url, repo, build.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- The product supports multiple form factors and a layout change has landed.
+- A user reports a defect that reproduces only on a specific viewport or orientation.
+- New breakpoints or a container-query refactor shipped.
+
+Do **not** invoke when:
+- The product is explicitly desktop-only or kiosk-only and the viewport is fixed.
+- The responsive defect is already localised to a single component — route to `ui-visual-audit` on that component.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Supported breakpoints (ask if unstated; default: 360, 768, 1024, 1440).
+- List of routes to sweep.
+- Orientation matrix (portrait, landscape) where mobile is in scope.
+- Any explicit unsupported device set (e.g., "no IE, no browsers below 2% share").
 
 ## Workflow
-Test configured mobile/tablet/desktop widths, portrait/landscape where relevant, overflow, wrapping, sticky regions, navigation, touch targets, tables, dialogs and safe areas. Distinguish responsive defects from unsupported device assumptions.
+1. For each (route × viewport × orientation) cell, capture a screenshot in a known idle state.
+2. Check per cell: horizontal overflow, text wrapping and truncation, sticky header/footer behaviour, nav collapse, touch target size (≥ 44×44 CSS px on touch viewports), table reflow, dialog sizing, safe-area insets on notched devices.
+3. Classify each defect: **responsive bug** (our layout fails on supported viewport) vs **unsupported device** (viewport outside stated support — note, do not file).
+4. Cross-reference `ui-design-governance` tokens: a breakpoint-specific defect that is actually a token/density choice goes to that skill instead.
+5. Record findings with viewport, orientation, DPR, and whether the cell was in the stated support matrix.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

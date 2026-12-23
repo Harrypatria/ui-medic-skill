@@ -7,6 +7,22 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 3 applied
+
+Rewrote the 6 audit subskills:
+`ui-visual-audit`, `ui-functional-audit`, `ui-accessibility-audit`,
+`ui-performance-audit`, `ui-responsive-audit`, `ui-design-governance`.
+
+Each now has: concrete trigger clause, explicit anti-triggers, scoped
+Inputs, and a numbered Workflow that references real artefacts
+(screenshots, axe-core rules, CrUX eligibility, token inventory,
+viewport matrix) rather than generic steps. `ui-performance-audit`
+now explicitly separates lab vs field data in every metric statement.
+`ui-functional-audit` now defaults to a blocked-irreversible-actions
+list unless scoped otherwise.
+
+F-001 status: 13 subskills remaining on stub.
+
 ## 2026-12-23 — Batch 2 applied
 
 Rewrote `When to invoke`, `Inputs`, `Workflow` for 5 subskills:

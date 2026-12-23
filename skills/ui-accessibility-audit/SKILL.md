@@ -9,19 +9,29 @@ description: Evaluate accessibility with automated and manual checks.
 Evaluate accessibility with automated and manual checks. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: url, repo, build.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- WCAG conformance is an explicit acceptance criterion (procurement, public-sector, regulated industries).
+- Keyboard-only or screen-reader use is listed in critical journeys.
+- A new interactive component is introduced (custom select, modal, tabs, carousel).
+
+Do **not** invoke when:
+- The target is a pure backend, API, or non-UI surface.
+- The user asks for a general "fix the UI" sweep with no a11y scope — note that a11y was not in scope rather than skip silently.
+
+State the target: WCAG 2.1 AA by default; raise to 2.2 AA or AAA only when the user asks.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Route and the critical journey through it.
+- Target standard (default: WCAG 2.1 AA).
+- Access to a headless browser with axe-core/pa11y for the automated layer.
 
 ## Workflow
-Inspect semantic HTML, names/roles/values, labels, headings, landmarks, keyboard, focus, contrast, zoom/reflow, errors, live regions and reduced motion. Use axe-core if available. Automated scans do not prove conformance.
+1. Run the automated layer first (axe-core or equivalent). Record raw rule hits; do not treat zero as "accessible".
+2. Manual keyboard sweep of the critical journey: Tab order, visible focus at every stop, no keyboard trap, Esc behaviour on dialogs, Enter/Space on buttons, arrow keys on composite widgets.
+3. Semantic check: headings form an outline, landmarks present once, form controls have programmatic labels, errors are associated and announced.
+4. Visual check: contrast at every text/control, focus indicator contrast, 200% zoom, 400% reflow, reduced-motion respected.
+5. Screen-reader spot-check on one critical journey (NVDA/VoiceOver) if available. Record the announcement, not the intention.
+6. For each finding: WCAG SC reference, severity, remediation, and whether it blocks the critical journey (blocks → P0/P1).
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

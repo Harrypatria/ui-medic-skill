@@ -9,19 +9,27 @@ description: Define and enforce product design system coherence.
 Define and enforce product design system coherence. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: greenfield, repo, url.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A design system exists or is being bootstrapped and visual drift is accumulating across routes.
+- A rebrand, theme swap, or dark-mode rollout needs a token inventory first.
+- Repeated findings from `ui-visual-audit` and `ui-responsive-audit` point at the same inconsistencies (same colour used 14 ways, 7 button variants) — promote the fix from component patches to token work.
+
+Do **not** invoke when:
+- A single component is wrong and is not reused elsewhere — fix locally, not through governance.
+- The team has no token layer and no mandate to build one — recommend one and stop.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Repository access (tokens file, theme config, component library).
+- Design references (Figma styles/variables) where available.
+- Live routes to sample for actual usage frequency.
 
 ## Workflow
-Inventory tokens/components, identify drift, propose semantic tokens and usage rules. Preserve brand and domain requirements. Include focus, hover, active, disabled, error, loading and reduced-motion states.
+1. Inventory raw values in the codebase: colours, type scale, spacing scale, radii, shadows, motion durations, z-indices. Count occurrences and group near-duplicates (e.g., `#2E7DF5`, `#2F7DF5`, `#2D7DF5`).
+2. Inventory components: button variants, input states, dialog shapes. Flag variants that differ only in one property.
+3. Propose a semantic token layer (`color.surface.primary`, `space.inline.sm`, `radius.control`) and map raw values into it. Preserve brand and domain requirements explicitly — do not flatten brand colours into a generic palette.
+4. For every interactive element, require all states defined: default, hover, focus, active, disabled, error, loading, reduced-motion fallback. Missing states are findings.
+5. Deliver a migration plan: which raw values collapse into which tokens, in what order, and which routes get the fix first. Do not require a full rewrite when a staged rollout works.
+6. Record tradeoffs: a rejected consolidation (e.g., two near-identical blues kept apart because one is brand and one is state) is documented, not silently kept.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

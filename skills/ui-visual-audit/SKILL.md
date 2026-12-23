@@ -9,19 +9,27 @@ description: Inspect visual hierarchy, layout, typography and visual consistency
 Inspect visual hierarchy, layout, typography and visual consistency. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: url, repo, build.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- The task describes a visual defect ("looks broken", "off", "wrong", "misaligned") and a route or screenshot is available.
+- A build or deploy just landed and a visual regression sweep is needed before release.
+- A design reference (Figma frame, mock, brand guideline) exists and the shipped UI needs to be checked against it.
+
+Do **not** invoke when:
+- The symptom is functional (click does nothing, form errors) — route to `ui-functional-audit`.
+- Only text/perf/a11y is in scope.
+- No rendered output is accessible (pre-build repo only) — route to `ui-design-governance` instead.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Target route(s) at specified viewport(s). If references exist, matching frames.
+- Baseline screenshots if a regression check is requested; otherwise none required.
+- Design tokens or style guide where available (consistency checks).
 
 ## Workflow
-Capture comparable screenshots where possible. Inspect alignment, spacing, density, typography, contrast, hierarchy, component consistency, overlays and clipping. Compare supplied references. Avoid subjective findings without user-impact rationale.
+1. Capture screenshots at each requested viewport in a known, stable state (no animations mid-flight, no transient toasts).
+2. Compare against reference where one exists; otherwise compare across viewports, states, and routes for internal consistency.
+3. Check each of: alignment, spacing rhythm, density, type scale, contrast, visual hierarchy, component variant consistency, overlay/modal stacking, clipping and overflow.
+4. Record every finding with: route, viewport, state, user_impact (what the user sees wrong and why it matters), evidence (screenshot path or coordinates). Subjective taste notes without user impact are discarded.
+5. If a reference comparison is diff-based, store both images and the diff image; do not describe a visual delta in prose only.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.
