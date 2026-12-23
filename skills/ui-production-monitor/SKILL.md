@@ -9,19 +9,29 @@ description: Inspect authorised production errors and reliability telemetry.
 Inspect authorised production errors and reliability telemetry. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: production.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A deploy just landed and a short-window error watch is needed.
+- A user report references a production-only symptom and the exception log is the fastest path to a reproduction.
+- A `ui-telemetry-correlation` join needs the server-side exception stream.
+
+Do **not** invoke when:
+- Only staging/dev data is needed (use the local trace).
+- No read-only access is granted — do not request write access.
+- Source maps are not uploaded for the release and the stack is unusable — flag the gap and route to the ops workflow first.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Read-only credentials for the monitor (Sentry/Datadog/OTel backend).
+- Release identifier and time window (default: last 1h on a fresh deploy; 24h otherwise).
+- Routes or features in scope.
+- Masking rules on the provider.
 
 ## Workflow
-Use read-only Sentry/log/OTel integrations. Summarise exception groups, affected releases, routes, frequency and time range. Preserve source coverage and sampling caveats. Avoid exporting personal data.
+1. Query exception groups within the window and scope. For each group record: title, release, routes, affected users, events, first_seen, last_seen.
+2. Rank by (users affected × frequency). Ignore groups below a noise floor the provider defines; state the floor.
+3. For each ranked group, check: is there a source map resolving the stack? If not, say so — unresolved stacks are near-useless.
+4. Mask any PII the provider surfaces. Do not export raw user records. Keep aggregate counts and redacted exemplars.
+5. State source coverage: what % of frontend sessions, what % of backend requests, feed into this view. A group that looks small may be large in a 10%-sampled source.
+6. Hand confirmed groups to `ui-root-cause` with reproduction hints (route, user agent, release).
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

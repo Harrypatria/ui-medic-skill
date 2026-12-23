@@ -9,19 +9,34 @@ description: Measure UI Medic skill quality and detection performance.
 Measure UI Medic skill quality and detection performance. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: benchmark.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A change to UI Medic itself (a skill rewrite, a schema change, a new sub-skill) needs to prove it did not regress detection quality.
+- A quarterly or release-gated benchmark is scheduled.
+- A dispute over a finding's correctness needs adjudication against a labelled set.
+
+Do **not** invoke when:
+- There is no labelled defect/clean-control set — build one first or declare the benchmark unavailable.
+- The target changed since the last benchmark but the test set did not — refresh the set before scoring.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Labelled test set: known defects with ground-truth severity and root cause, plus clean controls (routes/components with no defect).
+- A held-out subset that is never used for tuning.
+- Baseline results from the previous benchmark run.
+- The UI Medic version under test.
 
 ## Workflow
-Use labelled defect and clean-control sets. Measure precision, recall, severity/root-cause accuracy, reproduction reliability, fix acceptance, regression and unsupported-claim rate. Keep held-out cases.
+1. For each labelled case, run UI Medic end-to-end and capture: findings produced, severity assigned, root cause named, reproduction steps.
+2. Score on seven axes:
+   - **precision** = true_positives / (true_positives + false_positives)
+   - **recall** = true_positives / (true_positives + false_negatives)
+   - **severity_accuracy** = cases with correct P-grade / total
+   - **root_cause_accuracy** = cases with correct named cause / total
+   - **reproduction_reliability** = % of reproductions that replay successfully by a human
+   - **fix_acceptance** (if `ui-autofix` ran) = % of proposed fixes a human reviewer approves
+   - **unsupported_claim_rate** = findings with no linked evidence / total findings
+3. Keep the held-out subset sealed until after tuning. Report its scores separately from the tuning set.
+4. Compare to previous baseline. A drop on any axis is a regression; list the regressed cases.
+5. State the labelling source and inter-rater agreement on the test set. Low-agreement labels weaken every score built on them.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

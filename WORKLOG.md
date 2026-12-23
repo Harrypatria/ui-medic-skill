@@ -7,6 +7,24 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 5 applied + README badges
+
+Rewrote the 7 remaining subskills:
+`ui-network-inspector`, `ui-state-validator`, `ui-slop-detector`,
+`ui-severity-engine`, `ui-production-monitor`, `ui-production-impact`,
+`ui-quality-benchmark`.
+
+**F-001 closed.** `grep "Use for:" skills/*/SKILL.md` returns zero.
+All 25 subskills now carry concrete triggers, anti-triggers,
+scoped inputs, and schema-anchored workflows.
+
+Also refactored `README.md`: added CI/Skills/Publish Actions badges
+(targeted at Harrypatria/ui-medic-skill; workflows not yet created,
+badges will show "no status" until stage 09 adds them), plus static
+Python/Agent Skills/License/Harnesses shields. Dropped npm badges —
+there is no published npm package for this repo yet; those would
+render as broken.
+
 ## 2026-12-23 — Batch 4 applied
 
 Rewrote the 6 behaviour/telemetry subskills:

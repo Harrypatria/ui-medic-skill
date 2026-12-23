@@ -9,19 +9,30 @@ description: Estimate production impact of verified defects.
 Estimate production impact of verified defects. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: production.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A confirmed defect needs a business-impact estimate before prioritisation (which one to fix first).
+- A stakeholder question is "how much does this cost us" and the inputs exist.
+- `ui-severity-engine` has graded P0/P1 and a size-of-impact number is needed for the fix plan.
+
+Do **not** invoke when:
+- Defect is unconfirmed — impact is premature.
+- Sampling on the source is unknown — impact cannot be extrapolated honestly.
+- The claim would require data the team does not have (revenue, LTV) and no proxy is agreed.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Confirmed finding with route and reproduction.
+- Source definitions: what does the provider count as an "affected session" vs "affected user"? They are not interchangeable.
+- Sampling rate, observation window, denominator for the route.
+- Business mapping if available: conversion rate, revenue per completed task. If absent, stop at event-level metrics.
 
 ## Workflow
-Use affected sessions/users only where source supports definitions, event counts, route reach, task criticality, duration and business mapping. State uncertainty and denominator. Avoid extrapolation from biased samples.
+1. Pull affected_sessions and affected_users for the defect, using source-native definitions. Never redefine them.
+2. State the denominator: affected_X / total_X_in_window. Attach a 95% confidence interval.
+3. Translate to task impact only when the task is defined: "4.2% of checkout sessions in the last 7 days failed to reach confirmation" ≠ "4.2% revenue loss".
+4. If business mapping exists, apply it cleanly: expected_loss = affected_completions × avg_revenue_per_completion, with the same confidence interval propagated.
+5. If mapping does not exist, stop at event-level and say so. Do not invent revenue numbers.
+6. Flag selection bias: a sample drawn from the error stream over-represents the defect; use route-level denominators from a representative source.
+7. Hand the impact number to `ui-severity-engine` only as an input — severity is not auto-raised from impact alone.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

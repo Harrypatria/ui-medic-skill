@@ -1,4 +1,13 @@
 # UI Medic
+
+[![CI](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/ci.yml)
+[![Skills](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/validate-skills.yml)
+[![Publish](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/publish.yml/badge.svg)](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/publish.yml)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Open%20Standard-8A2BE2?style=flat-square)](https://agentskills.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
+[![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot%20·%20Antigravity%20·%20Hermes%20·%20Kimi%20·%20Muse-0EA5E9?style=flat-square)](SKILL.md)
+
 ### Your AI Application Doctor — from vibe-coded prototype to production web application
 
 **Find what's broken. Understand why. Fix it. Prove it works.**

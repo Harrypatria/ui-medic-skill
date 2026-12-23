@@ -9,19 +9,27 @@ description: Model and test component and application state transitions.
 Model and test component and application state transitions. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: build, repo, url.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A component or flow has non-trivial state (loading, empty, error, retry, optimistic, offline) and one or more states look stuck, impossible, or missing.
+- A new async operation ships (form submit, data fetch, upload) and its state machine needs a sweep.
+- Users report "I don't know what happened" — an ambiguous state is the likely cause.
+
+Do **not** invoke when:
+- The component is stateless (pure display) — nothing to validate.
+- The state is server-owned and no client state exists.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Target component or flow.
+- The expected state set and transitions, written down. If unwritten, derive it first and confirm before testing.
+- Trigger list: user actions, server responses, timers, network events.
 
 ## Workflow
-Define states and valid transitions for controls and flows. Test loading, empty, success, validation, error, retry, offline, disabled, permission denied and concurrency as relevant. Detect stuck, impossible and missing transitions.
+1. Enumerate states: `idle`, `loading`, `empty`, `success`, `partial`, `validation_error`, `server_error`, `retry`, `offline`, `disabled`, `permission_denied`, `concurrent_edit`. Mark which apply to this flow.
+2. Enumerate transitions: for each state, which triggers can leave it, and to which target state.
+3. Test each transition. Record: trigger, expected target, observed target, visible feedback during transition.
+4. Flag: **stuck** (state never leaves despite trigger), **impossible** (transition fires but target is invalid), **missing** (a trigger has no defined handler), **ambiguous** (same visible output across different states).
+5. Concurrency: fire two triggers in quick succession; confirm the resolver (latest-wins, first-wins, serialise). An undefined resolver is a finding.
+6. Offline/retry: force network loss mid-transition. Confirm the flow either recovers or lands in a named `offline` state with user-visible explanation.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

@@ -9,19 +9,27 @@ description: Inspect network requests and dependency failures.
 Inspect network requests and dependency failures. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: url, repo, staging.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A request fails and the UI shows no feedback or wrong feedback (silent 500, 401 that looks like success, aborted request).
+- CORS, CSP, mixed-content or third-party loader is suspected.
+- A performance finding points at the network layer (slow waterfall, blocking resource).
+
+Do **not** invoke when:
+- The problem is entirely client-side (state, render) — the network is clean.
+- No HAR, no browser trace, no backend log is accessible; nothing to inspect.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Route and the interaction that triggers the requests.
+- Access to DevTools, HAR capture, or server access logs.
+- Allowed headers/payloads to surface (default: mask authorization, cookies, request/response bodies with PII).
 
 ## Workflow
-Capture request method, route, status, timing, resource type and safe correlation metadata. Mask headers, tokens, cookies and payloads. Diagnose CORS, CSP, timeouts, 4xx/5xx and third-party failures without claiming backend cause prematurely.
+1. Capture the request(s) for the interaction. Record for each: method, URL, status, timing phases (DNS, connect, TTFB, download), size, resource type, initiator.
+2. Mask by default: `Authorization`, `Cookie`, `Set-Cookie`, tokens in URL or payload, any field matching PII patterns. Note what was masked.
+3. Classify failure mode: network error (DNS, connect, TLS), CORS pre-flight failure, CSP block, 4xx (client), 5xx (server), timeout, third-party loader failure.
+4. Do not claim backend cause from a 5xx alone; it could be a gateway, upstream, or our server. Attach the trace_id if present and hand to `ui-telemetry-correlation`.
+5. For CORS: state the exact mismatched header (origin, method, headers list, credentials). Remediation sits on the server, not the client.
+6. Output a timeline the next skill can join on by `correlation_id` or `request_id`.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

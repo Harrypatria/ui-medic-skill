@@ -9,19 +9,31 @@ description: Prioritise defects consistently.
 Prioritise defects consistently. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: all.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke on every finding, before it reaches the quality report. This is the only skill authorised to set `severity` in `schemas/finding.schema.json`.
+
+Do **not** invoke when:
+- The finding is still a `candidate` without confirmation — severity is premature.
+- The scoring would be guessed without the required inputs (criticality, scope, frequency). Fetch inputs first.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Finding JSON with symptom and reproduction.
+- Critical-journey list for the product (which routes/actions are revenue, safety, or trust-critical).
+- Scope estimate: % of users or sessions affected (from `ui-session-intelligence` or declared).
+- Frequency estimate: occurrences per affected session.
+- Workaround presence: can a user complete the task another way.
+- Data/security risk flag.
 
 ## Workflow
-Assign P0–P3 using criticality, user impact, scope, frequency, data/security risk and workaround. Record confidence separately. Explain rationale; do not inflate severity for visual preference.
+1. Score each input on a bounded scale: criticality (0–3), user_impact (0–3), scope (0–3), frequency (0–3), data_or_security_risk (0–3), workaround (-1 if easy, 0 none).
+2. Map to severity:
+   - **P0** — critical journey broken for a material cohort, OR data/security risk, OR no workaround.
+   - **P1** — critical journey degraded; or non-critical journey broken for a large cohort.
+   - **P2** — non-critical path affected; workaround exists; narrow scope.
+   - **P3** — cosmetic or edge-case; no measurable task impact.
+3. Record `confidence` separately (0–1). Low-confidence inputs (unverified scope, guessed frequency) must not bump severity up; mark the uncertainty and keep severity at the floor the evidence supports.
+4. Never raise severity for taste. "Ugly button" is not P1 unless it breaks the journey.
+5. Never lower severity to ease a schedule. Severity reflects impact, not willingness to fix.
+6. Attach the rationale: one sentence per input score, so a reviewer can disagree with the inputs, not the output.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.
