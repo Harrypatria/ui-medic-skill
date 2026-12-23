@@ -7,6 +7,60 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 21 applied (high-fidelity demo + Nature-style annotations)
+
+Replaced the previous demo with a high-fidelity before/after and
+rewrote the annotator in a Nature / Springer visual language.
+
+- BEFORE: AI-studio aesthetic (purple gradients, emoji KPIs,
+  Comic-Sans fallback, gradient hero, pill CTAs, placeholder-only
+  inputs). 126 lines of React.
+- AFTER: shadcn/ui token system (Inter font, neutral slate palette,
+  light cards with 1 px borders, tabular-nums for numbers, SVG
+  icons via a tiny Icon component, collapsible sidebar, breadcrumbs,
+  accessible SVG donut with centre label). 272 lines.
+- Both pages share the same data model and the same URL endpoints;
+  only the fixes differ.
+
+Real findings pipeline:
+- Ran `python scripts/url_scan.py` against the BEFORE: 7 findings
+  (3 actionable HTML hygiene + 4 constant http.server headers).
+- Produced `demos/analytics-dashboard/findings-before.json`:
+  10 behavioural findings against `schemas/finding.schema.json`,
+  each with subskills listed as structured evidence entries,
+  user_impact, recommended_fix, verification.status=NOT_RUN.
+- The AFTER rebuild is derived from that findings file - every
+  fix traces back to a recorded finding.
+
+/playwright-skill capture:
+- 6 screenshots (desktop + mobile x idle + submitted). BEFORE
+  mobile renders at 1230 x 2522 on a 390 x 844 viewport
+  (overflow); AFTER mobile renders cleanly at 402 x 1590.
+- BEFORE desktop idle (414,814 bytes) and submitted (414,711
+  bytes) differ by 0.03% - visual proof of the dead-click bug.
+
+Annotation rewrite (scripts/annotate_demo.py):
+- Thin 1 px #9ca3af orthogonal leader lines running into a right-
+  gutter list. No coloured arrows overlaid on the app.
+- 22 px circular markers (white fill, 2 px ring: red for BEFORE
+  defects, green for AFTER fixes) with a serif numeral.
+- Serif figure title, meta subtitle, bottom caption
+  ("Figure 1a. Pre-intervention baseline..."), methods micro-line.
+- Four composites: Figure 1a (BEFORE annotated), Figure 1b (AFTER
+  annotated), Figure 2 (mobile side-by-side), Figure 3 (submit
+  side-by-side).
+
+README comparison section rewritten with Figure numbering,
+methodology paragraph, Table 1 (findings-by-subskill), and
+reproduction steps.
+
+Verification:
+  python scripts/validate.py ->
+    subskills checked: 25
+    plugins checked:   8
+    all checks passed
+  em-dash / en-dash count in README: 0 / 0.
+
 ## 2026-12-23 — Batch 20 applied (production-shaped before/after demo)
 
 Replaced the superficial save-button demo with a production-shaped

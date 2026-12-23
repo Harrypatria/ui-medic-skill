@@ -1,0 +1,273 @@
+{
+  "target": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
+  "scanned_at": "2026-12-23T00:00:00Z",
+  "source": "ui-medic orchestrator, subskills enumerated in each finding",
+  "findings": [
+    {
+      "id": "UI-MEDIC-DEMO-001",
+      "title": "Document missing title, lang and viewport meta",
+      "category": "accessibility",
+      "severity": "P2",
+      "confidence": 0.99,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "No <title>, no html[lang], no viewport meta. Screen readers announce no page title; mobile browsers scale the layout to 1420 px.",
+      "route": "/analytics-dashboard/before/index.html",
+      "component": "document",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-accessibility-audit, ui-responsive-audit"
+        },
+        {
+          "kind": "scanner_ids",
+          "notes": "UI-URL-NO-TITLE, UI-URL-NO-LANG, UI-URL-NO-VIEWPORT"
+        }
+      ],
+      "impact": {
+        "user_impact": "Blind users have no page identity; mobile users get a horizontally scrolling page.",
+        "business_impact": "SEO and lighthouse scores penalised."
+      },
+      "recommended_fix": "Add <title>, lang=en, and viewport meta.",
+      "verification": {
+        "status": "NOT_RUN",
+        "tests": [
+          "ui-regression-test for lang/title/viewport presence"
+        ]
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-002",
+      "title": "Chrome-wide colour palette has WCAG AA contrast failures",
+      "category": "accessibility",
+      "severity": "P1",
+      "confidence": 0.95,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Body text uses low-contrast light-purple (#c7b9ff) on a deep purple gradient. Measured contrast ratio is below 4.5:1 in several regions.",
+      "component": "typography",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-accessibility-audit, ui-design-governance"
+        },
+        {
+          "kind": "notes",
+          "notes": "Also affects #c4b5fd nav links and input placeholder text."
+        }
+      ],
+      "impact": {
+        "user_impact": "Users with mild vision loss cannot read body copy and metric labels.",
+        "business_impact": "Legal exposure under WCAG-aligned standards."
+      },
+      "recommended_fix": "Replace gradient backdrop with a near-white surface; use a tokenised neutral palette with minimum 4.5:1 body contrast.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-003",
+      "title": "KPI tiles are decorative, not analytic",
+      "category": "content",
+      "severity": "P2",
+      "confidence": 0.9,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Tiles show bare percentages ('73%', '+12%', '5.0') with no reporting window, baseline, sample size, or data source. They render as aesthetic badges rather than measurements.",
+      "component": "section.kpis",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-slop-detector"
+        },
+        {
+          "kind": "notes",
+          "notes": "5.0 NPS is numerically impossible (NPS scale is -100 to +100). 73% engagement has no numerator/denominator."
+        }
+      ],
+      "impact": {
+        "user_impact": "Decision-makers cannot act on the number because its meaning is unclear."
+      },
+      "recommended_fix": "For each KPI: label with uppercase caption, show the value, add a delta vs prior 30 days with direction, note the sample size (for NPS).",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-004",
+      "title": "Hero occupies 40% of first viewport with zero data",
+      "category": "visual",
+      "severity": "P2",
+      "confidence": 0.9,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "A marketing-style hero with gradient title and 'Get Started \u00e2\u0153\u00a8' CTA sits above the data. Signed-in dashboard real estate is being spent on brand slogans.",
+      "component": ".hero",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-slop-detector, ui-visual-audit"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users scroll past the hero to reach data; cognitive load increases."
+      },
+      "recommended_fix": "Replace with a compact page title + subtitle naming the period and refresh cadence.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-005",
+      "title": "Three button styles compete for primacy",
+      "category": "design_system",
+      "severity": "P3",
+      "confidence": 0.9,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "A gradient pill, a glass pill, and a bare text link all claim to be actions, with no visual rule separating primary, secondary, and tertiary.",
+      "component": ".btns",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-design-governance"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users cannot predict which control is destructive or primary without reading each label."
+      },
+      "recommended_fix": "Reduce to a single primary (filled) + single secondary (outline) + ghost variant for destructive, driven by CSS tokens.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-006",
+      "title": "Icon-only navigation and form inputs lack accessible names",
+      "category": "accessibility",
+      "severity": "P1",
+      "confidence": 0.95,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Nav anchors are rendered without href; form inputs carry only a placeholder, no <label>. Screen readers announce 'edit' with no field context.",
+      "component": ".nav, .form",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-accessibility-audit, ui-functional-audit"
+        }
+      ],
+      "impact": {
+        "user_impact": "Screen-reader users and keyboard-only users cannot navigate or complete the form."
+      },
+      "recommended_fix": "Nav anchors need href + visible label; each input needs an explicit <label htmlFor>.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-007",
+      "title": "Fixed-width table forces horizontal overflow on mobile",
+      "category": "responsive",
+      "severity": "P2",
+      "confidence": 0.98,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Table is pinned at 860 px with white-space: nowrap on every cell. With no viewport meta, the mobile browser renders the page at 1420 px.",
+      "component": "table",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-responsive-audit"
+        },
+        {
+          "kind": "notes",
+          "notes": "Playwright capture at 390 px produces a 1420 px screenshot."
+        }
+      ],
+      "impact": {
+        "user_impact": "Mobile users must two-finger scroll to see Status column."
+      },
+      "recommended_fix": "Add viewport meta; wrap table in an overflow container; use a responsive grid for cards.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-008",
+      "title": "'Send invite' and 'Load more' are dead clicks",
+      "category": "behaviour",
+      "severity": "P1",
+      "confidence": 0.99,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Both buttons call a noop. No DOM mutation, no network request, no state change, no disabled, no spinner, no aria-live announcement.",
+      "component": ".btn-grad",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-dead-click-detection, ui-state-validator"
+        },
+        {
+          "kind": "notes",
+          "notes": "before-desktop-idle.png and before-desktop-submitted.png are byte-identical."
+        }
+      ],
+      "impact": {
+        "user_impact": "Users repeat the click, think the app is broken, abandon the flow."
+      },
+      "recommended_fix": "On click, validate the form, disable the button with aria-busy, show a sending state, then announce the result via aria-live=polite.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-009",
+      "title": "Spend column rounds in inconsistent units",
+      "category": "content",
+      "severity": "P2",
+      "confidence": 0.9,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Spend values mix '$1.3K', '$2K+', '$80', '$440'. No decimal alignment, no consistent precision, no right-alignment of numbers.",
+      "component": "table td:nth-child(3)",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-slop-detector, ui-visual-audit"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users cannot compare values by eye; the column stops being a ranking."
+      },
+      "recommended_fix": "Format every value with Intl.NumberFormat currency USD, two decimals, tabular-nums, right-aligned.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    },
+    {
+      "id": "UI-MEDIC-DEMO-010",
+      "title": "No empty/loading/error states on the form",
+      "category": "state",
+      "severity": "P2",
+      "confidence": 0.95,
+      "status": "open",
+      "evidence_type": "observed",
+      "summary": "Form has only one state: idle. No sending indicator, no success, no validation errors, no retry.",
+      "component": "form",
+      "evidence": [
+        {
+          "kind": "subskills",
+          "notes": "ui-state-validator, ui-friction-detection"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users do not learn whether the invite succeeded. If the backend fails, they re-submit."
+      },
+      "recommended_fix": "States: idle -> sending -> sent / error. Each with visible evidence and aria-live status.",
+      "verification": {
+        "status": "NOT_RUN"
+      }
+    }
+  ]
+}

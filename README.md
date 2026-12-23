@@ -41,40 +41,39 @@ git clone https://github.com/Harrypatria/ui-medic-skill
 
 ## Before vs After: what UI Medic catches
 
-Both pages are a small but production-shaped React analytics dashboard: a sidebar, a header with search and notifications, four KPI tiles, a donut chart, a top-customers table, and an "Invite teammate" form. The only differences are the fixes UI Medic subskills recommend. Playwright captures the real browser output; `url_scan.py` emits machine-readable findings.
+Methodology. A single analytics dashboard was built twice: a BEFORE page in the "AI-studio" visual vocabulary (gradient hero, emoji KPIs, Comic-Sans-friendly title, placeholder-only inputs) and an AFTER page rebuilt against shadcn/ui tokens after running UI Medic's subskills on the BEFORE. Findings are recorded against [`schemas/finding.schema.json`](schemas/finding.schema.json). Screenshots are produced by Playwright at 1280 x 900 (desktop) and 390 x 844 (mobile).
 
-### Annotated desktop - what each subskill flagged, and the fix
+### Figure 1. Pre and post, desktop
 
-<table>
-  <tr><td><img src="assets/demo/dashboard-before-annotated.png" alt="BEFORE: Prisma analytics desktop view with ten numbered markers pointing at findings. Panel on the right lists each subskill and the defect it detects."></td></tr>
-  <tr><td><img src="assets/demo/dashboard-after-annotated.png" alt="AFTER: Prisma analytics desktop view with ten green OK markers. Panel on the right lists each subskill and the fix it confirms."></td></tr>
-</table>
+<p><img src="assets/demo/dashboard-before-annotated.png" alt="Figure 1a. Pre-intervention baseline: AI-studio aesthetic dashboard with ten findings annotated using thin grey leader lines and numbered markers. Each marker links to the subskill that produced the finding."></p>
 
-### Responsive audit - mobile viewport (390 px)
+<p><img src="assets/demo/dashboard-after-annotated.png" alt="Figure 1b. Post-intervention rebuild in shadcn/ui style. Ten OK markers key to the same subskills, confirming each finding is resolved."></p>
 
-![Mobile side by side: BEFORE page renders at 1420 pixels wide and overflows; AFTER page collapses to a single column with a scrollable table.](assets/demo/dashboard-mobile-compare.png)
+### Figure 2. Responsive audit (mobile viewport)
 
-### Functional + state check - Send invite with empty fields
+<p><img src="assets/demo/dashboard-mobile-compare.png" alt="Figure 2. Mobile rendering comparison from ui-responsive-audit. BEFORE renders at 1230 pixels wide on a 390 pixel viewport due to a missing viewport meta and a fixed 860 pixel table. AFTER collapses the grid cleanly to 402 pixels."></p>
 
-![Submit side by side: BEFORE shows no change after clicking Send invite; AFTER shows inline aria-invalid error messages on each required field and an aria-live status region.](assets/demo/dashboard-submitted-compare.png)
+### Figure 3. Dead-click and state coverage
 
-### Metrics (machine-readable)
+<p><img src="assets/demo/dashboard-submitted-compare.png" alt="Figure 3. Effect of clicking Send invite with empty fields. BEFORE frame is byte-identical to the pre-click frame (dead click). AFTER renders aria-invalid error text under each empty field and announces the outcome via an aria-live polite region."></p>
 
-Static scan output is JSON that conforms to [`schemas/finding.schema.json`](schemas/finding.schema.json). The per-subskill column records whether the subskill's rule fires on the rendered page.
+### Table 1. Findings-by-subskill (machine-readable)
 
-| Subskill | Severity on BEFORE | On AFTER | What it flagged |
-|---|:---:|:---:|---|
-| `ui-accessibility-audit` | P2 | OK | no lang, no title, icon-only buttons, missing alt |
-| `ui-visual-audit` | P2 | OK | gradient hero drowns hierarchy, decorative photo |
-| `ui-slop-detector` | P2 | OK | bare percentages with no window, baseline, or n |
-| `ui-design-governance` | P3 | OK | 3 button styles, #c0c0c0 on white fails WCAG AA |
-| `ui-responsive-audit` | P2 | OK | no viewport meta; 860px table forces 1420px body |
-| `ui-functional-audit` | P2 | OK | dead "Load more", anchor-without-href "Cancel" |
-| `ui-dead-click-detection` | P1 | OK | Send invite produces no DOM/network/state change |
-| `ui-state-validator` | P2 | OK | no idle/sending/sent/error states on the form |
-| `ui-network-inspector` | P3 | OK | avatar src returns 404 silently |
-| `ui-friction-detection` | P2 | OK | search labelled by placeholder only, low contrast |
-| **Raw url_scan findings (actionable, excluding constant headers)** | **3** | **0** | title, viewport, lang missing on BEFORE |
+Findings JSON: [`demos/analytics-dashboard/findings-before.json`](demos/analytics-dashboard/findings-before.json) - 10 entries, each validated against `schemas/finding.schema.json`. Scanner output: [`assets/demo/before.scan.json`](assets/demo/before.scan.json), [`assets/demo/after.scan.json`](assets/demo/after.scan.json).
+
+| # | Subskill | Severity on BEFORE | On AFTER | Finding (single-line summary) |
+|---:|---|:---:|:---:|---|
+| 1 | `ui-accessibility-audit` | P2 | OK | Missing title / lang / viewport meta; icon-only buttons without labels |
+| 2 | `ui-accessibility-audit` | P1 | OK | Low-contrast text (#c7b9ff on dark purple) fails WCAG AA |
+| 3 | `ui-slop-detector` | P2 | OK | Bare percentage KPIs with no window, baseline, or sample size |
+| 4 | `ui-slop-detector` | P2 | OK | Marketing-style hero in an authenticated product view |
+| 5 | `ui-design-governance` | P3 | OK | Three competing button styles (gradient, glass, bare anchor) |
+| 6 | `ui-functional-audit` | P1 | OK | `<a>` without href; dead `Load more`; placeholder-only inputs |
+| 7 | `ui-responsive-audit` | P2 | OK | Fixed 860 px table + missing viewport meta forces 1230 px on mobile |
+| 8 | `ui-dead-click-detection` | P1 | OK | `Send invite` click produces no DOM / network / state change |
+| 9 | `ui-visual-audit` | P2 | OK | Spend column in mixed units; no decimal alignment |
+| 10 | `ui-state-validator` | P2 | OK | Form has only an idle state; no sending / sent / error |
+| | **Static scanner (`url_scan.py`) actionable findings excluding constant headers** | **3** | **0** | title, viewport, lang missing on BEFORE |
 
 ### Reproduce
 
@@ -82,18 +81,19 @@ Static scan output is JSON that conforms to [`schemas/finding.schema.json`](sche
 # 1. serve the demo
 python -m http.server 8765 --directory demos
 
-# 2. static scan (JSON validates against schemas/finding.schema.json)
+# 2. passive static scan (JSON validates against schemas/finding.schema.json)
 python scripts/url_scan.py http://127.0.0.1:8765/analytics-dashboard/before/index.html --out /tmp/before.json
 python scripts/url_scan.py http://127.0.0.1:8765/analytics-dashboard/after/index.html  --out /tmp/after.json
 
-# 3. rendered screenshots via /playwright-skill (desktop + mobile)
-#    the full Playwright script is at scripts/annotate_demo.py + the capture
-#    harness in the Playwright skill; the four annotated composites above
-#    are produced by:
+# 3. Playwright capture (desktop + mobile, idle + submitted)
+#    the capture script lives at scripts/annotate_demo.py; see Methods below
+node ".claude/plugins/playwright-skill/run.js" demos/analytics-dashboard/capture.js
+
+# 4. annotated composites in Nature/Springer figure style
 python scripts/annotate_demo.py
 ```
 
-The sources are at [`demos/analytics-dashboard/before/index.html`](demos/analytics-dashboard/before/index.html) and [`demos/analytics-dashboard/after/index.html`](demos/analytics-dashboard/after/index.html).
+Sources: [`demos/analytics-dashboard/before/index.html`](demos/analytics-dashboard/before/index.html), [`demos/analytics-dashboard/after/index.html`](demos/analytics-dashboard/after/index.html).
 
 ## What this repository contains
 

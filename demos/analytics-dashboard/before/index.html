@@ -3,35 +3,41 @@
 <head>
   <meta charset="utf-8">
   <style>
-    body{margin:0;background:linear-gradient(180deg,#f3efff,#fff);font-family:Helvetica,Arial,sans-serif;color:#333}
-    .shell{display:flex;min-height:100vh}
-    aside{width:200px;background:#1f2544;padding:18px 10px;color:#fff;flex:0 0 200px}
-    aside .logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,#f0f,#0ff);-webkit-background-clip:text;color:transparent;margin-bottom:22px}
-    aside .btn{display:block;width:100%;background:transparent;color:#fff;border:0;text-align:left;padding:10px;margin-bottom:6px;cursor:pointer;font-size:22px}
-    header{display:flex;align-items:center;padding:12px 24px;border-bottom:1px solid #eee;background:#fff}
-    header .search{flex:1;margin:0 18px}
-    header input{width:100%;padding:8px 10px;border:1px solid #c0c0c0;border-radius:6px;font-size:13px;color:#c0c0c0}
-    header .iconbtn{background:transparent;border:0;cursor:pointer;font-size:20px;margin-right:10px}
-    header img.avatar{width:36px;height:36px;border-radius:50%}
-    main{padding:28px}
-    .hero{background:linear-gradient(135deg,#8b5cf6,#ec4899,#f59e0b);color:#fff;padding:32px 28px;border-radius:14px;margin-bottom:24px;display:flex;gap:28px;flex-wrap:wrap}
-    .kpi{flex:1 1 180px}
-    .kpi .n{font-size:38px;font-weight:900}
-    .kpi .lbl{opacity:.9;font-size:13px}
-    .row2{display:flex;gap:24px;margin-bottom:24px;align-items:stretch}
-    .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.05);flex:1}
-    .chart{height:180px;background:conic-gradient(from 0deg,#8b5cf6 0 30%,#ec4899 30% 55%,#f59e0b 55% 80%,#06b6d4 80% 100%);border-radius:50%;margin:0 auto;width:180px}
-    .tablewrap{overflow:visible}
-    table{width:860px;border-collapse:collapse;font-size:12px}
-    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}
-    th{background:#eceafd;color:#555;font-weight:700;font-size:11px}
-    .stat{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;background:#eef;color:#669}
-    .btnrow{margin-top:14px;display:flex;gap:10px;align-items:center}
-    button.primary{background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border:0;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px}
-    button.secondary{background:#aaa;color:#fff;border:0;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px}
-    .formrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-    .formrow input{padding:10px;border:1px solid #c0c0c0;border-radius:8px;flex:1;min-width:180px;color:#999}
-    img.hero-img{width:240px;height:120px;border-radius:10px}
+    html,body{margin:0;background:#0b0817;color:#fff;font-family:"Comic Sans MS","Segoe UI",sans-serif;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:-20%;background:
+      radial-gradient(45rem 30rem at 20% 10%,#8b5cf6aa,transparent 60%),
+      radial-gradient(42rem 30rem at 90% 20%,#ec4899aa,transparent 60%),
+      radial-gradient(60rem 40rem at 50% 90%,#06b6d4aa,transparent 60%);
+      filter:blur(40px);z-index:-1}
+    .wrap{max-width:1280px;margin:0 auto;padding:36px 32px 60px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+    .brand{font-weight:900;font-size:26px;background:linear-gradient(90deg,#f0abfc,#60a5fa,#f59e0b);-webkit-background-clip:text;color:transparent}
+    .nav a{color:#c4b5fd;margin-left:22px;text-decoration:none;font-size:14px}
+    .hero{text-align:center;padding:30px 20px 10px}
+    .hero h1{font-size:60px;margin:6px 0 10px;background:linear-gradient(90deg,#f0abfc,#60a5fa,#f59e0b);-webkit-background-clip:text;color:transparent;letter-spacing:-1.5px;font-weight:900}
+    .hero p{color:#c7b9ff;font-size:18px;margin:0 auto 22px;max-width:640px}
+    .hero .cta{display:inline-block;padding:14px 28px;background:linear-gradient(90deg,#8b5cf6,#ec4899,#f59e0b);color:#fff;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 10px 30px #ec489955}
+    .kpis{display:flex;gap:18px;margin:34px 0;flex-wrap:wrap;justify-content:center}
+    .kpi{flex:1 1 220px;max-width:280px;background:linear-gradient(135deg,#1e163aaa,#2a1f55aa);border:1px solid #ffffff22;border-radius:22px;padding:24px;backdrop-filter:blur(6px);text-align:center}
+    .kpi .emoji{font-size:36px;display:block;margin-bottom:6px}
+    .kpi .big{font-size:46px;font-weight:900;background:linear-gradient(90deg,#60a5fa,#f0abfc);-webkit-background-clip:text;color:transparent}
+    .kpi .lbl{color:#c7b9ff;font-size:14px;margin-top:4px}
+    .row{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:10px}
+    .panel{background:linear-gradient(135deg,#1e163aaa,#2a1f55aa);border:1px solid #ffffff22;border-radius:22px;padding:24px;backdrop-filter:blur(6px)}
+    .panel h3{margin:0 0 14px;font-size:18px;color:#e9d5ff}
+    .donut{width:220px;height:220px;margin:4px auto;border-radius:50%;background:
+      conic-gradient(from 0deg,#8b5cf6 0 32%,#ec4899 32% 58%,#f59e0b 58% 82%,#06b6d4 82% 100%);
+      box-shadow:inset 0 0 0 40px #0b0817}
+    .legend{display:flex;justify-content:center;gap:16px;margin-top:10px;color:#c7b9ff;font-size:12px}
+    table{width:860px;border-collapse:collapse;color:#eee;font-size:13px}
+    th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #ffffff14;white-space:nowrap}
+    th{color:#c4b5fd;font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+    .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#8b5cf644;color:#e9d5ff}
+    .btns{margin-top:14px;display:flex;gap:10px;align-items:center}
+    .btn-grad{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border:0;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer}
+    .btn-glass{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 20px;border-radius:999px;cursor:pointer}
+    .form{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+    .form input{background:#0b0817aa;border:1px solid #ffffff22;color:#aaa;border-radius:999px;padding:12px 16px;flex:1;min-width:180px;font-family:inherit}
   </style>
 </head>
 <body>
@@ -40,80 +46,77 @@
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script type="text/babel">
+    const rows = [
+      {u:"Alex",  plan:"Pro",      spend:"$1.3K",  status:"Active"},
+      {u:"Riya",  plan:"Growth",   spend:"$0.9K",  status:"Active"},
+      {u:"Daan",  plan:"Starter",  spend:"$0.2K",  status:"Churned"},
+      {u:"Miko",  plan:"Pro",      spend:"$2K+",   status:"Active"},
+      {u:"Sana",  plan:"Growth",   spend:"$0.6K",  status:"Pending"},
+      {u:"Lior",  plan:"Starter",  spend:"$80",    status:"Active"},
+      {u:"Noor",  plan:"Pro",      spend:"$1.5K",  status:"Active"},
+      {u:"Yara",  plan:"Growth",   spend:"$440",   status:"Pending"},
+    ];
+    function noop(){/* magic happens */}
     function App(){
-      const rows = [
-        {u:"Alex",  plan:"Pro",      spend:"$1,284.00", status:"Active"},
-        {u:"Riya",  plan:"Growth",   spend:"$913.40",   status:"Active"},
-        {u:"Daan",  plan:"Starter",  spend:"$212.10",   status:"Churned"},
-        {u:"Miko",  plan:"Pro",      spend:"$2,044.80", status:"Active"},
-        {u:"Sana",  plan:"Growth",   spend:"$611.20",   status:"Pending"},
-        {u:"Lior",  plan:"Starter",  spend:"$80.00",    status:"Active"},
-        {u:"Noor",  plan:"Pro",      spend:"$1,502.00", status:"Active"},
-        {u:"Yara",  plan:"Growth",   spend:"$440.00",   status:"Pending"},
-      ];
-      function noop(){/* silently does nothing */}
       return (
-        <div className="shell">
-          <aside>
-            <div className="logo">Prisma</div>
-            <button className="btn" onClick={noop}>&#9733;</button>
-            <button className="btn" onClick={noop}>&#9742;</button>
-            <button className="btn" onClick={noop}>&#9881;</button>
-            <button className="btn" onClick={noop}>&#9993;</button>
-          </aside>
-          <div style={{flex:1}}>
-            <header>
-              <div className="search"><input placeholder="Search..." /></div>
-              <button className="iconbtn" onClick={noop}>&#128269;</button>
-              <button className="iconbtn" onClick={noop}>&#128276;</button>
-              <img className="avatar" src="https://httpbin.org/status/404" />
-            </header>
-            <main>
-              <h3 style={{margin:"4px 0 18px",color:"#c0c0c0"}}>Overview</h3>
-              <div className="hero">
-                <img className="hero-img" src="https://picsum.photos/480/240" />
-                <div className="kpi"><div className="n">73%</div><div className="lbl">Engagement</div></div>
-                <div className="kpi"><div className="n">+12%</div><div className="lbl">Growth</div></div>
-                <div className="kpi"><div className="n">$9.4M</div><div className="lbl">ARR</div></div>
-                <div className="kpi"><div className="n">5.0</div><div className="lbl">NPS</div></div>
-              </div>
+        <div className="wrap">
+          <header>
+            <div className="brand">Prisma&nbsp;AI&trade;</div>
+            <nav className="nav">
+              <a onClick={noop}>Home</a>
+              <a onClick={noop}>Insights</a>
+              <a onClick={noop}>Pricing</a>
+              <a onClick={noop}>Sign in</a>
+            </nav>
+          </header>
 
-              <div className="row2">
-                <div className="card">
-                  <div style={{fontWeight:700,marginBottom:10,color:"#c0c0c0"}}>Revenue mix</div>
-                  <div className="chart" aria-hidden></div>
-                </div>
-                <div className="card">
-                  <div style={{fontWeight:700,marginBottom:10,color:"#c0c0c0"}}>Top customers</div>
-                  <div className="tablewrap">
-                    <table>
-                      <thead><tr><th>User</th><th>Plan</th><th>Spend (This month)</th><th>Status</th></tr></thead>
-                      <tbody>
-                        {rows.map(r=>(
-                          <tr key={r.u}><td>{r.u}</td><td>{r.plan}</td><td>{r.spend}</td><td><span className="stat">{r.status}</span></td></tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="btnrow">
-                    <button className="primary" onClick={noop}>Load more</button>
-                    <a style={{color:"#666"}} onClick={noop}>Cancel</a>
-                  </div>
-                </div>
-              </div>
+          <section className="hero">
+            <div style={{color:"#c7b9ff",fontSize:12,letterSpacing:2,textTransform:"uppercase"}}>Next-gen analytics, powered by AI</div>
+            <h1>Transform Your Data into Insights.</h1>
+            <p>Unlock the magic of your business with beautiful dashboards, intelligent recommendations and future-proof growth.</p>
+            <a className="cta" onClick={noop}>Get Started ✨</a>
+          </section>
 
-              <div className="card">
-                <div style={{fontWeight:700,marginBottom:10,color:"#c0c0c0"}}>Invite teammate</div>
-                <div className="formrow">
-                  <input placeholder="Full name" />
-                  <input placeholder="work email" />
-                  <input placeholder="Role" />
-                  <button className="primary" onClick={noop}>Send invite</button>
-                  <button className="secondary" onClick={noop}>Cancel</button>
-                </div>
+          <section className="kpis">
+            <div className="kpi"><span className="emoji">🚀</span><div className="big">73%</div><div className="lbl">Engagement</div></div>
+            <div className="kpi"><span className="emoji">📈</span><div className="big">+12%</div><div className="lbl">Growth</div></div>
+            <div className="kpi"><span className="emoji">💡</span><div className="big">$9.4M</div><div className="lbl">ARR</div></div>
+            <div className="kpi"><span className="emoji">⚡</span><div className="big">5.0</div><div className="lbl">NPS</div></div>
+          </section>
+
+          <section className="row">
+            <div className="panel">
+              <h3>Top customers this month</h3>
+              <div style={{overflow:"visible"}}>
+                <table>
+                  <thead><tr><th>User</th><th>Plan</th><th>Spend</th><th>Status</th></tr></thead>
+                  <tbody>
+                    {rows.map(r=>(<tr key={r.u}><td>{r.u}</td><td>{r.plan}</td><td>{r.spend}</td><td><span className="pill">{r.status}</span></td></tr>))}
+                  </tbody>
+                </table>
               </div>
-            </main>
-          </div>
+              <div className="btns">
+                <button className="btn-grad" onClick={noop}>Load more</button>
+                <a style={{color:"#c7b9ff",cursor:"pointer"}} onClick={noop}>Cancel</a>
+              </div>
+            </div>
+            <div className="panel">
+              <h3>Revenue mix</h3>
+              <div className="donut" aria-hidden></div>
+              <div className="legend"><span>Pro</span><span>Growth</span><span>Starter</span><span>Legacy</span></div>
+            </div>
+          </section>
+
+          <section className="panel" style={{marginTop:18}}>
+            <h3>Invite your team ✨</h3>
+            <div className="form">
+              <input placeholder="Full name" />
+              <input placeholder="work email" />
+              <input placeholder="Role" />
+              <button className="btn-grad" onClick={noop}>Send invite</button>
+              <button className="btn-glass" onClick={noop}>Cancel</button>
+            </div>
+          </section>
         </div>
       );
     }
