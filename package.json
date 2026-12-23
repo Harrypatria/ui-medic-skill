@@ -1,7 +1,7 @@
 {
   "name": "ui-medic-skill",
-  "version": "1.1.0",
-  "description": "UI Medic — AI application doctor: evidence-led agent skill pack for building, inspecting, diagnosing, repairing and continuously validating web applications.",
+  "version": "1.1.1",
+  "description": "UI Medic \u2014 AI application doctor: evidence-led agent skill pack for building, inspecting, diagnosing, repairing and continuously validating web applications.",
   "keywords": [
     "agent-skills",
     "claude",
@@ -43,7 +43,15 @@
     "docs/",
     "scripts/",
     "tests/",
-    "assets/"
+    "assets/",
+    ".antigravity-plugin/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".cursor-plugin/",
+    ".hermes-plugin/",
+    ".kimi-plugin/",
+    ".muse-plugin/",
+    ".opencode/"
   ],
   "engines": {
     "node": ">=18"

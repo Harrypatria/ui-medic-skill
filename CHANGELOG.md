@@ -2,6 +2,15 @@
 
 All notable changes to UI Medic are recorded here. Versions follow SemVer. Entries are grouped `Added` / `Changed` / `Fixed`.
 
+## 1.1.1 — 2026-12-23
+
+### Added
+- Plugin directories for 8 coding agents: `.antigravity-plugin/`, `.claude-plugin/` (with `marketplace.json`), `.codex-plugin/`, `.cursor-plugin/`, `.hermes-plugin/`, `.kimi-plugin/`, `.muse-plugin/`, `.opencode/`. Each carries a `plugin.json` pinned at `1.1.1` pointing `skills` at `./skills`, plus an `INSTALL.md` for the harness.
+- `scripts/validate.py` now checks every plugin directory parses, has required fields (`name/version/description`), and ships an `INSTALL.md`.
+
+### Changed
+- `package.json` `files` allow-list extended to ship the 8 plugin directories in the npm tarball.
+
 ## 1.1.0 — 2026-12-23
 
 ### Added

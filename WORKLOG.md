@@ -7,6 +7,23 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 18 applied (v1.1.1 release: republish with plugins)
+
+- Bumped `package.json` and every `.*-plugin/plugin.json` from
+  `1.1.0` to `1.1.1`.
+- Extended `package.json` `files` allow-list with all 8 plugin
+  directories so the npm tarball ships them (npm defaults exclude
+  dotfiles, so the explicit entries are required).
+- `CHANGELOG.md` cut `1.1.1 - 2026-12-23` with Added + Changed
+  blocks.
+
+Verification: python scripts/validate.py ->
+  subskills checked: 25
+  plugins checked:   8
+  all checks passed
+
+Next: tag `v1.1.1` to drive publish.yml.
+
 ## 2026-12-23 — Batch 17 applied (plugin set-up for 8 coding agents)
 
 Adopted the plugin layout from `Harrypatria/senior-fde`:
