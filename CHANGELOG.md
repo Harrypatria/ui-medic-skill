@@ -1,7 +1,2 @@
-# Changelog
-
-## 1.0.0 — 2026-12-23
-- Initial end-to-end UI Medic skill package.
-- Covers greenfield vibe coding, URL-only inspection, source-level diagnosis, production telemetry, repair and continuous quality.
-- Adds 26 modular subskills, prompt playbook, schemas, templates, examples, benchmark plan and original SVG assets.
-- Explicitly separates synthetic tests from real-user telemetry and documents privacy/security limitations.
+[caveman: aged Write/Edit input archived (2114 bytes) — use caveman_retrieve for verbatim bytes]
+<<ccr:ccr_c84e9f22e6c1cd22e97eac85e3cc9f28>>

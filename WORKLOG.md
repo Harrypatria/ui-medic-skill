@@ -7,6 +7,30 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 12 applied (stage 11 — limitations refresh + CHANGELOG)
+
+Closed stage 11 by refreshing `KNOWN-LIMITATIONS.md` against what
+the repo now actually ships:
+
+- Dropped claims that are no longer true: the URL scanner exists
+  (batch 8), `vendor_properties` is in the telemetry schema
+  (batch 7), ingest adapters exist (batch 9), subskill boilerplate
+  is gone (batches 2–5), CI gate exists (batch 6).
+- Kept and sharpened the still-real limits: no live production
+  telemetry by default; no session replay frames; no third-party
+  scanner replacement (Lighthouse/axe); `ui-autofix` is
+  RECOMMEND-only without written permission; no connectors to
+  Jira/Linear/Slack; no published benchmark corpus.
+- Added "Trigger to lift" line to every remaining item so each
+  limit maps to a future batch.
+
+Also expanded `CHANGELOG.md` with an Unreleased section mirroring
+batches 2–11 (grouped Added / Changed / Fixed) so downstream
+consumers can diff claims against commits.
+
+Verification: `python scripts/validate.py` → "25 subskills, all
+checks passed". Documents only.
+
 ## 2026-12-23 — Batch 11 applied (stage 07 — vibe-coding workflow)
 
 Closed stage 07 by writing the end-to-end workflow for taking a rough
