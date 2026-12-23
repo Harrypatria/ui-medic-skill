@@ -9,28 +9,34 @@ description: Exercise end-to-end user journeys.
 Exercise end-to-end user journeys. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: build, staging, auth.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A named user journey (signup, checkout, settings change, auth flow) must be exercised end-to-end.
+- A build, staging environment, or local preview is reachable with a synthetic account.
+- Acceptance criteria exist or can be derived from the frame.
+
+Do **not** invoke when:
+- Only a single component or visual question is at stake (route to `ui-visual-audit` or `ui-functional-audit`).
+- The journey would require real customer data, real payment, or a destructive action against a shared environment.
+- The target is production without a safe synthetic lane.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Journey name, entry URL, and success criteria (what state proves the journey completed).
+- Synthetic credentials, test payment card, or feature-flag overrides.
+- Viewports to cover (default: 360×800, 768×1024, 1280×800).
+- Allowed and forbidden actions (data created, cleanup command).
+- Timeout and retry budget.
 
 ## Workflow
-Translate approved journeys into repeatable Playwright-style steps. Use synthetic accounts. Check start conditions, success criteria, alternate paths, recovery and persistence. Stop before irreversible actions.
-
-1. Confirm scope, access and safety constraints.
-2. Inspect available evidence and identify what is missing.
-3. Choose the least invasive method that can answer the task.
-4. Execute only checks supported by available tools.
-5. Record exact routes, environment, timestamps, conditions and tool coverage where relevant.
-6. Separate observed, synthetic, telemetry-backed, inferred and unknown information.
-7. Produce actionable findings with reproduction/evidence and confidence.
-8. State limitations and the next discriminating test.
+1. Confirm scope, write access to the target environment, and the forbidden-actions list. Refuse if any item would touch real customer data.
+2. Translate the journey into ordered steps: `given` → `when` → `then`. Each step names the selector strategy and the observable success signal.
+3. For each viewport in scope:
+   a. Start from the entry URL in a clean browser context.
+   b. Run steps with explicit waits on observable state, not on timeouts.
+   c. Capture screenshot and DOM snapshot at each `then`.
+   d. Record network and console streams for correlation.
+4. On a failing step, retry once with a longer wait budget; if still failing, stop the journey and mark it `FAIL` — do not skip ahead.
+5. Run the declared cleanup action (delete test row, log out, reset flag) before exiting.
+6. Produce one finding per failed step, separate from one summary of the whole journey.
 
 ## Output contract
 **Primary output:** Journey results and evidence.

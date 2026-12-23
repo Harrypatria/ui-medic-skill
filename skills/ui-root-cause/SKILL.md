@@ -9,28 +9,29 @@ description: Trace symptoms to likely technical causes.
 Trace symptoms to likely technical causes. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: repo, telemetry, network.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Gatekeeper before `ui-autofix`. Invoke when:
+- A finding has a symptom and reproduction but `root_cause` is still null or only a ranked hypothesis set exists.
+- A fix has been attempted and the symptom returned — rebuild the causal chain with the new evidence.
+- Two findings share a symptom and need to be merged or kept separate.
+
+Do **not** invoke when:
+- `root_cause` is already confirmed by a discriminating test (go straight to `ui-autofix`).
+- The evidence is third-party (ad network, CDN, upstream API) and no instrumentation on our side can move the question.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Finding JSON with reproduction steps.
+- Access to the responsible layer stack: source tree, console/network trace, server logs, telemetry.
+- The latest commits touching the affected component or route.
+- Acceptance criteria for "root cause confirmed" (which assertion would settle it).
 
 ## Workflow
-Connect symptom → interaction → UI state → component → request → API/backend → persistence → source/commit where evidence exists. Mark confirmed facts vs hypotheses and propose discriminating tests.
-
-1. Confirm scope, access and safety constraints.
-2. Inspect available evidence and identify what is missing.
-3. Choose the least invasive method that can answer the task.
-4. Execute only checks supported by available tools.
-5. Record exact routes, environment, timestamps, conditions and tool coverage where relevant.
-6. Separate observed, synthetic, telemetry-backed, inferred and unknown information.
-7. Produce actionable findings with reproduction/evidence and confidence.
-8. State limitations and the next discriminating test.
+1. Reconstruct the chain top-down: observed symptom → user interaction → DOM/state → component → request → API → persistence → source change. Attach evidence at each node where it exists; mark the node `missing` otherwise.
+2. List the earliest node where evidence runs out. The remaining distance is the hypothesis space.
+3. Enumerate ranked hypotheses for that gap. Each hypothesis carries a confidence (0–1) and a **discriminating test**: one check that would falsify it in a single run.
+4. Run the cheapest discriminating test if tooling allows; if not, hand back the test as the next action and stop.
+5. On confirmation, set `root_cause` to the smallest statement that explains the symptom (one commit, one function, one config value, one API contract break). Avoid "complex interaction of X and Y" when a single owner exists.
+6. If two findings resolve to the same cause, merge; if they share a symptom but not a cause, keep separate and cross-link in `evidence`.
+7. Never infer root cause from severity, popularity of the component, or prior incidents — only from evidence.
 
 ## Output contract
 **Primary output:** Causal chain and ranked hypotheses.

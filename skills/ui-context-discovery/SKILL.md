@@ -9,28 +9,30 @@ description: Discover product, repository, URL and environment context.
 Discover product, repository, URL and environment context. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: greenfield, brownfield.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+First skill invoked for every task that writes, tests, or audits a specific application. Always runs before `ui-autofix`, `ui-journey-tester`, `ui-regression-test`, `ui-behaviour-instrumentation`, or any writer skill.
+
+Invoke when:
+- The orchestrator has classified the task (`GREENFIELD`, `BROWNFIELD_URL`, `BROWNFIELD_REPO`, `PRODUCTION`, `CONTINUOUS`, `MIXED`) and has an artefact to inspect.
+- Project context is needed to pick between candidate fixes, tests, or events.
+
+Do **not** invoke when:
+- The task is purely an abstract design question with no target repo or URL.
+- Context from a previous turn in the same task is still fresh and the scope has not changed.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Classification mode and target (URL, repo root, deployment id, or description).
+- Access level granted.
+- Any user-supplied answers to earlier framing questions.
+- Hints from `templates/project-context.md` if the user has filled it.
 
 ## Workflow
-Identify app mode, routes, framework clues, repository structure, journeys, constraints, test scripts and unknowns. Use least privilege. Never infer source details from appearance.
-
-1. Confirm scope, access and safety constraints.
-2. Inspect available evidence and identify what is missing.
-3. Choose the least invasive method that can answer the task.
-4. Execute only checks supported by available tools.
-5. Record exact routes, environment, timestamps, conditions and tool coverage where relevant.
-6. Separate observed, synthetic, telemetry-backed, inferred and unknown information.
-7. Produce actionable findings with reproduction/evidence and confidence.
-8. State limitations and the next discriminating test.
+1. Record what evidence is actually available. Never infer source details from a rendered page; never infer production behaviour from source.
+2. For `BROWNFIELD_REPO`, read in order: `package.json` or equivalent manifest → framework config → routing entry → test runner config → design tokens → env templates. Stop at the first file that answers each category.
+3. For `BROWNFIELD_URL`, capture: canonical URL, declared framework from markup, visible routes (`<a href>`), language, viewport, noscript behaviour, cookie banner state. No active scans.
+4. For `GREENFIELD`, record only what the user stated; separate `assumed` from `confirmed`.
+5. Emit a structured context object: mode, framework, routes, tests command, design tokens path, telemetry presence, security posture (CSP, cookie flags), unknowns.
+6. List up to three single-answer questions, each unblocking a concrete next skill. Never ask more than three in one turn.
+7. Hand off to the next skill in the routing table with the context object attached; do not duplicate the discovery in the downstream skill.
 
 ## Output contract
 **Primary output:** Context map and access plan.

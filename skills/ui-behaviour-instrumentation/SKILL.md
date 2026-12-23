@@ -9,28 +9,32 @@ description: Design optional privacy-first first-party telemetry.
 Design optional privacy-first first-party telemetry. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: sdk, repo.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- The user asks to add or review first-party UI telemetry (dead-click signals, friction events, state transitions, task outcomes).
+- An existing analytics setup needs a privacy and schema review against `schemas/telemetry-event.schema.json`.
+- A `BROWNFIELD_REPO` lacks the event coverage that `ui-behaviour-analyser` or `ui-friction-detection` would consume.
+
+Do **not** invoke when:
+- Consent framework, privacy counsel sign-off, or a data-processing agreement is missing — surface the blocker instead.
+- The user wants full session replay by default (out of scope; recommend a vendor path with user consent).
+- The request is to analyse existing data (route to `ui-behaviour-analyser`).
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Repository root and the entry/root component where the SDK will mount.
+- Consent state source (banner, CMP, server flag) and the default when unknown.
+- Pseudonymous ID strategy (cookie, localStorage, first-party server).
+- Allowed destinations (PostHog project, Sentry DSN, OpenTelemetry collector).
+- Masking policy (CSS selectors to redact, field types to never capture).
+- Sampling and retention budget.
 
 ## Workflow
-Specify minimal event capture, consent integration, masking, pseudonymous session strategy, correlation IDs, sampling, retention, deletion and failure handling. No full replay by default. Require privacy review.
-
-1. Confirm scope, access and safety constraints.
-2. Inspect available evidence and identify what is missing.
-3. Choose the least invasive method that can answer the task.
-4. Execute only checks supported by available tools.
-5. Record exact routes, environment, timestamps, conditions and tool coverage where relevant.
-6. Separate observed, synthetic, telemetry-backed, inferred and unknown information.
-7. Produce actionable findings with reproduction/evidence and confidence.
-8. State limitations and the next discriminating test.
+1. Read the current consent and PII stance. Stop if either is undefined and request the single missing piece.
+2. Draft the minimum event set required by the consuming skills (`ui.click`, `ui.dead_click_candidate`, `ui.repeated_click_candidate`, `ui.form_submit`, `ui.form_error`, `ui.navigation`, `ui.js_error`, `ui.state_change`, `ui.web_vital`, `ui.task_outcome`). Omit anything no skill consumes.
+3. Map each event to its `source`, `properties`, and masking rule. Every mapped event must validate against `schemas/telemetry-event.schema.json`.
+4. Define the correlation strategy: `session_id`, `interaction_id` and `correlation_id` must survive through to server logs for `ui-telemetry-correlation`.
+5. Specify failure modes: SDK init failure must not break the page; a dropped event must not block the user.
+6. Produce the SDK scaffold or the integration patch (PostHog/Sentry adapter). Hand write access off to `ui-autofix`; do **not** commit code from this skill.
+7. Produce the privacy summary: what is captured, what is masked, consent dependency, retention, deletion endpoint.
 
 ## Output contract
 **Primary output:** Instrumentation plan and event contract.

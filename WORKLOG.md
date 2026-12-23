@@ -7,6 +7,21 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 2 applied
+
+Rewrote `When to invoke`, `Inputs`, `Workflow` for 5 subskills:
+`ui-journey-tester`, `ui-regression-test`, `ui-behaviour-instrumentation`,
+`ui-context-discovery`, `ui-root-cause`. Each replaces the single-line
+`Use for: ...` stub with concrete triggers, anti-triggers, and workflows
+that reference schema fields (reproduction, root_cause, discriminating test).
+
+Partial progress on F-001. 19 subskills still carry the stub; remaining batches
+will cover 6–7 skills each grouped by capability (visual/a11y/perf audits,
+behaviour analytics, production signals, governance).
+
+Verification: all 5 files have intact YAML frontmatter, no stub remains,
+each has a concrete trigger clause.
+
 ## 2026-12-23 — Stage 01 audit complete, Batch 1 applied
 
 **Scope:** Full package audit before edits. Fix narrowest verified gaps.
