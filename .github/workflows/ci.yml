@@ -42,3 +42,6 @@ jobs:
           echo "subskills: ${skills_count}"
           test "${skills_count}" -ge 25
           ! grep -R "Use for:" skills/
+
+      - name: Run benchmark corpus
+        run: python scripts/benchmark.py

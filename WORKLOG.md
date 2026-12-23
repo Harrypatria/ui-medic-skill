@@ -7,6 +7,28 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 14 applied (stage 10 — benchmark corpus)
+
+Added a reproducible benchmark corpus and wired it into CI:
+
+- tests/benchmark/fixtures/clean.html — well-formed HTML with no
+  hygiene defects. Ground truth: only the 4 security-header
+  findings that python -m http.server does not emit.
+- tests/benchmark/fixtures/defective.html — same HTML missing
+  title, viewport, html[lang], plus 11 anchors without href
+  (to cross the scanner's >=10, >20% threshold).
+- tests/benchmark/expected.json — ground-truth finding id set
+  per fixture.
+- scripts/benchmark.py — spins up http.server on a free port,
+  runs scripts/url_scan.py against each fixture, scores
+  precision and recall against expected.json. Exits 0 iff both
+  metrics are 1.0.
+- .github/workflows/ci.yml now runs the benchmark after the
+  validator and the repo-invariant assertions. A drop in
+  precision or recall will now fail CI.
+
+Local run on the new fixtures: precision 1.0, recall 1.0.
+
 ## 2026-12-23 — Batch 13 applied (repair caveman-stubbed files)
 
 **Regression discovered and repaired.** Earlier batches that used the
