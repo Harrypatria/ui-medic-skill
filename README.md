@@ -41,13 +41,13 @@ git clone https://github.com/Harrypatria/ui-medic-skill
 
 ## Before vs After: what UI Medic catches
 
-Methodology. A single analytics dashboard was built twice: a BEFORE page in the "AI-studio" visual vocabulary (gradient hero, emoji KPIs, Comic-Sans-friendly title, placeholder-only inputs) and an AFTER page rebuilt against shadcn/ui tokens after running UI Medic's subskills on the BEFORE. Findings are recorded against [`schemas/finding.schema.json`](schemas/finding.schema.json). Screenshots are produced by Playwright at 1280 x 900 (desktop) and 390 x 844 (mobile).
+Methodology. A single analytics dashboard was built twice: a BEFORE page in the "AI-studio" visual vocabulary (gradient hero, emoji KPIs, Comic-Sans-friendly title, placeholder-only inputs) and an AFTER page rebuilt against shadcn/ui tokens after running UI Medic's subskills on the BEFORE. Findings are recorded against [`schemas/finding.schema.json`](schemas/finding.schema.json). Screenshots are produced by Playwright from the current [`demos/analytics-dashboard/before/index.html`](demos/analytics-dashboard/before/index.html) and [`demos/analytics-dashboard/after/index.html`](demos/analytics-dashboard/after/index.html) at 1280 x 900 (desktop) and 390 x 844 (mobile). In the annotated figures, markers sit on the right edge of the screenshot and leader lines are confined to the right-hand gutter: no line crosses the main UI. Only the five most important findings per side are labelled on the figure; Table 1 below carries the full ten-item catalogue.
 
 ### Figure 1. Pre and post, desktop
 
-<p><img src="assets/demo/dashboard-before-annotated.png" alt="Figure 1a. Pre-intervention baseline: AI-studio aesthetic dashboard with ten findings annotated using thin grey leader lines and numbered markers. Each marker links to the subskill that produced the finding."></p>
+<p><img src="assets/demo/dashboard-before-annotated.png" alt="Figure 1a. Pre-intervention baseline: AI-studio aesthetic dashboard with five major findings. Numbered markers are placed on the right edge of the screenshot and short horizontal grey leader lines connect each marker to an annotation entry in the right-hand gutter."></p>
 
-<p><img src="assets/demo/dashboard-after-annotated.png" alt="Figure 1b. Post-intervention rebuild in shadcn/ui style. Ten OK markers key to the same subskills, confirming each finding is resolved."></p>
+<p><img src="assets/demo/dashboard-after-annotated.png" alt="Figure 1b. Post-intervention rebuild in shadcn/ui style. Five OK markers in the same positions confirm each major finding is resolved; leaders remain in the right-hand gutter."></p>
 
 ### Figure 2. Responsive audit (mobile viewport)
 
