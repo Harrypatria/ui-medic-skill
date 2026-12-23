@@ -104,6 +104,49 @@ def check_example_conformance(errors: list[str]) -> None:
             )
 
 
+PLUGIN_DIRS = [
+    ".antigravity-plugin",
+    ".claude-plugin",
+    ".codex-plugin",
+    ".cursor-plugin",
+    ".hermes-plugin",
+    ".kimi-plugin",
+    ".muse-plugin",
+    ".opencode",
+]
+
+
+def check_plugins(errors: list[str]) -> int:
+    checked = 0
+    for name in PLUGIN_DIRS:
+        d = ROOT / name
+        if not d.is_dir():
+            errors.append(f"missing plugin directory: {name}")
+            continue
+        install = d / "INSTALL.md"
+        if not install.is_file():
+            errors.append(f"{name}: missing INSTALL.md")
+        plugin_json = d / "plugin.json"
+        if plugin_json.is_file():
+            try:
+                data = json.loads(plugin_json.read_text(encoding="utf-8"))
+                for field in ("name", "version", "description"):
+                    if field not in data:
+                        errors.append(f"{plugin_json}: missing '{field}'")
+            except json.JSONDecodeError as exc:
+                errors.append(f"{plugin_json}: invalid JSON: {exc}")
+        elif name != ".opencode":
+            errors.append(f"{name}: missing plugin.json")
+        marketplace = d / "marketplace.json"
+        if marketplace.is_file():
+            try:
+                json.loads(marketplace.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"{marketplace}: invalid JSON: {exc}")
+        checked += 1
+    return checked
+
+
 def main() -> int:
     errors: list[str] = []
     check_root_skill(errors)
@@ -114,8 +157,10 @@ def main() -> int:
         check_skill(s, errors)
     check_json_files(errors)
     check_example_conformance(errors)
+    plugins_checked = check_plugins(errors)
 
     print(f"subskills checked: {len(subskills)}")
+    print(f"plugins checked:   {plugins_checked}")
     if errors:
         print(f"errors: {len(errors)}")
         for e in errors:

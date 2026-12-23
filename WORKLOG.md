@@ -7,6 +7,35 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 17 applied (plugin set-up for 8 coding agents)
+
+Adopted the plugin layout from `Harrypatria/senior-fde`:
+
+- `.antigravity-plugin/`  — plugin.json + INSTALL.md
+- `.claude-plugin/`       — plugin.json + marketplace.json + INSTALL.md
+- `.codex-plugin/`        — plugin.json + INSTALL.md
+- `.cursor-plugin/`       — plugin.json + INSTALL.md
+- `.hermes-plugin/`       — plugin.json + INSTALL.md
+- `.kimi-plugin/`         — plugin.json + INSTALL.md
+- `.muse-plugin/`         — plugin.json + INSTALL.md
+- `.opencode/`            — INSTALL.md (OpenCode has no plugin.json in the
+                            upstream source either)
+
+Every plugin.json points `skills` at `./skills`, carries version
+`1.1.0` to match the npm/GitHub release, and the Claude marketplace
+entry registers `ui-medic-skill` as a loadable plugin from this
+repo.
+
+`scripts/validate.py` extended with a plugin check: every expected
+plugin directory exists, every `plugin.json` parses and has
+`name/version/description`, every `marketplace.json` parses, every
+plugin directory has an `INSTALL.md`.
+
+Verification: `python scripts/validate.py` ->
+  subskills checked: 25
+  plugins checked:   8
+  all checks passed
+
 ## 2026-12-23 — Batch 16 applied (v1.1.0 release prep: JPEG assets, npm publish)
 
 - `README.md`: top-of-page banner now `assets/banner.jpeg`;
