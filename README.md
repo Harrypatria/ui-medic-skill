@@ -28,7 +28,7 @@ UI Medic is a modular, evidence-led agent skill system for building, inspecting,
 
 - `SKILL.md` — primary orchestrator skill and routing rules.
 - `prompt.md` — end-to-end operating manual with sequential prompts for framing, building, inspecting, validating, repairing and evolving the product.
-- `skills/` — 26 independently invokable subskills, each with scope, inputs, workflow, evidence rules, outputs, failure modes and acceptance criteria.
+- `skills/` — 25 independently invokable subskills, each with scope, inputs, workflow, evidence rules, outputs, failure modes and acceptance criteria.
 - `schemas/` — JSON schemas for findings, scans, telemetry events and quality reports.
 - `templates/` — reusable checklists, report template, project context and integration contracts.
 - `examples/` — sample report and event payloads. All metrics are illustrative.

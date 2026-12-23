@@ -7,6 +7,26 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 15 applied (stage 12 — independent final review)
+
+Produced `docs/final-review.md` — independent scorecard across all
+twelve stages with evidence, including:
+
+- `python scripts/validate.py` PASS
+- `python scripts/benchmark.py` precision 1.0, recall 1.0
+- Last three GitHub Actions runs green
+- 67-file GitHub-side sweep, zero caveman stubs
+- 5-subskill spot audit, all concrete
+- Community-standards checklist on GitHub, all present
+
+One minor finding surfaced and fixed in the same batch:
+R-001 — `README.md:31` said "26 subskills" while the pack has 25.
+Corrected to 25.
+
+Verdict: 12 of 12 stages PASS. Recommended next release is a
+`v1.1.0` tag; that will trigger `publish.yml` and attach the
+skill-pack archive to a GitHub Release.
+
 ## 2026-12-23 — Batch 14 applied (stage 10 — benchmark corpus)
 
 Added a reproducible benchmark corpus and wired it into CI:
