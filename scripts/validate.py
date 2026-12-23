@@ -75,12 +75,23 @@ def check_json_files(errors: list[str]) -> None:
                 errors.append(f"{jf}: JSON parse failed: {exc}")
 
 
+def _match_schema(stem: str, schemas: dict) -> Path | None:
+    key = stem.removeprefix("sample-")
+    while key:
+        if key in schemas:
+            return schemas[key]
+        if "-" not in key:
+            return None
+        key = key.rsplit("-", 1)[0]
+    return None
+
+
 def check_example_conformance(errors: list[str]) -> None:
     schemas = {p.stem.replace(".schema", ""): p for p in (ROOT / "schemas").glob("*.schema.json")}
     for ex in sorted((ROOT / "examples").glob("*.json")):
-        key = ex.stem.replace("sample-", "")
-        schema_path = schemas.get(key)
+        schema_path = _match_schema(ex.stem, schemas)
         if schema_path is None:
+            errors.append(f"{ex}: no schema matches stem (tried progressive -suffix strip)")
             continue
         try:
             jsonschema.validate(

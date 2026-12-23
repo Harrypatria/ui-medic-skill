@@ -17,7 +17,22 @@
     "duration_ms": {"type": ["number", "null"], "minimum": 0},
     "outcome": {"type": ["string", "null"]},
     "properties": {"type": "object"},
-    "privacy": {"type": "object", "properties": {"consent_state": {"type": "string"}, "masked": {"type": "boolean"}, "sampling_rate": {"type": ["number", "null"]}}}
+    "privacy": {"type": "object", "properties": {"consent_state": {"type": "string"}, "masked": {"type": "boolean"}, "sampling_rate": {"type": ["number", "null"]}}},
+    "vendor_properties": {
+      "type": "object",
+      "description": "Opaque vendor-specific fields preserved from the originating source (PostHog, Sentry, OpenTelemetry, etc.). Must not contain unmasked personal data; privacy.masked=true applies to this subtree too.",
+      "properties": {
+        "vendor": {"enum": ["posthog", "sentry", "opentelemetry", "server_log", "other"]},
+        "distinct_id": {"type": ["string", "null"]},
+        "event_id": {"type": ["string", "null"]},
+        "release": {"type": ["string", "null"]},
+        "trace_id": {"type": ["string", "null"]},
+        "span_id": {"type": ["string", "null"]},
+        "extras": {"type": "object"}
+      },
+      "required": ["vendor"],
+      "additionalProperties": false
+    }
   },
   "additionalProperties": false
 }

@@ -7,6 +7,29 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 7 applied (stage 05 + F-004)
+
+**F-004 closed.** `schemas/telemetry-event.schema.json` now defines
+a `vendor_properties` subtree with `vendor`, `distinct_id`, `event_id`,
+`release`, `trace_id`, `span_id`, `extras`. Top-level
+`additionalProperties: false` is preserved (strictness kept;
+vendor-specific fields have a bounded home). Added
+`examples/telemetry-event-posthog.json` that conforms to the schema
+and is validated by CI.
+
+`scripts/validate.py` now matches examples to schemas by progressive
+`-suffix` stripping, so vendored example variants are validated by
+default instead of silently skipped.
+
+**Stage 05 landed.** New `SECURITY.md` — authoritative red-team
+checklist covering pre-flight authorisation, least privilege,
+code-mutation safety (ui-autofix), telemetry/session data,
+instrumentation, prompt/skill injection, and supply chain. 25
+numbered controls (T-001 … T-052), review cadence declared.
+
+Verification: `python scripts/validate.py` → "25 subskills, all
+checks passed"; both telemetry examples validate.
+
 ## 2026-12-23 — Batch 6 applied (CI wiring + validator)
 
 Added:
