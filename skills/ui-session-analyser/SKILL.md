@@ -9,19 +9,28 @@ description: Analyse authorised session replay samples.
 Analyse authorised session replay samples. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: production, consented.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- Session replay is available (FullStory, LogRocket, PostHog, Sentry Session Replay) and a production incident needs reconstruction.
+- A reported defect reproduces only against real user state and cannot be reached with synthetic steps.
+- A funnel step drop needs qualitative evidence to complement the quantitative drop.
+
+Do **not** invoke when:
+- Consent for replay was not captured for the sample — the sample is unusable and must be excluded.
+- The question can be answered by event telemetry alone (`ui-behaviour-analyser`).
+- No PII masking is configured on the replay source.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Replay provider and access scope.
+- Consent and masking configuration on that provider.
+- Selection criteria (route, error, funnel step, user cohort) and the known selection bias it introduces.
 
 ## Workflow
-Review only authorised and privacy-filtered replay. Identify journey steps, visible symptoms, network and error context. Summarise patterns without exposing raw personal content. State sample size and selection bias.
+1. Confirm the sample meets consent and masking policy. If any session in the sample lacks consent, drop it and note the drop in sample size.
+2. For each session, extract: entry route, journey steps taken, visible symptoms, console errors, network errors, time on each step, exit cause. Never transcribe raw personal content — summarise behaviourally.
+3. Group by symptom, not by user. State the n of sessions in each group.
+4. Explicitly state the selection bias: "sessions that hit the `/checkout` 500 error in the last 24h" is not "typical users".
+5. Do not infer rates. "4 of 6 sampled sessions hit X" ≠ "67% of users hit X". Rates come from `ui-session-intelligence` over properly sampled aggregates.
+6. Hand the pattern to `ui-root-cause` with reproduction steps derived from the session.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

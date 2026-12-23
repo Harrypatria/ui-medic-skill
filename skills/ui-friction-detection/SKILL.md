@@ -9,19 +9,27 @@ description: Identify repeated effort and journey friction.
 Identify repeated effort and journey friction. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: telemetry, session.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- Funnel analysis shows a step with abnormal drop or dwell time and the cause is behavioural, not technical.
+- Repeated-action telemetry (form resubmits, validation retry loops, back-navigation after submit) exceeds baseline for the route.
+- Users report the product "feels hard" and specific friction signals need to be confirmed.
+
+Do **not** invoke when:
+- The problem is a hard error (500, uncaught exception) — that is a bug, not friction; route to the appropriate audit.
+- Sample is too small to beat noise (< 100 sessions on the step) — raise sample or defer.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Telemetry per `schemas/telemetry-event.schema.json` for the funnel step.
+- Baseline rate for each signal (what's "normal" for this product on this route).
+- Observation window and sampling rate.
 
 ## Workflow
-Analyse repeated attempts, validation loops, form abandonment, backtracking, navigation loops and slow feedback. Require contextual corroboration; report denominator, observation window, sampling and confidence.
+1. Enumerate signals present on the step: repeated form submits, validation error loops, abandonment, back-navigation after submit, long dwell with no progress, slow feedback (click → effect > acknowledgement budget).
+2. For each signal, compute: rate = events_matching / sessions_at_step. Compare against baseline.
+3. A signal above baseline is a **candidate**, not a defect. Require contextual corroboration: does it coincide with a deploy, a browser class, a locale, a specific input value, a slow endpoint?
+4. State the denominator and observation window on every number. "27% of 1,842 checkout sessions in the last 7 days hit the CVV validation loop ≥ 2 times" is a friction claim; "many users struggle" is not.
+5. Rank candidates by (rate × impact on downstream conversion). Hand the top candidates to `ui-session-analyser` for qualitative reconstruction and to `ui-root-cause` for mechanism.
+6. Note the discriminating test that would confirm friction is the cause of downstream drop (holdout fix, A/B test, targeted repair).
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

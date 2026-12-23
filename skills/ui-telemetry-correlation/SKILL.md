@@ -9,19 +9,27 @@ description: Correlate browser, product analytics and backend signals.
 Correlate browser, product analytics and backend signals. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: production.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A frontend event needs to be tied to a backend trace, API error, or deploy marker.
+- A CWV regression needs to be joined with a deploy or a feature flag release.
+- Two telemetry sources (e.g., PostHog events + Sentry errors) describe the same user interaction and need one timeline.
+
+Do **not** invoke when:
+- The two sources share no stable join key (no correlation_id, no interaction_id, no request_id, no exact timestamp). Note the gap and route to `ui-behaviour-instrumentation` to add the key.
+- Sampling on one side is unknown — correlation across unknown-sampled streams is unsafe.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Two or more telemetry sources.
+- The join key available on each (`correlation_id` or `interaction_id` on the client; `trace_id` or `request_id` on the server).
+- Clock-skew bound for each source, or NTP guarantee.
 
 ## Workflow
-Join only with approved interaction/request/trace IDs and timestamp windows. Account for clock skew, sampling and missing spans. Do not claim causal linkage from temporal coincidence alone.
+1. State the join key and its coverage on each side (what % of events carry it).
+2. Join on the key within the allowed timestamp window (default ±2 s for clock skew). A join with a > 2 s gap is weak — mark it.
+3. Account for sampling: a frontend event at 10% sample joined with backend at 100% recovers only 10% of the joined rows; state the achievable n.
+4. Account for missing spans: a trace that lost its backend span is still useful on the frontend side but cannot settle a backend question.
+5. Correlation ≠ causation. Temporal coincidence with a deploy is a hypothesis, not a conclusion. Require a discriminating test (roll back deploy, feature-flag off, or targeted reproduction).
+6. Output a joined timeline with explicit source labels on every row. Never present correlated data as if it came from one system.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

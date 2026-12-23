@@ -9,19 +9,26 @@ description: Determine whether interaction patterns indicate friction or defects
 Determine whether interaction patterns indicate friction or defects. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: telemetry, synthetic.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A `ui-dead-click-detection` or `ui-friction-detection` candidate needs its behavioural chain explained (repeat clicks on `save` followed by no state change).
+- Telemetry shows an interaction pattern (rage clicks, repeated submits, back-and-forth navigation) and the question is "what actually happened".
+- Multiple findings share an interaction pattern and the root behaviour needs to be named before fixing.
+
+Do **not** invoke when:
+- There is no telemetry or synthetic reproduction — invoke `ui-behaviour-instrumentation` first.
+- The symptom is visual only; no interaction is involved.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Telemetry events conforming to `schemas/telemetry-event.schema.json`, or a synthetic run trace.
+- Interaction identifier, session identifier, route.
+- Known expected behaviour for the interaction (what *should* happen on click).
 
 ## Workflow
-Correlate repeated actions with state changes, feedback, requests, response timing, errors, persistence and task outcomes. Distinguish users, sessions, events and synthetic runs. Repeated clicks alone are not proof of a defect.
+1. Pull the event sequence for the interaction window: click → state change → network → feedback → outcome. Preserve order and timestamps.
+2. For each repeated action, test whether the first action had an observable effect (DOM mutation, network call, URL change, visible feedback). If yes, the repeats are user habit, not defect — mark `expected`.
+3. If the first action had no observable effect within the handler's declared budget (default 300 ms for click acknowledgement, 2 s for request completion feedback), classify as `candidate` and attach the measured latency.
+4. Separate the units: one user may have many sessions; one session has many events; one synthetic run must never be aggregated with real users.
+5. Report sample counts and the denominator (sessions in window, not events). Repeated clicks alone are never proof — require state/feedback/outcome evidence.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

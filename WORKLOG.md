@@ -7,6 +7,21 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 4 applied
+
+Rewrote the 6 behaviour/telemetry subskills:
+`ui-behaviour-analyser`, `ui-session-analyser`, `ui-session-intelligence`,
+`ui-dead-click-detection`, `ui-friction-detection`, `ui-telemetry-correlation`.
+
+Each now has: concrete trigger clause, explicit anti-triggers tied to
+sample-size/consent/sampling-rate preconditions, scoped Inputs, and a
+Workflow that references `schemas/telemetry-event.schema.json` fields
+(`interaction_id`, `correlation_id`, consent state, sampling rate).
+Rate claims now require denominator + observation window + confidence.
+Correlation-vs-causation and selection bias called out on every skill.
+
+F-001 status: 7 subskills remaining on stub.
+
 ## 2026-12-23 — Batch 3 applied
 
 Rewrote the 6 audit subskills:

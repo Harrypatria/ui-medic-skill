@@ -9,19 +9,28 @@ description: Extract useful patterns from consented replay and session aggregate
 Extract useful patterns from consented replay and session aggregates. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: production.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- A quantitative question about user behaviour needs an answer: "what % of users hit X", "which paths lead to Y", "where does the Z funnel leak".
+- Repeated findings from `ui-session-analyser` across many sessions need aggregation into one named pattern.
+- A hypothesis from `ui-friction-detection` needs population-level confirmation before shipping a fix.
+
+Do **not** invoke when:
+- Sample size is small (< 100 sessions) — route back to `ui-session-analyser` and state the limit.
+- The sample is a selected incident set, not a population — selected samples cannot support rates.
+- Consent or masking is incomplete on the aggregation source.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Authorised aggregated telemetry (events, not raw replay) conforming to `schemas/telemetry-event.schema.json`.
+- Observation window with explicit start/end.
+- Sampling rate configuration from the provider.
 
 ## Workflow
-Group journeys and recurring friction from authorised samples. Use aggregation and redaction. Explain sample coverage and bias. Do not infer population-wide rates from small or selected replay samples.
+1. State the sampling design: what % of users/sessions emit events, which cohorts are over/under-sampled.
+2. Build journey graphs or funnels from event sequences. Preserve order. Drop sessions with missing anchor events rather than imputing.
+3. Rank recurring friction patterns by combined (frequency × severity × reach). Severity comes from `ui-severity-engine`; do not re-invent.
+4. Attach uncertainty: a 95% confidence interval on every rate claim. A rate without an interval is reported as a count, not a rate.
+5. Separate correlation from causation. "Users who hit X then abandoned" does not establish X caused abandonment — note the discriminating test needed (A/B, targeted fix with holdout, etc.).
+6. Do not expose raw personal content in any output. Aggregate counts, redacted exemplars only.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.

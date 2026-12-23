@@ -9,19 +9,27 @@ description: Detect clicks that appear to have no meaningful outcome.
 Detect clicks that appear to have no meaningful outcome. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
 
 ## When to invoke
-Use for: synthetic, telemetry.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when:
+- Telemetry emits `ui.dead_click_candidate` events (per `schemas/telemetry-event.schema.json`) on a component.
+- A synthetic run clicked a control and the expected outcome did not occur within the acknowledgement budget.
+- Users report "button does nothing" and a reproduction exists.
+
+Do **not** invoke when:
+- The element is intentionally non-interactive (a label, a decorative icon) — note as `expected_noop` and move on.
+- The element is disabled with a programmatic reason exposed — not a dead click, surface the disable reason.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Target element: selector, role, accessible name.
+- Expected outcome: navigate, state change, feedback, async request completion.
+- Acknowledgement budgets: 300 ms for visible feedback, 2 s for request completion (override if the product defines its own).
 
 ## Workflow
-Check whether click is expected to navigate/change state/open feedback, then inspect DOM mutation, network, loading, focus and task outcome. Allow intentional no-op, analytics-only and disabled controls. Use candidate label until confirmed.
+1. Classify the control: interactive (button, link, menuitem, custom with click handler) vs non-interactive. Non-interactive clicks are `expected_noop`.
+2. Fire a click (synthetic) or inspect the telemetry event. Record within budget: DOM mutation, URL change, network request fired, focus change, visible feedback (toast, spinner, modal).
+3. If none of the above occurred within the budget: mark `candidate`.
+4. Disambiguate: analytics-only handler (fires beacon, no UX effect — allowed), handler threw (console error), handler attached but no state change (business logic bug), handler not attached (framework hydration gap, event delegation miss).
+5. Keep the `candidate` label until a confirming test runs. A single dead click event in a 24h window does not confirm a defect; require repeat or synthetic reproduction.
+6. Emit a finding with: selector, accessible name, expected outcome, observed outcome, acknowledgement budget used, repro URL.
 
 1. Confirm scope, access and safety constraints.
 2. Inspect available evidence and identify what is missing.
