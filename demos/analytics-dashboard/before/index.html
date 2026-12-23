@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body{margin:0;background:linear-gradient(180deg,#f3efff,#fff);font-family:Helvetica,Arial,sans-serif;color:#333}
+    .shell{display:flex;min-height:100vh}
+    aside{width:200px;background:#1f2544;padding:18px 10px;color:#fff;flex:0 0 200px}
+    aside .logo{font-weight:900;font-size:22px;background:linear-gradient(90deg,#f0f,#0ff);-webkit-background-clip:text;color:transparent;margin-bottom:22px}
+    aside .btn{display:block;width:100%;background:transparent;color:#fff;border:0;text-align:left;padding:10px;margin-bottom:6px;cursor:pointer;font-size:22px}
+    header{display:flex;align-items:center;padding:12px 24px;border-bottom:1px solid #eee;background:#fff}
+    header .search{flex:1;margin:0 18px}
+    header input{width:100%;padding:8px 10px;border:1px solid #c0c0c0;border-radius:6px;font-size:13px;color:#c0c0c0}
+    header .iconbtn{background:transparent;border:0;cursor:pointer;font-size:20px;margin-right:10px}
+    header img.avatar{width:36px;height:36px;border-radius:50%}
+    main{padding:28px}
+    .hero{background:linear-gradient(135deg,#8b5cf6,#ec4899,#f59e0b);color:#fff;padding:32px 28px;border-radius:14px;margin-bottom:24px;display:flex;gap:28px;flex-wrap:wrap}
+    .kpi{flex:1 1 180px}
+    .kpi .n{font-size:38px;font-weight:900}
+    .kpi .lbl{opacity:.9;font-size:13px}
+    .row2{display:flex;gap:24px;margin-bottom:24px;align-items:stretch}
+    .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.05);flex:1}
+    .chart{height:180px;background:conic-gradient(from 0deg,#8b5cf6 0 30%,#ec4899 30% 55%,#f59e0b 55% 80%,#06b6d4 80% 100%);border-radius:50%;margin:0 auto;width:180px}
+    .tablewrap{overflow:visible}
+    table{width:860px;border-collapse:collapse;font-size:12px}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}
+    th{background:#eceafd;color:#555;font-weight:700;font-size:11px}
+    .stat{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;background:#eef;color:#669}
+    .btnrow{margin-top:14px;display:flex;gap:10px;align-items:center}
+    button.primary{background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border:0;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px}
+    button.secondary{background:#aaa;color:#fff;border:0;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px}
+    .formrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+    .formrow input{padding:10px;border:1px solid #c0c0c0;border-radius:8px;flex:1;min-width:180px;color:#999}
+    img.hero-img{width:240px;height:120px;border-radius:10px}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    function App(){
+      const rows = [
+        {u:"Alex",  plan:"Pro",      spend:"$1,284.00", status:"Active"},
+        {u:"Riya",  plan:"Growth",   spend:"$913.40",   status:"Active"},
+        {u:"Daan",  plan:"Starter",  spend:"$212.10",   status:"Churned"},
+        {u:"Miko",  plan:"Pro",      spend:"$2,044.80", status:"Active"},
+        {u:"Sana",  plan:"Growth",   spend:"$611.20",   status:"Pending"},
+        {u:"Lior",  plan:"Starter",  spend:"$80.00",    status:"Active"},
+        {u:"Noor",  plan:"Pro",      spend:"$1,502.00", status:"Active"},
+        {u:"Yara",  plan:"Growth",   spend:"$440.00",   status:"Pending"},
+      ];
+      function noop(){/* silently does nothing */}
+      return (
+        <div className="shell">
+          <aside>
+            <div className="logo">Prisma</div>
+            <button className="btn" onClick={noop}>&#9733;</button>
+            <button className="btn" onClick={noop}>&#9742;</button>
+            <button className="btn" onClick={noop}>&#9881;</button>
+            <button className="btn" onClick={noop}>&#9993;</button>
+          </aside>
+          <div style={{flex:1}}>
+            <header>
+              <div className="search"><input placeholder="Search..." /></div>
+              <button className="iconbtn" onClick={noop}>&#128269;</button>
+              <button className="iconbtn" onClick={noop}>&#128276;</button>
+              <img className="avatar" src="https://httpbin.org/status/404" />
+            </header>
+            <main>
+              <h3 style={{margin:"4px 0 18px",color:"#c0c0c0"}}>Overview</h3>
+              <div className="hero">
+                <img className="hero-img" src="https://picsum.photos/480/240" />
+                <div className="kpi"><div className="n">73%</div><div className="lbl">Engagement</div></div>
+                <div className="kpi"><div className="n">+12%</div><div className="lbl">Growth</div></div>
+                <div className="kpi"><div className="n">$9.4M</div><div className="lbl">ARR</div></div>
+                <div className="kpi"><div className="n">5.0</div><div className="lbl">NPS</div></div>
+              </div>
+
+              <div className="row2">
+                <div className="card">
+                  <div style={{fontWeight:700,marginBottom:10,color:"#c0c0c0"}}>Revenue mix</div>
+                  <div className="chart" aria-hidden></div>
+                </div>
+                <div className="card">
+                  <div style={{fontWeight:700,marginBottom:10,color:"#c0c0c0"}}>Top customers</div>
+                  <div className="tablewrap">
+                    <table>
+                      <thead><tr><th>User</th><th>Plan</th><th>Spend (This month)</th><th>Status</th></tr></thead>
+                      <tbody>
+                        {rows.map(r=>(
+                          <tr key={r.u}><td>{r.u}</td><td>{r.plan}</td><td>{r.spend}</td><td><span className="stat">{r.status}</span></td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="btnrow">
+                    <button className="primary" onClick={noop}>Load more</button>
+                    <a style={{color:"#666"}} onClick={noop}>Cancel</a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="card">
+                <div style={{fontWeight:700,marginBottom:10,color:"#c0c0c0"}}>Invite teammate</div>
+                <div className="formrow">
+                  <input placeholder="Full name" />
+                  <input placeholder="work email" />
+                  <input placeholder="Role" />
+                  <button className="primary" onClick={noop}>Send invite</button>
+                  <button className="secondary" onClick={noop}>Cancel</button>
+                </div>
+              </div>
+            </main>
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>

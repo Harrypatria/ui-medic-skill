@@ -1,6 +1,6 @@
 {
-  "target": "http://127.0.0.1:8765/save-button/after/index.html",
-  "scanned_at": "2026-12-23T19:42:10Z",
+  "target": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
+  "scanned_at": "2026-12-23T19:53:45Z",
   "status": 200,
   "findings": [
     {
@@ -13,11 +13,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no content-security-policy header.",
-      "route": "http://127.0.0.1:8765/save-button/after/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/after/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -45,11 +45,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no strict-transport-security header.",
-      "route": "http://127.0.0.1:8765/save-button/after/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/after/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -77,11 +77,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no x-content-type-options header.",
-      "route": "http://127.0.0.1:8765/save-button/after/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/after/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -109,11 +109,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no referrer-policy header.",
-      "route": "http://127.0.0.1:8765/save-button/after/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/after/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/after/index.html",
           "notes": "header absent on initial GET"
         }
       ],

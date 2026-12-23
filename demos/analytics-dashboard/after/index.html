@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prisma - Analytics overview</title>
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#ffffff; --fg:#111827; --muted:#4b5563; --border:#e5e7eb;
+      --primary:#1d4ed8; --primary-fg:#ffffff; --secondary-fg:#1f2937; --secondary-bg:#f3f4f6; --secondary-br:#d1d5db;
+      --ok:#047857; --warn:#b45309; --err:#b91c1c; --focus:#1d4ed8;
+      --sidebar:#0f172a; --sidebar-fg:#e5e7eb; --sidebar-active:#1e293b;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:system-ui,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
+    a:focus,button:focus,input:focus{outline:2px solid var(--focus);outline-offset:2px}
+    .shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+    nav.sidebar{background:var(--sidebar);color:var(--sidebar-fg);padding:18px 12px}
+    .logo{font-weight:800;font-size:18px;color:#fff;margin:4px 6px 18px;letter-spacing:.2px}
+    .navbtn{display:flex;align-items:center;gap:10px;width:100%;background:transparent;color:var(--sidebar-fg);border:0;text-align:left;padding:10px 12px;margin-bottom:4px;border-radius:8px;cursor:pointer;font-size:14px}
+    .navbtn:hover,.navbtn:focus{background:var(--sidebar-active)}
+    header{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:10}
+    .search{flex:1}
+    .search input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;background:#fff;color:var(--fg)}
+    .iconbtn{background:transparent;border:1px solid var(--border);border-radius:8px;cursor:pointer;padding:6px 10px;font-size:16px;color:var(--fg)}
+    .avatar{width:36px;height:36px;border-radius:50%;background:#dbeafe;color:#1e3a8a;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+    main{padding:24px}
+    h1{font-size:22px;margin:0 0 6px}
+    .subtitle{color:var(--muted);font-size:14px;margin:0 0 20px}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+    .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+    .kpi .lbl{color:var(--muted);font-size:12px;letter-spacing:.3px;text-transform:uppercase}
+    .kpi .n{font-size:26px;font-weight:700;margin-top:6px}
+    .kpi .d{font-size:12px;color:var(--muted);margin-top:4px}
+    .kpi .up{color:var(--ok);font-weight:700}
+    .kpi .down{color:var(--err);font-weight:700}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+    .card h2{font-size:14px;margin:0 0 12px;color:var(--fg)}
+    .tablewrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--border)}
+    th{color:var(--muted);font-weight:600;font-size:12px;background:#f9fafb}
+    td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+    .pill.active{background:#d1fae5;color:#065f46}
+    .pill.churn{background:#fee2e2;color:#991b1b}
+    .pill.pend{background:#fef3c7;color:#92400e}
+    .btnrow{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    button.primary{background:var(--primary);color:var(--primary-fg);border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+    button.primary:disabled{opacity:.6;cursor:progress}
+    button.secondary{background:var(--secondary-bg);color:var(--secondary-fg);border:1px solid var(--secondary-br);padding:9px 16px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600}
+    .formgrid{display:grid;grid-template-columns:repeat(3,1fr) auto auto;gap:12px;align-items:end}
+    .formgrid label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+    .formgrid input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--fg);background:#fff}
+    .formgrid input[aria-invalid="true"]{border-color:var(--err)}
+    .err{color:var(--err);font-size:12px;margin-top:4px;min-height:14px}
+    .status{min-height:20px;margin-top:10px;font-size:13px;color:var(--muted)}
+    .status.ok{color:var(--ok);font-weight:600}
+    .donut{height:180px;width:180px;margin:0 auto;display:grid;place-items:center}
+    .donut svg{display:block}
+    .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:10px;font-size:12px;color:var(--muted)}
+    .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
+    @media (max-width:860px){
+      .shell{grid-template-columns:1fr}
+      nav.sidebar{display:none}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .row2{grid-template-columns:1fr}
+      .formgrid{grid-template-columns:1fr 1fr}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="text/babel">
+    const rows = [
+      {u:"Alex",  plan:"Pro",     spend:1284.00, status:"Active"},
+      {u:"Riya",  plan:"Growth",  spend:913.40,  status:"Active"},
+      {u:"Daan",  plan:"Starter", spend:212.10,  status:"Churned"},
+      {u:"Miko",  plan:"Pro",     spend:2044.80, status:"Active"},
+      {u:"Sana",  plan:"Growth",  spend:611.20,  status:"Pending"},
+      {u:"Lior",  plan:"Starter", spend:80.00,   status:"Active"},
+      {u:"Noor",  plan:"Pro",     spend:1502.00, status:"Active"},
+      {u:"Yara",  plan:"Growth",  spend:440.00,  status:"Pending"},
+    ];
+    const fmt = n => n.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2});
+    const cls = s => s==="Active" ? "active" : s==="Churned" ? "churn" : "pend";
+
+    function Donut(){
+      const segs = [["#2563eb",30,"Pro"],["#0ea5e9",25,"Growth"],["#10b981",25,"Starter"],["#f59e0b",20,"Legacy"]];
+      let off = 0; const C = 2*Math.PI*44;
+      return (
+        <div>
+          <div className="donut" role="img" aria-label="Revenue mix: Pro 30 percent, Growth 25 percent, Starter 25 percent, Legacy 20 percent.">
+            <svg viewBox="0 0 120 120" width="180" height="180">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#e5e7eb" strokeWidth="18"/>
+              {segs.map(([c,p],i)=>{const len=(p/100)*C; const el=<circle key={i} cx="60" cy="60" r="44" fill="none" stroke={c} strokeWidth="18" strokeDasharray={`${len} ${C-len}`} strokeDashoffset={-off} transform="rotate(-90 60 60)"/>; off+=len; return el;})}
+            </svg>
+          </div>
+          <div className="legend">
+            {segs.map(([c,p,n])=> <div key={n}><span className="swatch" style={{background:c}}></span>{n} {p}%</div>)}
+          </div>
+        </div>
+      );
+    }
+
+    function App(){
+      const [showMore,setShowMore]=React.useState(false);
+      const [status,setStatus]=React.useState("idle");
+      const [msg,setMsg]=React.useState("");
+      const [form,setForm]=React.useState({name:"",email:"",role:""});
+      const [errs,setErrs]=React.useState({});
+      const visible = showMore ? rows : rows.slice(0,5);
+      function validate(f){const e={};if(!f.name.trim())e.name="Required.";if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))e.email="Enter a valid email.";if(!f.role.trim())e.role="Required.";return e;}
+      async function submit(e){e.preventDefault();const v=validate(form);setErrs(v);if(Object.keys(v).length)return;setStatus("sending");setMsg("Sending invite...");await new Promise(r=>setTimeout(r,1400));setStatus("sent");setMsg("Invite sent to "+form.email+".");}
+      return (
+        <div className="shell">
+          <nav className="sidebar" aria-label="Primary">
+            <div className="logo">Prisma</div>
+            <button className="navbtn" aria-label="Favourites"><span aria-hidden>&#9733;</span><span>Favourites</span></button>
+            <button className="navbtn" aria-label="Contacts"><span aria-hidden>&#9742;</span><span>Contacts</span></button>
+            <button className="navbtn" aria-label="Settings"><span aria-hidden>&#9881;</span><span>Settings</span></button>
+            <button className="navbtn" aria-label="Messages"><span aria-hidden>&#9993;</span><span>Messages</span></button>
+          </nav>
+          <div>
+            <header>
+              <div className="search"><label htmlFor="q" style={{position:"absolute",left:-9999}}>Search</label><input id="q" placeholder="Search customers, plans, invoices..." /></div>
+              <button className="iconbtn" aria-label="Search">&#128269;</button>
+              <button className="iconbtn" aria-label="Notifications">&#128276;</button>
+              <span className="avatar" aria-label="Signed in as Harry">HP</span>
+            </header>
+            <main>
+              <h1>Analytics overview</h1>
+              <p className="subtitle">October 1 to October 31, 2026. Figures update hourly from the data warehouse.</p>
+
+              <section className="kpis" aria-label="Key metrics">
+                <div className="kpi"><div className="lbl">MAU</div><div className="n">8,124</div><div className="d"><span className="up">+4.2%</span> vs. prior 30 days</div></div>
+                <div className="kpi"><div className="lbl">Conversion</div><div className="n">3.8%</div><div className="d"><span className="down">-0.3 pp</span> vs. prior 30 days</div></div>
+                <div className="kpi"><div className="lbl">ARR</div><div className="n">$9.42M</div><div className="d"><span className="up">+2.1%</span> vs. prior 30 days</div></div>
+                <div className="kpi"><div className="lbl">NPS</div><div className="n">47</div><div className="d">n = 612 respondents</div></div>
+              </section>
+
+              <section className="row2">
+                <div className="card">
+                  <h2>Revenue mix</h2>
+                  <Donut/>
+                </div>
+                <div className="card">
+                  <h2>Top customers</h2>
+                  <div className="tablewrap">
+                    <table>
+                      <caption style={{position:"absolute",left:-9999}}>Top customers by monthly spend</caption>
+                      <thead><tr><th scope="col">User</th><th scope="col">Plan</th><th scope="col" style={{textAlign:"right"}}>Spend (Oct)</th><th scope="col">Status</th></tr></thead>
+                      <tbody>
+                        {visible.map(r=>(
+                          <tr key={r.u}><td>{r.u}</td><td>{r.plan}</td><td className="num">{fmt(r.spend)}</td><td><span className={"pill "+cls(r.status)}>{r.status}</span></td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="btnrow">
+                    <button className="primary" onClick={()=>setShowMore(s=>!s)} aria-expanded={showMore}>{showMore?"Show less":"Load more"}</button>
+                    <button className="secondary" onClick={()=>setShowMore(false)}>Reset</button>
+                  </div>
+                </div>
+              </section>
+
+              <section className="card" aria-labelledby="invite-h">
+                <h2 id="invite-h">Invite teammate</h2>
+                <form className="formgrid" onSubmit={submit} noValidate>
+                  <div>
+                    <label htmlFor="n">Full name</label>
+                    <input id="n" value={form.name} aria-invalid={!!errs.name} aria-describedby={errs.name?"n-err":undefined} onChange={e=>setForm({...form,name:e.target.value})}/>
+                    <div id="n-err" className="err">{errs.name||""}</div>
+                  </div>
+                  <div>
+                    <label htmlFor="e">Work email</label>
+                    <input id="e" type="email" value={form.email} aria-invalid={!!errs.email} aria-describedby={errs.email?"e-err":undefined} onChange={e=>setForm({...form,email:e.target.value})}/>
+                    <div id="e-err" className="err">{errs.email||""}</div>
+                  </div>
+                  <div>
+                    <label htmlFor="r">Role</label>
+                    <input id="r" value={form.role} aria-invalid={!!errs.role} aria-describedby={errs.role?"r-err":undefined} onChange={e=>setForm({...form,role:e.target.value})}/>
+                    <div id="r-err" className="err">{errs.role||""}</div>
+                  </div>
+                  <button className="primary" type="submit" disabled={status==="sending"} aria-busy={status==="sending"}>{status==="sending"?"Sending...":"Send invite"}</button>
+                  <button className="secondary" type="button" onClick={()=>{setForm({name:"",email:"",role:""});setErrs({});setStatus("idle");setMsg("");}}>Cancel</button>
+                </form>
+                <div className={"status "+(status==="sent"?"ok":"")} role="status" aria-live="polite">{msg}</div>
+              </section>
+            </main>
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+</body>
+</html>

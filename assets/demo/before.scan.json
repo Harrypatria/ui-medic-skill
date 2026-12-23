@@ -1,6 +1,6 @@
 {
-  "target": "http://127.0.0.1:8765/save-button/before/index.html",
-  "scanned_at": "2026-12-23T19:42:10Z",
+  "target": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
+  "scanned_at": "2026-12-23T19:53:45Z",
   "status": 200,
   "findings": [
     {
@@ -13,11 +13,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no content-security-policy header.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -45,11 +45,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no strict-transport-security header.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -77,11 +77,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no x-content-type-options header.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -109,11 +109,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "Response has no referrer-policy header.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "header absent on initial GET"
         }
       ],
@@ -141,11 +141,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "The page has no <title> element.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "parser found no non-empty title tag"
         }
       ],
@@ -173,11 +173,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "No <meta name=\"viewport\"> was found.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "meta[name=viewport] absent"
         }
       ],
@@ -205,11 +205,11 @@
       "status": "open",
       "evidence_type": "synthetic",
       "summary": "The root <html> element has no lang attribute.",
-      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "route": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
       "evidence": [
         {
           "kind": "url_scan",
-          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "reference": "http://127.0.0.1:8765/analytics-dashboard/before/index.html",
           "notes": "html[lang] absent"
         }
       ],

@@ -7,6 +7,60 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 20 applied (production-shaped before/after demo)
+
+Replaced the superficial save-button demo with a production-shaped
+analytics dashboard: sidebar, header with search + notifications,
+four KPI tiles, donut chart, top-customers table, invite form.
+
+Files:
+- demos/analytics-dashboard/before/index.html (123 lines) -
+  deliberately bug-rich: no viewport meta, no title, no lang,
+  icon-only buttons without labels, 404 avatar, gradient-hero
+  that drowns hierarchy, bare percentage KPIs ("73%", "5.0 NPS"),
+  three competing button styles, #c0c0c0 placeholder text,
+  fixed 860px table that breaks mobile, "Load more" and "Send
+  invite" that do nothing visible, anchor-without-href Cancel,
+  form with placeholder-only labels and no validation.
+- demos/analytics-dashboard/after/index.html (204 lines) - same
+  layout with every fix applied: CSS tokens + grid, visually
+  hidden labels for icon buttons, accessible donut with
+  aria-label, caption on table, real validation and aria-invalid
+  + aria-describedby, aria-busy during submit, aria-live status
+  region, responsive breakpoint.
+
+Capture (6 screenshots) via /playwright-skill:
+- before/after x desktop idle, submitted
+- before/after x mobile idle (390x844)
+
+Tellingly, before-desktop-idle and before-desktop-submitted are
+the same byte size - the submit was a true dead click. Mobile
+BEFORE renders at 1420x961 even on a 390px viewport (overflow).
+
+scripts/annotate_demo.py now generates four composites:
+- dashboard-before-annotated.png (10 numbered markers, red/orange,
+  one per subskill, with a side panel describing each defect)
+- dashboard-after-annotated.png (10 green markers confirming each
+  fix, keyed to the same subskills)
+- dashboard-mobile-compare.png (responsive-audit, side by side)
+- dashboard-submitted-compare.png (dead-click vs real errors)
+
+README comparison section rewritten:
+- Two annotated desktop images (BEFORE above AFTER).
+- Mobile side-by-side.
+- Submitted side-by-side.
+- Metrics table listing the 10 subskills engaged, severity on
+  BEFORE and AFTER, and what each flagged.
+- Reproduction commands (serve, scan, annotate).
+
+Removed the previous superficial save-button demo artefacts.
+em-dash / en-dash count in README: 0 / 0.
+
+Verification: python scripts/validate.py ->
+  subskills checked: 25
+  plugins checked:   8
+  all checks passed
+
 ## 2026-12-23 — Batch 19 applied (before/after demo + screenshots + metrics in README)
 
 - README: removed every em-dash and en-dash (18 + 1 occurrences)

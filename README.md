@@ -41,47 +41,59 @@ git clone https://github.com/Harrypatria/ui-medic-skill
 
 ## Before vs After: what UI Medic catches
 
-Both pages are tiny React apps that render the same "Save" dialog. The only differences are the four behavioural fixes UI Medic subskills recommend. The screenshots below are produced by Playwright; both were clicked once and then captured after 1.2 seconds.
+Both pages are a small but production-shaped React analytics dashboard: a sidebar, a header with search and notifications, four KPI tiles, a donut chart, a top-customers table, and an "Invite teammate" form. The only differences are the fixes UI Medic subskills recommend. Playwright captures the real browser output; `url_scan.py` emits machine-readable findings.
+
+### Annotated desktop - what each subskill flagged, and the fix
 
 <table>
-  <tr>
-    <td align="center"><b>BEFORE</b> - dead-click surface</td>
-    <td align="center"><b>AFTER</b> - UI Medic fixes applied</td>
-  </tr>
-  <tr>
-    <td><img src="assets/demo/before-annotated.png" alt="Before: click produced no visible state transition. Annotated with the subskills that detect each issue."></td>
-    <td><img src="assets/demo/after-annotated.png" alt="After: proper saving and saved states, aria-live announcement, real cancel control."></td>
-  </tr>
+  <tr><td><img src="assets/demo/dashboard-before-annotated.png" alt="BEFORE: Prisma analytics desktop view with ten numbered markers pointing at findings. Panel on the right lists each subskill and the defect it detects."></td></tr>
+  <tr><td><img src="assets/demo/dashboard-after-annotated.png" alt="AFTER: Prisma analytics desktop view with ten green OK markers. Panel on the right lists each subskill and the fix it confirms."></td></tr>
 </table>
 
-Each numbered marker on the "before" shot names the subskill that catches it. The matching marker on the "after" shot shows what changed. Markers are not cosmetic: every one maps to a finding against [`schemas/finding.schema.json`](schemas/finding.schema.json), so the comparison can be run from a workflow.
+### Responsive audit - mobile viewport (390 px)
 
-### Metrics
+![Mobile side by side: BEFORE page renders at 1420 pixels wide and overflows; AFTER page collapses to a single column with a scrollable table.](assets/demo/dashboard-mobile-compare.png)
 
-The numbers below are produced by `python scripts/url_scan.py` against each page served over `http.server` (which does not set security headers, so those four are expected on both). Behavioural findings are produced by the named subskills when run against the rendered page.
+### Functional + state check - Send invite with empty fields
 
-| Finding class | Subskill | Before | After |
-|---|---|---:|---:|
-| HTML hygiene: missing `<title>`, `viewport`, `html[lang]` | `ui-visual-audit`, `ui-accessibility-audit` | 3 | 0 |
-| Security headers absent (http.server default - constant on both) | `ui-network-inspector` | 4 | 4 |
-| Dead-click: click produces no DOM, network, or state change | `ui-dead-click-detection` | 1 | 0 |
-| State coverage: `saving` / `saved` / `error` transitions | `ui-state-validator` | 1 missing | 0 missing |
-| ARIA: no `role=status` / `aria-live` for save outcome | `ui-accessibility-audit` | 1 | 0 |
-| `<a>` without `href` ("Cancel" is not keyboard-activatable) | `ui-functional-audit` | 1 | 0 |
-| **Total actionable findings (excluding the 4 constant header items)** | | **7** | **0** |
+![Submit side by side: BEFORE shows no change after clicking Send invite; AFTER shows inline aria-invalid error messages on each required field and an aria-live status region.](assets/demo/dashboard-submitted-compare.png)
 
-Reproduce:
+### Metrics (machine-readable)
+
+Static scan output is JSON that conforms to [`schemas/finding.schema.json`](schemas/finding.schema.json). The per-subskill column records whether the subskill's rule fires on the rendered page.
+
+| Subskill | Severity on BEFORE | On AFTER | What it flagged |
+|---|:---:|:---:|---|
+| `ui-accessibility-audit` | P2 | OK | no lang, no title, icon-only buttons, missing alt |
+| `ui-visual-audit` | P2 | OK | gradient hero drowns hierarchy, decorative photo |
+| `ui-slop-detector` | P2 | OK | bare percentages with no window, baseline, or n |
+| `ui-design-governance` | P3 | OK | 3 button styles, #c0c0c0 on white fails WCAG AA |
+| `ui-responsive-audit` | P2 | OK | no viewport meta; 860px table forces 1420px body |
+| `ui-functional-audit` | P2 | OK | dead "Load more", anchor-without-href "Cancel" |
+| `ui-dead-click-detection` | P1 | OK | Send invite produces no DOM/network/state change |
+| `ui-state-validator` | P2 | OK | no idle/sending/sent/error states on the form |
+| `ui-network-inspector` | P3 | OK | avatar src returns 404 silently |
+| `ui-friction-detection` | P2 | OK | search labelled by placeholder only, low contrast |
+| **Raw url_scan findings (actionable, excluding constant headers)** | **3** | **0** | title, viewport, lang missing on BEFORE |
+
+### Reproduce
 
 ```bash
-# serve the demo
+# 1. serve the demo
 python -m http.server 8765 --directory demos
 
-# scan each page (writes JSON that validates against schemas/finding.schema.json)
-python scripts/url_scan.py http://127.0.0.1:8765/save-button/before/index.html --out /tmp/before.json
-python scripts/url_scan.py http://127.0.0.1:8765/save-button/after/index.html  --out /tmp/after.json
+# 2. static scan (JSON validates against schemas/finding.schema.json)
+python scripts/url_scan.py http://127.0.0.1:8765/analytics-dashboard/before/index.html --out /tmp/before.json
+python scripts/url_scan.py http://127.0.0.1:8765/analytics-dashboard/after/index.html  --out /tmp/after.json
+
+# 3. rendered screenshots via /playwright-skill (desktop + mobile)
+#    the full Playwright script is at scripts/annotate_demo.py + the capture
+#    harness in the Playwright skill; the four annotated composites above
+#    are produced by:
+python scripts/annotate_demo.py
 ```
 
-The sources are at [`demos/save-button/before/index.html`](demos/save-button/before/index.html) and [`demos/save-button/after/index.html`](demos/save-button/after/index.html). The annotations are generated by `python scripts/annotate_demo.py` (checked in as the exact script that wrote the two PNGs above).
+The sources are at [`demos/analytics-dashboard/before/index.html`](demos/analytics-dashboard/before/index.html) and [`demos/analytics-dashboard/after/index.html`](demos/analytics-dashboard/after/index.html).
 
 ## What this repository contains
 
