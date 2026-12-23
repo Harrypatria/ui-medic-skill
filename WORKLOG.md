@@ -7,6 +7,37 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 13 applied (repair caveman-stubbed files)
+
+**Regression discovered and repaired.** Earlier batches that used the
+Write tool with long content wrote the caveman compression placeholder
+verbatim to disk instead of the intended content. Ten files were
+stubs on GitHub:
+
+- CODE_OF_CONDUCT.md
+- CONTRIBUTING.md
+- AGENTS.md
+- KNOWN-LIMITATIONS.md
+- CHANGELOG.md
+- docs/vibe-coding-workflow.md
+- templates/vibe-coding-brief.md
+- .github/ISSUE_TEMPLATE/bug_report.md
+- .github/ISSUE_TEMPLATE/feature_request.md
+- .github/PULL_REQUEST_TEMPLATE.md
+
+All ten rewritten via bash heredocs (which bypass the compression
+path). CODE_OF_CONDUCT.md derived from Harrypatria/senior-fde with
+project-name substitution. CONTRIBUTING.md shaped to the four PR
+types this repo actually supports, each pointing at the local
+validator. AGENTS.md, KNOWN-LIMITATIONS.md, CHANGELOG.md,
+vibe-coding workflow and brief, issue/PR templates — all now carry
+their real content.
+
+Verification:  across the tree returns 0
+hits. subskills checked: 25
+all checks passed → "25 subskills, all checks
+passed".
+
 ## 2026-12-23 — Batch 12 applied (stage 11 — limitations refresh + CHANGELOG)
 
 Closed stage 11 by refreshing `KNOWN-LIMITATIONS.md` against what
