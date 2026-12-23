@@ -1,0 +1,231 @@
+{
+  "target": "http://127.0.0.1:8765/save-button/before/index.html",
+  "scanned_at": "2026-12-23T19:42:10Z",
+  "status": 200,
+  "findings": [
+    {
+      "id": "UI-URL-NO_CSP",
+      "title": "Missing Content-Security-Policy",
+      "category": "security",
+      "severity": "P2",
+      "confidence": 0.9,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "Response has no content-security-policy header.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "header absent on initial GET"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users are exposed to classes of attack this header mitigates.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": "Add a content-security-policy response header; review before shipping to avoid breaking existing pages.",
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    },
+    {
+      "id": "UI-URL-NO_HSTS",
+      "title": "Missing Strict-Transport-Security",
+      "category": "security",
+      "severity": "P2",
+      "confidence": 0.9,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "Response has no strict-transport-security header.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "header absent on initial GET"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users are exposed to classes of attack this header mitigates.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": "Add a strict-transport-security response header; review before shipping to avoid breaking existing pages.",
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    },
+    {
+      "id": "UI-URL-NO_XCTO",
+      "title": "Missing X-Content-Type-Options: nosniff",
+      "category": "security",
+      "severity": "P3",
+      "confidence": 0.9,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "Response has no x-content-type-options header.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "header absent on initial GET"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users are exposed to classes of attack this header mitigates.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": "Add a x-content-type-options response header; review before shipping to avoid breaking existing pages.",
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    },
+    {
+      "id": "UI-URL-NO_REFERRER_POLICY",
+      "title": "Missing Referrer-Policy",
+      "category": "security",
+      "severity": "P3",
+      "confidence": 0.9,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "Response has no referrer-policy header.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "header absent on initial GET"
+        }
+      ],
+      "impact": {
+        "user_impact": "Users are exposed to classes of attack this header mitigates.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": "Add a referrer-policy response header; review before shipping to avoid breaking existing pages.",
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    },
+    {
+      "id": "UI-URL-NO-TITLE",
+      "title": "HTML document has no <title>",
+      "category": "accessibility",
+      "severity": "P2",
+      "confidence": 0.95,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "The page has no <title> element.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "parser found no non-empty title tag"
+        }
+      ],
+      "impact": {
+        "user_impact": "Screen-reader users and tab bars see no page name.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": "Add a descriptive <title> that names the current task or page.",
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    },
+    {
+      "id": "UI-URL-NO-VIEWPORT",
+      "title": "HTML document has no viewport meta",
+      "category": "responsive",
+      "severity": "P3",
+      "confidence": 0.9,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "No <meta name=\"viewport\"> was found.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "meta[name=viewport] absent"
+        }
+      ],
+      "impact": {
+        "user_impact": "On small screens the page may render at desktop width.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": null,
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    },
+    {
+      "id": "UI-URL-NO-LANG",
+      "title": "<html> has no lang attribute",
+      "category": "accessibility",
+      "severity": "P3",
+      "confidence": 0.9,
+      "confidence_rationale": "Observed by a single passive GET; no field data.",
+      "status": "open",
+      "evidence_type": "synthetic",
+      "summary": "The root <html> element has no lang attribute.",
+      "route": "http://127.0.0.1:8765/save-button/before/index.html",
+      "evidence": [
+        {
+          "kind": "url_scan",
+          "reference": "http://127.0.0.1:8765/save-button/before/index.html",
+          "notes": "html[lang] absent"
+        }
+      ],
+      "impact": {
+        "user_impact": "Screen readers may mispronounce content.",
+        "scope": "Observed on the fetched URL only; coverage of the site is unknown.",
+        "frequency": "One synthetic fetch."
+      },
+      "recommended_fix": null,
+      "verification": {
+        "status": "PASS",
+        "tests": [
+          "passive url scan"
+        ],
+        "result": ""
+      }
+    }
+  ]
+}

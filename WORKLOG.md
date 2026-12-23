@@ -7,6 +7,39 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 19 applied (before/after demo + screenshots + metrics in README)
+
+- README: removed every em-dash and en-dash (18 + 1 occurrences)
+  replaced with " - ".
+- Built a minimal React demo at
+  `demos/save-button/{before,after}/index.html` served from a
+  single HTML file each (React + Babel via unpkg, no build step).
+  - BEFORE: dead-click surface - no disabled, no aria-live, no
+    state transitions, Cancel is a bare `<a>` without href.
+  - AFTER: real idle/saving/saved states, button becomes disabled
+    with aria-busy, role=status aria-live=polite region announces
+    "Saved.", Cancel is keyboard-activatable.
+- Used /playwright-skill to screenshot both demos idle and 1.2s
+  after clicking Save at 1280x800 fullPage. Four PNGs in
+  `assets/demo/`.
+- `scripts/annotate_demo.py` composes two annotated PNGs with
+  numbered markers linking issue locations to the subskill that
+  detects each: ui-dead-click-detection, ui-accessibility-audit,
+  ui-state-validator, ui-functional-audit. Checked in so the
+  composite is reproducible.
+- `scripts/url_scan.py` run against both URLs: 7 actionable
+  findings before vs 0 after (plus 4 constant security-header
+  findings from http.server).
+- README: new "Before vs After" section with the two annotated
+  images in a <table> and a metrics table that maps every
+  finding class to the subskill that produces it.
+
+Verification: python scripts/validate.py ->
+  subskills checked: 25
+  plugins checked:   8
+  all checks passed
+em-dash / en-dash count in README: 0 / 0.
+
 ## 2026-12-23 — Batch 18 applied (v1.1.1 release: republish with plugins)
 
 - Bumped `package.json` and every `.*-plugin/plugin.json` from

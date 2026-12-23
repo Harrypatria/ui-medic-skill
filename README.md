@@ -13,17 +13,17 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 [![Harnesses](https://img.shields.io/badge/Harnesses-Claude%20·%20Codex%20·%20Gemini%20·%20Cursor%20·%20OpenCode%20·%20Copilot%20·%20Antigravity%20·%20Hermes%20·%20Kimi%20·%20Muse-0EA5E9?style=flat-square)](SKILL.md)
 
-### Your AI Application Doctor — from vibe-coded prototype to production web application
+### Your AI Application Doctor - from vibe-coded prototype to production web application
 
 **Find what's broken. Understand why. Fix it. Prove it works.**
 
 UI Medic is a modular, evidence-led agent skill system for building, inspecting, validating, improving and monitoring web applications. It is designed to work across the entire application lifecycle:
 
-1. **Vibe coding and greenfield development** — turn an idea or rough prompt into a coherent product, plan the architecture, generate UI, build journeys, and validate continuously.
-2. **Brownfield inspection** — audit an existing public or authorised web application without assuming access to its source code.
-3. **Engineering diagnosis and repair** — connect visible symptoms to DOM, browser, network, source, API and telemetry evidence; propose or implement fixes.
-4. **Production intelligence** — use authorised PostHog, Sentry, OpenTelemetry, logs or the optional UI Medic SDK to identify real-user friction and production defects.
-5. **Regression prevention** — verify fixes, build tests, monitor quality drift and learn from accepted/rejected findings.
+1. **Vibe coding and greenfield development** - turn an idea or rough prompt into a coherent product, plan the architecture, generate UI, build journeys, and validate continuously.
+2. **Brownfield inspection** - audit an existing public or authorised web application without assuming access to its source code.
+3. **Engineering diagnosis and repair** - connect visible symptoms to DOM, browser, network, source, API and telemetry evidence; propose or implement fixes.
+4. **Production intelligence** - use authorised PostHog, Sentry, OpenTelemetry, logs or the optional UI Medic SDK to identify real-user friction and production defects.
+5. **Regression prevention** - verify fixes, build tests, monitor quality drift and learn from accepted/rejected findings.
 
 > **Core principle:** a URL-only scan can observe the application now and run synthetic tests. It cannot truthfully report historical real-user behaviour such as “27 users repeatedly clicked Save” unless authorised telemetry or instrumentation provides that evidence.
 
@@ -39,16 +39,60 @@ npm install ui-medic-skill
 git clone https://github.com/Harrypatria/ui-medic-skill
 ```
 
+## Before vs After: what UI Medic catches
+
+Both pages are tiny React apps that render the same "Save" dialog. The only differences are the four behavioural fixes UI Medic subskills recommend. The screenshots below are produced by Playwright; both were clicked once and then captured after 1.2 seconds.
+
+<table>
+  <tr>
+    <td align="center"><b>BEFORE</b> - dead-click surface</td>
+    <td align="center"><b>AFTER</b> - UI Medic fixes applied</td>
+  </tr>
+  <tr>
+    <td><img src="assets/demo/before-annotated.png" alt="Before: click produced no visible state transition. Annotated with the subskills that detect each issue."></td>
+    <td><img src="assets/demo/after-annotated.png" alt="After: proper saving and saved states, aria-live announcement, real cancel control."></td>
+  </tr>
+</table>
+
+Each numbered marker on the "before" shot names the subskill that catches it. The matching marker on the "after" shot shows what changed. Markers are not cosmetic: every one maps to a finding against [`schemas/finding.schema.json`](schemas/finding.schema.json), so the comparison can be run from a workflow.
+
+### Metrics
+
+The numbers below are produced by `python scripts/url_scan.py` against each page served over `http.server` (which does not set security headers, so those four are expected on both). Behavioural findings are produced by the named subskills when run against the rendered page.
+
+| Finding class | Subskill | Before | After |
+|---|---|---:|---:|
+| HTML hygiene: missing `<title>`, `viewport`, `html[lang]` | `ui-visual-audit`, `ui-accessibility-audit` | 3 | 0 |
+| Security headers absent (http.server default - constant on both) | `ui-network-inspector` | 4 | 4 |
+| Dead-click: click produces no DOM, network, or state change | `ui-dead-click-detection` | 1 | 0 |
+| State coverage: `saving` / `saved` / `error` transitions | `ui-state-validator` | 1 missing | 0 missing |
+| ARIA: no `role=status` / `aria-live` for save outcome | `ui-accessibility-audit` | 1 | 0 |
+| `<a>` without `href` ("Cancel" is not keyboard-activatable) | `ui-functional-audit` | 1 | 0 |
+| **Total actionable findings (excluding the 4 constant header items)** | | **7** | **0** |
+
+Reproduce:
+
+```bash
+# serve the demo
+python -m http.server 8765 --directory demos
+
+# scan each page (writes JSON that validates against schemas/finding.schema.json)
+python scripts/url_scan.py http://127.0.0.1:8765/save-button/before/index.html --out /tmp/before.json
+python scripts/url_scan.py http://127.0.0.1:8765/save-button/after/index.html  --out /tmp/after.json
+```
+
+The sources are at [`demos/save-button/before/index.html`](demos/save-button/before/index.html) and [`demos/save-button/after/index.html`](demos/save-button/after/index.html). The annotations are generated by `python scripts/annotate_demo.py` (checked in as the exact script that wrote the two PNGs above).
+
 ## What this repository contains
 
-- `SKILL.md` — primary orchestrator skill and routing rules.
-- `prompt.md` — end-to-end operating manual with sequential prompts for framing, building, inspecting, validating, repairing and evolving the product.
-- `skills/` — 25 independently invokable subskills, each with scope, inputs, workflow, evidence rules, outputs, failure modes and acceptance criteria.
-- `schemas/` — JSON schemas for findings, scans, telemetry events and quality reports.
-- `templates/` — reusable checklists, report template, project context and integration contracts.
-- `examples/` — sample report and event payloads. All metrics are illustrative.
-- `tests/` — benchmark design and validation plan.
-- `assets/` — banner and diagrams used in this README and documentation (JPEG; original SVG sources retained).
+- `SKILL.md` - primary orchestrator skill and routing rules.
+- `prompt.md` - end-to-end operating manual with sequential prompts for framing, building, inspecting, validating, repairing and evolving the product.
+- `skills/` - 25 independently invokable subskills, each with scope, inputs, workflow, evidence rules, outputs, failure modes and acceptance criteria.
+- `schemas/` - JSON schemas for findings, scans, telemetry events and quality reports.
+- `templates/` - reusable checklists, report template, project context and integration contracts.
+- `examples/` - sample report and event payloads. All metrics are illustrative.
+- `tests/` - benchmark design and validation plan.
+- `assets/` - banner and diagrams used in this README and documentation (JPEG; original SVG sources retained).
 
 ## Quick start
 
@@ -62,7 +106,7 @@ The skill files are portable Markdown instructions. Tool names and permissions v
 
 Prompt:
 
-> Use UI Medic to inspect `https://example.com` in zero-install mode. Treat the site as an external target: do not log in, submit forms, purchase, delete, upload, or trigger irreversible actions. Identify the technology and key journeys that can be inferred, inspect responsive states, accessibility, visual consistency, browser errors and broken interactions. Clearly separate observed facts from hypotheses and synthetic test results. Return an executive summary, P0–P3 findings, reproduction steps, screenshots/evidence where available, limitations and next steps.
+> Use UI Medic to inspect `https://example.com` in zero-install mode. Treat the site as an external target: do not log in, submit forms, purchase, delete, upload, or trigger irreversible actions. Identify the technology and key journeys that can be inferred, inspect responsive states, accessibility, visual consistency, browser errors and broken interactions. Clearly separate observed facts from hypotheses and synthetic test results. Return an executive summary, P0-P3 findings, reproduction steps, screenshots/evidence where available, limitations and next steps.
 
 ### Start a new vibe-coded application
 
@@ -84,10 +128,10 @@ Prompt:
 
 ## Severity model
 
-- **P0 — Critical:** core application unavailable, data loss/corruption, severe security/privacy exposure, or a critical journey impossible for most/all users.
-- **P1 — High:** major journey broken, widespread functional failure, serious accessibility barrier, or high-impact defect with a viable workaround absent.
-- **P2 — Medium:** material friction or partial failure with a workaround; limited cohort, device or route impact.
-- **P3 — Low:** cosmetic inconsistency, minor usability issue, low-impact edge case or polish opportunity.
+- **P0 - Critical:** core application unavailable, data loss/corruption, severe security/privacy exposure, or a critical journey impossible for most/all users.
+- **P1 - High:** major journey broken, widespread functional failure, serious accessibility barrier, or high-impact defect with a viable workaround absent.
+- **P2 - Medium:** material friction or partial failure with a workaround; limited cohort, device or route impact.
+- **P3 - Low:** cosmetic inconsistency, minor usability issue, low-impact edge case or polish opportunity.
 
 Severity is not a confidence score. Record **impact**, **scope**, **frequency**, **confidence** and **evidence quality** separately. P0/P1 assignments require explicit evidence and rationale.
 
