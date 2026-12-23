@@ -1,6 +1,6 @@
 {
   "name": "ui-medic-skill",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "UI Medic — AI application doctor: evidence-led agent skill pack for building, inspecting, diagnosing, repairing and continuously validating web applications.",
   "keywords": [
     "agent-skills",

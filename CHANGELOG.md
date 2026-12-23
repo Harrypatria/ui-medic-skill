@@ -2,6 +2,17 @@
 
 All notable changes to UI Medic are recorded here. Versions follow SemVer. Entries are grouped `Added` / `Changed` / `Fixed`.
 
+## 1.1.2 — 2026-12-23
+
+### Changed
+- `demos/analytics-dashboard/before/index.html` rebuilt in light mode. Same anti-patterns (Comic Sans, gradient hero, emoji KPIs, placeholder-only inputs, dead-click Send invite, mixed-unit Spend column) now on a white background with low-contrast lavender text (#c4b5fd on #fdfcff) so BEFORE and AFTER compare like-for-like.
+- `demos/analytics-dashboard/after/index.html` donut legibility fix: stroke reduced 14 → 10 px, inner labels replaced with "$9.4M" + "ARR, annualized" (smaller font, no letter-spacing, both fit inside the hole with no ring overlap).
+- `scripts/annotate_demo.py` redesigned annotation style: filled markers (coloured disc + white numeral), smaller serif body font (12 pt), tighter gutter entries. Right-edge-only markers and short horizontal leaders are preserved; no line crosses the main UI.
+- Four composite figures regenerated from fresh Playwright captures of the current demo pages.
+
+### Fixed
+- Introduced `--success-border`, `--warning-border`, `--danger-border` and `--primary-hover` tokens in the AFTER page so no raw hex colors remain outside the token layer.
+
 ## 1.1.1 — 2026-12-23
 
 ### Added

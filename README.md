@@ -41,7 +41,7 @@ git clone https://github.com/Harrypatria/ui-medic-skill
 
 ## Before vs After: what UI Medic catches
 
-Methodology. A single analytics dashboard was built twice: a BEFORE page in the "AI-studio" visual vocabulary (gradient hero, emoji KPIs, Comic-Sans-friendly title, placeholder-only inputs) and an AFTER page rebuilt against shadcn/ui tokens after running UI Medic's subskills on the BEFORE. Findings are recorded against [`schemas/finding.schema.json`](schemas/finding.schema.json). Screenshots are produced by Playwright from the current [`demos/analytics-dashboard/before/index.html`](demos/analytics-dashboard/before/index.html) and [`demos/analytics-dashboard/after/index.html`](demos/analytics-dashboard/after/index.html) at 1280 x 900 (desktop) and 390 x 844 (mobile). In the annotated figures, markers sit on the right edge of the screenshot and leader lines are confined to the right-hand gutter: no line crosses the main UI. Only the five most important findings per side are labelled on the figure; Table 1 below carries the full ten-item catalogue.
+Methodology. A single analytics dashboard was built twice: a BEFORE page in the "AI-studio" visual vocabulary (pastel gradient hero on a light background, emoji KPIs, Comic-Sans-friendly title, placeholder-only inputs, low-contrast lavender text on white) and an AFTER page rebuilt against shadcn/ui tokens after running UI Medic's subskills on the BEFORE. BEFORE is now rendered in light mode so the two figures compare like-for-like on a white page and the slop is harder to hide behind a dark chrome. Findings are recorded against [`schemas/finding.schema.json`](schemas/finding.schema.json). Screenshots are produced by Playwright from the current [`demos/analytics-dashboard/before/index.html`](demos/analytics-dashboard/before/index.html) and [`demos/analytics-dashboard/after/index.html`](demos/analytics-dashboard/after/index.html) at 1280 x 900 (desktop) and 390 x 844 (mobile). In the annotated figures, numbered markers sit just outside the right edge of the screenshot and every leader is a short horizontal grey line into the right-hand annotation gutter; no line crosses the main UI. Only the five most important findings per side are labelled on the figure; Table 1 below carries the full ten-item catalogue.
 
 ### Figure 1. Pre and post, desktop
 
@@ -55,7 +55,7 @@ Methodology. A single analytics dashboard was built twice: a BEFORE page in the 
 
 ### Figure 3. Dead-click and state coverage
 
-<p><img src="assets/demo/dashboard-submitted-compare.png" alt="Figure 3. Effect of clicking Send invite with empty fields. BEFORE frame is byte-identical to the pre-click frame (dead click). AFTER renders aria-invalid error text under each empty field and announces the outcome via an aria-live polite region."></p>
+<p><img src="assets/demo/dashboard-submitted-compare.png" alt="Figure 3. Effect of clicking Send invite with empty fields. BEFORE post-click frame differs from the pre-click frame only in a 2 px button :active decoration: no form validation, no aria-live update, no sending state, no network request. AFTER renders aria-invalid error text under each empty field and announces the outcome via an aria-live polite region."></p>
 
 ### Table 1. Findings-by-subskill (machine-readable)
 
@@ -64,7 +64,7 @@ Findings JSON: [`demos/analytics-dashboard/findings-before.json`](demos/analytic
 | # | Subskill | Severity on BEFORE | On AFTER | Finding (single-line summary) |
 |---:|---|:---:|:---:|---|
 | 1 | `ui-accessibility-audit` | P2 | OK | Missing title / lang / viewport meta; icon-only buttons without labels |
-| 2 | `ui-accessibility-audit` | P1 | OK | Low-contrast text (#c7b9ff on dark purple) fails WCAG AA |
+| 2 | `ui-accessibility-audit` | P1 | OK | Low-contrast lavender text (#c4b5fd on white) fails WCAG AA |
 | 3 | `ui-slop-detector` | P2 | OK | Bare percentage KPIs with no window, baseline, or sample size |
 | 4 | `ui-slop-detector` | P2 | OK | Marketing-style hero in an authenticated product view |
 | 5 | `ui-design-governance` | P3 | OK | Three competing button styles (gradient, glass, bare anchor) |

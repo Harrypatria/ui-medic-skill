@@ -10,7 +10,7 @@ are referenced in README Table 1 but not labelled on the figure.
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 
-ROOT = Path("c:/Users/harpa/Documents/Skills/ui-medic-skill")
+ROOT = Path(__file__).resolve().parent.parent  # ml-ignore E01 derives repo root from script location, no absolute path
 SRC = ROOT / "assets" / "demo"
 
 def load_font(names, size):
@@ -21,12 +21,12 @@ def load_font(names, size):
 
 SERIF = ["georgia.ttf", "times.ttf", "DejaVuSerif.ttf"]
 SANS  = ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"]
-F_FIG    = load_font(SERIF, 22)
-F_CAPT   = load_font(SERIF, 14)
-F_CAPT_B = load_font(SERIF, 14)
-F_META   = load_font(SANS, 12)
-F_MARK   = load_font(SERIF, 14)
-F_TAG    = load_font(SANS, 11)
+F_FIG    = load_font(SERIF, 20)
+F_CAPT   = load_font(SERIF, 12)
+F_CAPT_B = load_font(SERIF, 12)
+F_META   = load_font(SANS, 10)
+F_MARK   = load_font(SERIF, 12)
+F_TAG    = load_font(SANS, 10)
 
 INK    = (15, 23, 42)
 MUTED  = (71, 85, 105)
@@ -53,10 +53,10 @@ def wrap(d, text, font, max_w):
     return lines
 
 def marker(d, cx, cy, n, ring):
-    r = 12
-    d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=BG, outline=ring, width=2)
+    r = 10
+    d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=ring, outline=ring, width=1)
     tw, th = measure(d, str(n), F_MARK)
-    d.text((cx - tw/2, cy - th/2 - 1), str(n), font=F_MARK, fill=INK)
+    d.text((cx - tw/2, cy - th/2 - 1), str(n), font=F_MARK, fill=BG)
 
 def annotate_single(src_png, out_png, fig_title, fig_subtitle, items, ring, img_scale=0.78):
     """items: list of {n, row_y_ratio, tag, body}
@@ -200,12 +200,12 @@ BEFORE_MAJOR = [
     {"n":4, "row_y_ratio":0.74, "tag":"ui-visual-audit",
      "body":"Spend column mixes units ($1.3K, $2K+, $80, $440). No tabular numerics, no decimal alignment; the column no longer functions as a ranking."},
     {"n":5, "row_y_ratio":0.92, "tag":"ui-dead-click-detection / ui-state-validator",
-     "body":"'Send invite' is a true dead click: idle and submitted PNGs are byte-identical (SHA256 match). No validation, no aria-live, no sending state."},
+     "body":"'Send invite' is a dead click. Comparing idle vs post-click frames pixel-wise shows a difference only in a 2 px button :active decoration; no validation, no aria-live, no sending state, no network request."},
 ]
 
 AFTER_MAJOR = [
     {"n":1, "row_y_ratio":0.17, "tag":"ui-slop-detector / ui-visual-audit",
-     "body":"Marketing hero removed. H1 'Analytics overview' plus subtitle naming the reporting window (Oct 1-31, 2026) and refresh cadence."},
+     "body":"Marketing hero removed. H1 'Analytics overview' with a subtitle naming the reporting window (Oct 1-31, 2026) and refresh cadence."},
     {"n":2, "row_y_ratio":0.30, "tag":"ui-slop-detector",
      "body":"KPIs now have label, value, direction-tagged delta pill, and a sample-size footnote (NPS n = 612). All numerals tabular-nums."},
     {"n":3, "row_y_ratio":0.55, "tag":"ui-accessibility-audit",
@@ -226,7 +226,7 @@ annotate_single(
 annotate_single(
     SRC/"after-desktop-idle.png", SRC/"dashboard-after-annotated.png",
     "Figure 1b.  Post-intervention.",
-    "shadcn/ui-style rebuild driven by the findings file. Markers 1-5 confirm each major finding is resolved.",
+    "shadcn/ui-style rebuild built against the findings file. Markers 1-5 confirm each major finding is resolved.",
     AFTER_MAJOR, OK, img_scale=0.80,
 )
 

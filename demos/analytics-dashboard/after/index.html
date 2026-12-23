@@ -15,9 +15,10 @@
       --destructive:#ef4444; --destructive-foreground:#f8fafc;
       --border:#e2e8f0; --input:#e2e8f0; --ring:#0f172a;
       --radius:0.75rem;
-      --success:#15803d; --success-bg:#dcfce7;
-      --warning:#b45309; --warning-bg:#fef3c7;
-      --danger:#b91c1c; --danger-bg:#fee2e2;
+      --success:#15803d; --success-bg:#dcfce7; --success-border:#bbf7d055;
+      --warning:#b45309; --warning-bg:#fef3c7; --warning-border:#fde68a55;
+      --danger:#b91c1c; --danger-bg:#fee2e2;   --danger-border:#fecaca55;
+      --primary-hover:#111827;
     }
     *{box-sizing:border-box}
     html,body{margin:0;background:var(--background);color:var(--foreground);font-family:"Inter",ui-sans-serif,system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
@@ -49,7 +50,7 @@
     .filters{display:flex;gap:8px}
     .button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:calc(var(--radius) - 2px);font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:none}
     .button-primary{background:var(--primary);color:var(--primary-foreground)}
-    .button-primary:hover{background:#111827}
+    .button-primary:hover{background:var(--primary-hover)}
     .button-primary[aria-busy="true"]{opacity:.8;cursor:progress}
     .button-outline{background:var(--background);color:var(--foreground);border-color:var(--input)}
     .button-outline:hover{background:var(--accent)}
@@ -75,9 +76,9 @@
     tbody tr:hover{background:var(--accent)}
     tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
     .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;border:1px solid transparent}
-    .badge.active{color:var(--success);background:var(--success-bg);border-color:#bbf7d055}
-    .badge.churn{color:var(--danger);background:var(--danger-bg);border-color:#fecaca55}
-    .badge.pend{color:var(--warning);background:var(--warning-bg);border-color:#fde68a55}
+    .badge.active{color:var(--success);background:var(--success-bg);border-color:var(--success-border)}
+    .badge.churn{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-border)}
+    .badge.pend{color:var(--warning);background:var(--warning-bg);border-color:var(--warning-border)}
     .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--muted-foreground)}
     .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle;margin-right:8px}
     .formgrid{display:grid;grid-template-columns:repeat(3,1fr) auto auto;gap:12px;align-items:end}
@@ -133,15 +134,15 @@
       return (
         <div>
           <div role="img" aria-label="Revenue mix for October: Pro 30 percent, Growth 25 percent, Starter 25 percent, Legacy 20 percent.">
-            <svg viewBox="0 0 120 120" width="160" height="160" style={{display:"block",margin:"0 auto"}}>
-              <circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" strokeWidth="14"/>
-              {segs.map(([c,p],i)=>{const len=(p/100)*C; const el=<circle key={i} cx="60" cy="60" r="44" fill="none" stroke={c} strokeWidth="14" strokeDasharray={`${len} ${C-len}`} strokeDashoffset={-off} transform="rotate(-90 60 60)" strokeLinecap="butt"/>; off+=len; return el;})}
-              <text x="60" y="58" textAnchor="middle" fontSize="18" fontWeight="600" fill="#0f172a">$9.4M</text>
-              <text x="60" y="72" textAnchor="middle" fontSize="9" fill="#64748b" letterSpacing="0.1em">ANNUAL RUN RATE</text>
+            <svg viewBox="0 0 120 120" width="180" height="180" style={{display:"block",margin:"0 auto"}}>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#e2e8f0" strokeWidth="10"/>
+              {segs.map(([c,p],i)=>{const len=(p/100)*C; const el=<circle key={i} cx="60" cy="60" r="44" fill="none" stroke={c} strokeWidth="10" strokeDasharray={`${len} ${C-len}`} strokeDashoffset={-off} transform="rotate(-90 60 60)" strokeLinecap="butt"/>; off+=len; return el;})}
+              <text x="60" y="58" textAnchor="middle" fontSize="16" fontWeight="600" fill="#0f172a">$9.4M</text>
+              <text x="60" y="70" textAnchor="middle" fontSize="6" fill="#64748b">ARR, annualized</text>
             </svg>
           </div>
           <div className="legend">
-            {segs.map(([c,p,n])=> <div key={n}><span className="swatch" style={{background:c}}></span>{n} <span style={{marginLeft:4,color:"#0f172a",fontVariantNumeric:"tabular-nums"}}>{p}%</span></div>)}
+            {segs.map(([c,p,n])=> <div key={n}><span className="swatch" style={{background:c}}></span>{n} <span style={{marginLeft:4,color:"var(--foreground)",fontVariantNumeric:"tabular-nums"}}>{p}%</span></div>)}
           </div>
         </div>
       );
