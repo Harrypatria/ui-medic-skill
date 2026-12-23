@@ -7,6 +7,28 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 11 applied (stage 07 — vibe-coding workflow)
+
+Closed stage 07 by writing the end-to-end workflow for taking a rough
+prompt to a release-gated web app through UI Medic.
+
+- `docs/vibe-coding-workflow.md` — seven phases (Brief, Frame,
+  Scaffold, Build-under-gate, Instrument, Observe, Release). Each
+  phase names the entry condition, the skill(s) invoked, the
+  evidence artefact produced, and the exit gate. Severity routes
+  through `ui-severity-engine`; code mutation only through
+  `ui-autofix` with written permission; telemetry only after the
+  `ui-behaviour-instrumentation` consent/sampling preconditions.
+  Explicitly refuses to call anything "working" without a run of
+  `ui-journey-tester` and the matching `ui-regression-test`.
+- `templates/vibe-coding-brief.md` — the Phase 1 brief that feeds
+  `ui-context-discovery`. Goals, users, non-goals, critical
+  journeys, constraints, success/failure definitions. The user
+  fills this; the agent does not invent it.
+
+Verification: `python scripts/validate.py` → "25 subskills, all
+checks passed". Documents only, no schema/skill inputs touched.
+
 ## 2026-12-23 — Batch 10 applied (community files)
 
 Added standard OSS community files, adopted and adapted from
