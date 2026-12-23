@@ -1,0 +1,35 @@
+---
+name: ui-medic-worklog
+description: Staged engineering log for UI Medic development. Updated per batch.
+---
+
+# UI Medic — Worklog
+
+Append-only. Latest first.
+
+## 2026-12-23 — Stage 01 audit complete, Batch 1 applied
+
+**Scope:** Full package audit before edits. Fix narrowest verified gaps.
+
+### Audit findings
+
+| ID | Severity | Status | Note |
+|---|---|---|---|
+| F-001 | P1 | open | 25 subskills share near-identical boilerplate; `## When to invoke` is one tag line with no concrete triggers. Deferred to batch 2–3 (3–6 subskills per batch). |
+| F-002 | P1 | fixed | `ui-autofix` stub (`Use for: repo.`) lacked permission gate and fix taxonomy. Rewritten. |
+| F-003 | P2 | fixed | Added `WORKLOG.md` and `KNOWN-LIMITATIONS.md`. |
+| F-004 | P3 | open | `telemetry-event.schema.json` has `additionalProperties: false`. Revisit in stage 08 (PostHog/Sentry integration). |
+
+### Pass evidence
+- `python -c "import json; json.load(...)"` on all 5 JSON files — OK.
+- `jsonschema.validate` on `sample-finding.json` and `telemetry-event.json` against their schemas — PASS.
+- SKILL.md references 25 skills; `ls skills/` shows 25 directories — counts match.
+
+### Changed files (batch 1)
+- `WORKLOG.md` (new)
+- `KNOWN-LIMITATIONS.md` (new)
+- `skills/ui-autofix/SKILL.md` (rewrite of When to invoke, Workflow, Output)
+
+### Next action
+Stage 03 batch 2 — rewrite the `When to invoke`, `Inputs` and `Workflow` for the 6 skills that mutate state or write code on behalf of the user:
+`ui-autofix` (done), `ui-journey-tester`, `ui-regression-test`, `ui-behaviour-instrumentation`, `ui-context-discovery`, `ui-root-cause`. These carry the highest blast radius if invoked with stub content.

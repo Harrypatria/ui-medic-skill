@@ -1,77 +1,73 @@
 ---
 name: ui-autofix
-description: Generate or apply scoped code repairs with permission.
+description: Generate or apply scoped code repairs for UI defects, with explicit permission and bounded blast radius.
 ---
 
 # ui-autofix
 
 ## Purpose
-Generate or apply scoped code repairs with permission. This subskill is part of UI Medic and must follow the root `SKILL.md` operating contract.
+The only UI Medic subskill that mutates user source code. Produces a targeted patch for a verified finding, runs the matching tests, and stops. Follows the root `SKILL.md` contract and the safety gate.
 
 ## When to invoke
-Use for: repo.
-Do not invoke when the task does not require this capability. The orchestrator selects relevant skills rather than running every skill for every task.
+Invoke when **all** of these hold:
+- A finding exists with a confirmed root cause or a top-ranked hypothesis plus a discriminating test (`evidence_type` is `observed`, `synthetic` or `telemetry_backed`).
+- The user has granted write access and named a target branch.
+- The fix fits within one or two files or a bounded refactor the user has acknowledged.
+
+Do **not** invoke when:
+- Only a symptom is known (route to `ui-root-cause` first).
+- The finding is in a third-party dependency (recommend an upgrade or pin, do not patch node_modules).
+- The requested action is a merge, a deploy, or a change to production configuration.
+- The repair would require broad architectural change — stop and surface the trade-off instead.
 
 ## Inputs
-- Target application, route, repository or authorised data source.
-- Task objective and scope.
-- Available access level and environment.
-- Product context, critical journeys and acceptance criteria where available.
-- Tool availability and constraints.
-- Existing findings or baseline artefacts when relevant.
+- Finding JSON conforming to `schemas/finding.schema.json` with `root_cause` or top hypothesis.
+- Repository path, target branch, and permission to write.
+- Test command(s) that exercise the affected journey.
+- Acceptance criteria for the fix (what must be true after the patch).
+- Design tokens / accessibility baseline, when the fix touches UI surface.
 
 ## Workflow
-Default to recommendation. Require explicit write permission and target branch. Make minimal changes, preserve contracts, add tests, avoid suppressing errors, and never merge/deploy without approval.
-
-1. Confirm scope, access and safety constraints.
-2. Inspect available evidence and identify what is missing.
-3. Choose the least invasive method that can answer the task.
-4. Execute only checks supported by available tools.
-5. Record exact routes, environment, timestamps, conditions and tool coverage where relevant.
-6. Separate observed, synthetic, telemetry-backed, inferred and unknown information.
-7. Produce actionable findings with reproduction/evidence and confidence.
-8. State limitations and the next discriminating test.
+1. **Confirm permission and scope.** Refuse if any item in *When to invoke* fails.
+2. **Reproduce the failure** on the current `HEAD` of the target branch. If it does not reproduce, stop and reclassify the finding as `INCONCLUSIVE`.
+3. **Identify the narrowest responsible layer.** Prefer the layer that owns the invariant (state reducer, validator, accessibility attribute, token) over a UI-local workaround.
+4. **Draft the patch** as a unified diff. Preserve unrelated behaviour and user changes; do not reformat untouched code.
+5. **Add or extend a regression test** that would have caught the finding. The test must fail on `HEAD` without the patch.
+6. **Run the matched tests** — unit, journey, or relevant linter. Never weaken assertions, remove `aria-*` attributes, suppress errors, or widen a type to make a check pass.
+7. **Record the result** in a finding update: `verification.status`, tests run, before/after evidence.
+8. **Stop.** Do not merge, deploy, open a PR, or reformat the repository.
 
 ## Output contract
-**Primary output:** Patch, diff and test results.
+**Primary output:** Unified diff, list of tests run, and the updated finding JSON.
 
-Include:
-- Scope and evidence source.
-- Method and coverage.
-- Findings with stable IDs and P0–P3 severity where a defect exists.
-- Confidence and rationale, separate from severity.
-- Route/component/environment.
-- User impact and business impact where supportable.
-- Reproduction steps or reason reproduction is unavailable.
-- Recommended next action and verification criteria.
-- Limitations and unknowns.
-
-Use `schemas/finding.schema.json` for defects and `schemas/quality-report.schema.json` for an overall report. Do not fabricate values to fill optional fields.
+Required fields:
+- `diff` — patch text, rooted at repo top.
+- `files_touched` — list of paths.
+- `tests_run` — command and result (`PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`).
+- `regression_test_added` — path and name.
+- `verification` — `status`, tests, result, evidence references.
+- `rollback_plan` — exact command or revert SHA strategy.
 
 ## Decision rules
-- A symptom is not automatically a root cause.
-- A heuristic is a candidate, not proof.
-- Do not call a check passed unless it was run.
-- Do not turn missing data into a zero or a perfect score.
-- Avoid duplicate findings; link related evidence to one canonical issue where appropriate.
-- Escalate security, privacy, data-loss and critical-journey risks.
-- Respect user approval boundaries for source edits and production actions.
+- `OBSERVE` and `RECOMMEND` are the defaults. `REPAIR` only after explicit authorisation.
+- A green test is proof of a passing assertion, not a proof of the fix; the added regression test must target the specific failure mode.
+- Prefer removing a bug to adding a workaround. Prefer fixing an invariant to catching it downstream.
+- If the fix touches accessibility, performance budgets, or security, flag it for a second check from `ui-accessibility-audit`, `ui-performance-audit`, or a security review before marking `fixed`.
 
 ## Failure modes and mitigations
-- **Insufficient access:** return a bounded result and request the minimum additional access.
-- **Unreliable evidence:** repeat under controlled conditions or mark inconclusive.
-- **Ambiguous expected behaviour:** ask for acceptance criteria or provide alternative interpretations.
-- **Dynamic/flaky target:** capture environment, wait strategy and repeated-run variance.
-- **Sensitive data exposure:** stop capture, redact evidence and report the privacy concern.
-- **Tool unavailable:** describe the intended check and mark it `BLOCKED` or `NOT_RUN`; never simulate a tool result.
+- **Patch does not resolve the finding:** revert, reopen the finding with the new evidence, and route to `ui-root-cause`.
+- **Patch resolves the symptom but breaks another test:** revert; either widen scope with user approval or decline the fix.
+- **Branch is dirty or ahead of the user's working copy:** stop and ask before rebasing or stashing their work.
+- **No test infrastructure for the affected journey:** add the minimum test harness required, then the regression test. Declare the added infra in the output.
+- **Tool unavailable (no test runner, no linter):** mark the relevant checks `BLOCKED`; do not simulate a result.
 
 ## Acceptance criteria
-- Output is traceable to actual evidence.
-- Claims do not exceed available access or sample coverage.
-- Findings are reproducible or explicitly marked non-reproducible.
-- Severity, confidence and impact are independently reasoned.
-- Recommended action is specific and testable.
-- No unauthorised state-changing action was performed.
+- Diff is minimal and scoped to the finding.
+- A regression test that fails before and passes after the patch exists.
+- All previously-passing tests still pass.
+- No accessibility semantics, security guard, or type narrowness was removed to make the check pass.
+- Finding is updated with verified evidence.
+- No merge, deploy, or branch push unless explicitly requested in the same turn.
 
 ## Related skills
-Coordinate with `ui-context-discovery`, `ui-severity-engine`, `ui-root-cause`, `ui-regression-test` and the orchestrator when relevant.
+`ui-root-cause` (upstream — supplies the cause), `ui-regression-test` (downstream — extends suite), `ui-severity-engine` (confirms severity before fix is marked `fixed`), `ui-context-discovery` (consulted when the fix touches project conventions).
