@@ -7,6 +7,29 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 6 applied (CI wiring + validator)
+
+Added:
+- `scripts/validate.py` — executes the checks we had been running manually:
+  root `SKILL.md` and every `skills/*/SKILL.md` have YAML frontmatter with
+  `name` and `description`; frontmatter `name` matches directory; no
+  legacy `Use for:` stub; every JSON under `schemas/` and `examples/`
+  parses; each example conforms to the schema with the matching stem.
+- `scripts/requirements.txt` — jsonschema + PyYAML.
+- `.github/workflows/ci.yml` — runs the validator and asserts repo
+  invariants (required root files, >=25 subskills, no stubs).
+- `.github/workflows/validate-skills.yml` — dedicated skill-pack
+  validator; makes the `Skills` README badge go live.
+- `.github/workflows/publish.yml` — on `v*.*.*` tag, validates, zips
+  the skill pack, and creates a GitHub Release with the archive.
+
+Verification: `python scripts/validate.py` → "25 subskills, all checks
+passed". Three workflow YAMLs parse.
+
+Makes the CI/Skills/Publish README badges resolvable. Publish only
+runs when a `v*.*.*` tag is pushed, so it will show "no status" until
+the first release tag.
+
 ## 2026-12-23 — Batch 5 applied + README badges
 
 Rewrote the 7 remaining subskills:

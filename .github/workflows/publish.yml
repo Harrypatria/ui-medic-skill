@@ -1,0 +1,51 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install validator dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Validate before release
+        run: python scripts/validate.py
+
+      - name: Package skill pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARCHIVE="ui-medic-skill-${VERSION}.zip"
+          zip -r "${ARCHIVE}" \
+            SKILL.md README.md LICENSE CHANGELOG.md \
+            WORKLOG.md KNOWN-LIMITATIONS.md \
+            prompt.md \
+            skills schemas examples templates assets tests \
+            scripts/validate.py scripts/requirements.txt
+          echo "ARCHIVE=${ARCHIVE}" >> "${GITHUB_ENV}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ARCHIVE }}
+          generate_release_notes: true
