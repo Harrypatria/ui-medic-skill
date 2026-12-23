@@ -7,6 +7,32 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 10 applied (community files)
+
+Added standard OSS community files, adopted and adapted from
+`Harrypatria/senior-fde`:
+
+- `CODE_OF_CONDUCT.md` — Contributor Covenant v2.1, enforcement
+  address `hpatria85@gmail.com`.
+- `CONTRIBUTING.md` — four PR shapes specific to ui-medic:
+  SKILL.md edits, schema changes, script changes, docs. Each
+  shape names the local check that must exit 0 before pushing.
+- `AGENTS.md` — short operating contract for agent harnesses:
+  orchestrator first, severity through `ui-severity-engine`,
+  `ui-autofix` only with written permission, telemetry only when
+  consent/sampling preconditions are met, verify before claiming
+  pass.
+- `.github/ISSUE_TEMPLATE/bug_report.md`
+- `.github/ISSUE_TEMPLATE/feature_request.md`
+- `.github/PULL_REQUEST_TEMPLATE.md` — mirrors CONTRIBUTING shapes;
+  requires the validator transcript pasted into every PR.
+
+SECURITY.md was left untouched — the one written in batch 7 is
+more fit-for-purpose than a generic one.
+
+Verification: `python scripts/validate.py` → "25 subskills, all
+checks passed". None of the added files change validator inputs.
+
 ## 2026-12-23 — Batch 9 applied (stage 08 — ingest adapters)
 
 Closed the open half of stage 08 (schema shipped in batch 7; adapter
