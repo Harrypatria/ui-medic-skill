@@ -7,6 +7,32 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 8 applied (stage 06 — URL scanner)
+
+Shipped the `BROWNFIELD_URL` entry point as a real tool:
+
+- `scripts/url_scan.py` — stdlib-only passive scanner. One GET, no
+  JS, no auth. Checks status (5xx/4xx), 4 security headers
+  (CSP/HSTS/XCTO/Referrer-Policy), and 4 HTML hygiene signals
+  (title/viewport/lang/anchor-without-href ratio). Each failed check
+  emits one finding with explicit "one synthetic fetch" scope and
+  `scope`/`frequency` phrased accordingly.
+- `examples/finding-url-scan.json` — the first finding produced by
+  running the scanner against https://example.com/. Named so the
+  validator's progressive `-suffix` match resolves to
+  `schemas/finding.schema.json`.
+- `docs/url-scanner.md` — checks matrix, boundaries ("not
+  Lighthouse, not axe"), and explicit anti-claims (no field data,
+  no DOM/state model).
+
+Scanner respects stage 05 controls: no auth attempts, honours the
+"one GET" contract, routes severity through the ui-severity-engine
+rather than inventing a scale.
+
+Verification: validator → "25 subskills, all checks passed"; running
+`url_scan.py https://example.com/` produces 4 findings that each
+validate against `schemas/finding.schema.json`.
+
 ## 2026-12-23 — Batch 7 applied (stage 05 + F-004)
 
 **F-004 closed.** `schemas/telemetry-event.schema.json` now defines
