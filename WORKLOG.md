@@ -7,6 +7,35 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 9 applied (stage 08 — ingest adapters)
+
+Closed the open half of stage 08 (schema shipped in batch 7; adapter
+mapping was still missing).
+
+- `docs/ingest/posthog.md` — field-by-field mapping from PostHog
+  capture events to `schemas/telemetry-event.schema.json`. Explicit
+  allow-lists for `properties` and `vendor_properties.extras` so we
+  do not pass the whole event bag.
+- `docs/ingest/sentry.md` — field-by-field mapping from Sentry
+  (error, transaction, breadcrumb). Documented PII drop list:
+  `user.email`, `user.ip_address`, `user.username` are never copied
+  even when present; stack frames stay in Sentry and are only linked
+  by `vendor_properties.event_id`.
+- `scripts/ingest.py` — stdlib-only normaliser implementing both
+  mappings. Accepts one JSON object, a JSON array, or JSONL on stdin.
+  Unmapped vendor events are dropped (not coerced). Respects the
+  allow-lists; drops email/username/ip; requires caller to supply
+  `--environment` and `--consent` because the vendor payload does
+  not carry a reliable consent signal.
+- `examples/telemetry-event-sentry.json` — a schema-conforming
+  normalised Sentry error. Named so the validator's progressive
+  `-suffix` match resolves to `telemetry-event`.
+
+Verification: ran `ingest.py` against synthetic PostHog and Sentry
+payloads; both outputs validate against the schema. The Sentry run
+confirmed the email field was dropped as designed.
+`python scripts/validate.py` → "25 subskills, all checks passed".
+
 ## 2026-12-23 — Batch 8 applied (stage 06 — URL scanner)
 
 Shipped the `BROWNFIELD_URL` entry point as a real tool:
