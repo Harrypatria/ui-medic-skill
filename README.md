@@ -1,5 +1,10 @@
 # UI Medic
 
+![UI Medic banner](assets/banner.jpeg)
+
+[![npm version](https://img.shields.io/npm/v/ui-medic-skill?style=flat-square&logo=npm&logoColor=white&color=F59E0B&label=npm)](https://www.npmjs.com/package/ui-medic-skill)
+[![npm downloads](https://img.shields.io/npm/dm/ui-medic-skill?style=flat-square&color=10B981&label=downloads)](https://www.npmjs.com/package/ui-medic-skill)
+
 [![CI](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/ci.yml)
 [![Skills](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/validate-skills.yml)
 [![Publish](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/publish.yml/badge.svg)](https://github.com/Harrypatria/ui-medic-skill/actions/workflows/publish.yml)
@@ -22,7 +27,17 @@ UI Medic is a modular, evidence-led agent skill system for building, inspecting,
 
 > **Core principle:** a URL-only scan can observe the application now and run synthetic tests. It cannot truthfully report historical real-user behaviour such as “27 users repeatedly clicked Save” unless authorised telemetry or instrumentation provides that evidence.
 
-![UI Medic lifecycle](assets/ui-medic-lifecycle.svg)
+![UI Medic lifecycle](assets/lifecycle.jpeg)
+
+## Install
+
+```bash
+# as an npm package (contains the skill pack files)
+npm install ui-medic-skill
+
+# or clone and use directly as an Agent Skill pack
+git clone https://github.com/Harrypatria/ui-medic-skill
+```
 
 ## What this repository contains
 
@@ -33,7 +48,7 @@ UI Medic is a modular, evidence-led agent skill system for building, inspecting,
 - `templates/` — reusable checklists, report template, project context and integration contracts.
 - `examples/` — sample report and event payloads. All metrics are illustrative.
 - `tests/` — benchmark design and validation plan.
-- `assets/` — original SVG diagrams used in this README and documentation.
+- `assets/` — banner and diagrams used in this README and documentation (JPEG; original SVG sources retained).
 
 ## Quick start
 
@@ -55,7 +70,7 @@ Prompt:
 
 > Use UI Medic from the beginning of this greenfield project. First frame the product, users, business outcome, core journeys, constraints and acceptance criteria. Do not start coding until you have produced a concise product brief and implementation plan. Then build in small vertical slices, run the relevant UI Medic subskills after each slice, and maintain a live defect register and test suite.
 
-![UI Medic quality loop](assets/ui-medic-quality-loop.svg)
+![UI Medic quality loop](assets/quality_loop.jpeg)
 
 ## Operating modes
 

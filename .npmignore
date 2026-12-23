@@ -1,0 +1,6 @@
+.github/
+.git/
+WORKLOG.md
+tests/benchmark/fixtures/
+*.pyc
+__pycache__/

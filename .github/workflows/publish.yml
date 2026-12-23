@@ -8,14 +8,13 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,10 +37,11 @@ jobs:
           ARCHIVE="ui-medic-skill-${VERSION}.zip"
           zip -r "${ARCHIVE}" \
             SKILL.md README.md LICENSE CHANGELOG.md \
-            WORKLOG.md KNOWN-LIMITATIONS.md \
-            prompt.md \
-            skills schemas examples templates assets tests \
-            scripts/validate.py scripts/requirements.txt
+            AGENTS.md KNOWN-LIMITATIONS.md SECURITY.md \
+            CODE_OF_CONDUCT.md CONTRIBUTING.md \
+            prompt.md package.json \
+            skills schemas examples templates assets tests docs \
+            scripts/validate.py scripts/requirements.txt scripts/url_scan.py scripts/ingest.py scripts/benchmark.py
           echo "ARCHIVE=${ARCHIVE}" >> "${GITHUB_ENV}"
 
       - name: Create GitHub Release
@@ -49,3 +49,27 @@ jobs:
         with:
           files: ${{ env.ARCHIVE }}
           generate_release_notes: true
+
+  npm:
+    needs: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Sync package.json version with tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          npm version --no-git-tag-version --allow-same-version "${VERSION}"
+
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

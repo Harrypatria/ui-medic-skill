@@ -2,9 +2,11 @@
 
 All notable changes to UI Medic are recorded here. Versions follow SemVer. Entries are grouped `Added` / `Changed` / `Fixed`.
 
-## Unreleased
+## 1.1.0 — 2026-12-23
 
 ### Added
+- `package.json` + `.npmignore` + npm publish job in `.github/workflows/publish.yml`. Tagging `vX.Y.Z` cuts a GitHub Release and publishes `ui-medic-skill` to npm with provenance.
+- `assets/banner.jpeg`, `assets/lifecycle.jpeg`, `assets/quality_loop.jpeg` — JPEG renders used by README in place of the SVG sources.
 - `scripts/validate.py` + `scripts/requirements.txt` — formalises frontmatter, name-matches-directory, no-stub, schema-parse, and example-vs-schema checks. Drives the `Skills` badge.
 - `.github/workflows/ci.yml`, `.github/workflows/validate-skills.yml`, `.github/workflows/publish.yml` — CI gate, Skills validator, and tag-triggered Release packaging.
 - `scripts/url_scan.py` — passive URL scanner. One unauthenticated GET; emits findings that conform to `schemas/finding.schema.json`. Documented in `docs/url-scanner.md`.

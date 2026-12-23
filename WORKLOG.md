@@ -7,6 +7,32 @@ description: Staged engineering log for UI Medic development. Updated per batch.
 
 Append-only. Latest first.
 
+## 2026-12-23 — Batch 16 applied (v1.1.0 release prep: JPEG assets, npm publish)
+
+- `README.md`: top-of-page banner now `assets/banner.jpeg`;
+  lifecycle diagram now `assets/lifecycle.jpeg`; quality-loop
+  diagram now `assets/quality_loop.jpeg`. Original SVGs retained
+  under `assets/` for reference. Added npm version/downloads
+  shields and an Install section (`npm install ui-medic-skill`
+  or `git clone`).
+- `package.json` + `.npmignore`: npm distribution metadata.
+  `files` allow-list ships SKILL.md, README, LICENSE, CHANGELOG,
+  AGENTS, KNOWN-LIMITATIONS, SECURITY, CoC, Contributing,
+  prompt.md, and the skills/schemas/examples/templates/docs/
+  scripts/tests/assets directories.
+- `.github/workflows/publish.yml`: on `v*.*.*`, (1) validate +
+  zip skill pack + attach to GitHub Release, (2) `npm publish
+  --access public --provenance` using `secrets.NPM_TOKEN`.
+  Provenance requires `id-token: write` permission, which is
+  added.
+- `CHANGELOG.md`: cut `1.1.0 — 2026-12-23` from the Unreleased
+  section.
+
+Material note: the npm step requires `NPM_TOKEN` to be set in
+repo Actions secrets. Without it the release job still succeeds;
+the npm job will fail with an auth error. Tagging and release are
+driven below by the user.
+
 ## 2026-12-23 — Batch 15 applied (stage 12 — independent final review)
 
 Produced `docs/final-review.md` — independent scorecard across all
