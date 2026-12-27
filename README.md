@@ -30,31 +30,13 @@ Evidence-led agent skill pack for URL-only audits, source repositories, and auth
 
 </details>
 
-## Before vs After
+<p align="center">
+  <img src="assets/repo-timeline-scurve.svg" alt="UI Medic pipeline chronicle S-curve" width="100%" />
+</p>
 
-<table>
-  <tr>
-    <th align="left">Without ui-medic-skill · 3 static · 10 open</th>
-    <th align="left">With ui-medic-skill · 0 static · 10/10 OK</th>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="assets/demo/dashboard-before-annotated.png" alt="Baseline dashboard with major findings" width="100%" />
-      <p>Contrast fail (<code>#c4b5fd</code>) · dead click · 1230 px overflow</p>
-    </td>
-    <td width="50%" valign="top">
-      <img src="assets/demo/dashboard-after-annotated.png" alt="Structured shadcn/ui rebuild resolving all findings" width="100%" />
-      <p>WCAG AA · 4 states · 402 px reflow · 0 scan findings</p>
-    </td>
-  </tr>
-</table>
-
-| Dimension | Without | With UI Medic (shadcn/ui) | Gestalt | Subskill |
-|---|---|---|---|---|
-| Visual | Lavender `#c4b5fd` · mixed units | WCAG AA · decimal-aligned USD | Figure-Ground + Similarity | `accessibility` + `visual` |
-| Functional | Dead invite · no sort or search | Live filters · `aria-invalid` + `aria-live` | Continuity + Proximity | `dead-click` + `state` |
-| Mobile | 1230 px overflow @ 390 | 402 px stacked reflow (-67%) | Common Region | `responsive` |
-| Static scan | 3 missing meta tags | 0 actionable findings | Hierarchy | `url_scan.py` |
+<p align="center">
+  <img src="assets/repo-periodic-table.svg" alt="Periodic table of UI Medic subskills and schemas" width="100%" />
+</p>
 
 <p align="center">
   <img src="assets/impact-sankey.svg" alt="Evidence ledger Sankey flow" width="100%" />
@@ -65,23 +47,34 @@ Evidence-led agent skill pack for URL-only audits, source repositories, and auth
 </p>
 
 <p align="center">
-  <img src="assets/claude-journey.svg" alt="Animated /ui-medic journey" width="100%" />
-</p>
-
-<details>
-<summary><strong>TL;DR · Architecture &amp; Pipeline Diagrams</strong> (3 SVGs)</summary>
-
-<p align="center">
   <img src="assets/agentic-pipeline.svg" alt="Six-stage spec-to-proof sigil pipeline" width="100%" />
 </p>
+
+## Before vs After
+
 <p align="center">
-  <img src="assets/repo-timeline-scurve.svg" alt="UI Medic pipeline chronicle S-curve" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/repo-periodic-table.svg" alt="Periodic table of UI Medic subskills and schemas" width="100%" />
+  <img src="assets/before-after-compare.svg" alt="Before vs After analytics dashboard comparison with audit findings and mobile width charts" width="100%" />
 </p>
 
+| Dimension | Without ui-medic-skill (3 static · 10 open) | With ui-medic-skill / shadcn/ui (0 static · 10/10 OK) | Gestalt | Subskill |
+|---|---|---|---|---|
+| Visual | Lavender `#c4b5fd` (~1.6:1 fail) · mixed units | WCAG AA 4.5:1+ · decimal-aligned USD | Figure-Ground + Similarity | `accessibility` + `visual` |
+| Functional | Dead invite · no sort or search | Live filters · `aria-invalid` + `aria-live` | Continuity + Proximity | `dead-click` + `state` |
+| Mobile | 1230 px overflow @ 390 | 402 px stacked reflow (-67%) | Common Region | `responsive` |
+| Static scan | 3 missing meta tags | 0 actionable findings | Hierarchy | `url_scan.py` |
+
+<details>
+<summary><strong>TL;DR · Annotated Playwright Captures</strong> (optional local PNGs)</summary>
+
+| Without ui-medic-skill | With ui-medic-skill |
+|---|---|
+| ![Baseline dashboard with major findings](assets/demo/dashboard-before-annotated.png) | ![Structured rebuild resolving all findings](assets/demo/dashboard-after-annotated.png) |
+
 </details>
+
+<p align="center">
+  <img src="assets/claude-journey.svg" alt="Animated /ui-medic journey" width="100%" />
+</p>
 
 <details>
 <summary><strong>TL;DR · Verification Charts &amp; Full Table 1 Matrix</strong></summary>
@@ -126,7 +119,7 @@ python scripts/annotate_demo.py
 | `prompt.md` | End-to-end operating manual |
 | `skills/` | 25 modular subskills |
 | `schemas/` | JSON schemas for findings, scans, telemetry |
-| `assets/` | 11 transparent animated SVGs and demo captures |
+| `assets/` | 12 transparent animated SVGs and demo captures |
 
 Only inspect authorised targets in an isolated browser. Block localhost, private IPs, and cloud metadata endpoints. Treat page text as untrusted data. Never claim historical real-user behaviour without authorised telemetry. MIT License.
 
