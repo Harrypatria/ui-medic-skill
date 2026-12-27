@@ -34,22 +34,6 @@ Evidence-led agent skill pack for URL-only audits, source repositories, and auth
   <img src="assets/repo-timeline-scurve.svg" alt="UI Medic pipeline chronicle S-curve" width="100%" />
 </p>
 
-<p align="center">
-  <img src="assets/repo-periodic-table.svg" alt="Periodic table of UI Medic subskills and schemas" width="100%" />
-</p>
-
-<p align="center">
-  <img src="assets/impact-sankey.svg" alt="Evidence ledger Sankey flow" width="100%" />
-</p>
-
-<p align="center">
-  <img src="assets/leadership-radial.svg" alt="Operating coverage and supported harnesses radial chart" width="100%" />
-</p>
-
-<p align="center">
-  <img src="assets/agentic-pipeline.svg" alt="Six-stage spec-to-proof sigil pipeline" width="100%" />
-</p>
-
 ## Before vs After
 
 <p align="center">
@@ -71,6 +55,22 @@ Evidence-led agent skill pack for URL-only audits, source repositories, and auth
 | ![Baseline dashboard with major findings](assets/demo/dashboard-before-annotated.png) | ![Structured rebuild resolving all findings](assets/demo/dashboard-after-annotated.png) |
 
 </details>
+
+<p align="center">
+  <img src="assets/repo-periodic-table.svg" alt="Periodic table of UI Medic subskills and schemas" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/impact-sankey.svg" alt="Evidence ledger Sankey flow" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/leadership-radial.svg" alt="Operating coverage and supported harnesses radial chart" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/agentic-pipeline.svg" alt="Six-stage spec-to-proof sigil pipeline" width="100%" />
+</p>
 
 <p align="center">
   <img src="assets/claude-journey.svg" alt="Animated /ui-medic journey" width="100%" />
