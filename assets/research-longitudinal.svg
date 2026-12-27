@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" width="1200" height="268" role="img" aria-labelledby="rl-title rl-desc">
+  <title id="rl-title">Before vs After Audit Verification Grid</title>
+  <desc id="rl-desc">Three-stage by six-dimension verification grid comparing BEFORE baseline, static scanner check, and AFTER rebuild using accent fill-opacity scaling and WCAG AA contrast text.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+        --on-accent: #FFFFFF;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+          --on-accent: #FFFFFF;
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .rl-row {
+        animation: rlFade 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes rlFade {
+        0% { opacity: 0.36; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        95% { opacity: 0.4; }
+        100% { opacity: 0.36; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rl-row {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <text x="32" y="40" font-size="19" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">03. BEFORE VS AFTER VERIFICATION GRID</text>
+  <text x="1168" y="38" text-anchor="end" font-size="9.6" font-weight="500" fill="var(--muted)" class="mono">6 DIMENSIONS · OPACITY = VERIFIED PASS COVERAGE</text>
+  <line x1="32" y1="52" x2="1168" y2="52" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Column Headers (6 dimensions x 152px wide, gap 10px, starting x=206) -->
+  <g font-size="9.2" font-weight="700" fill="var(--muted)" text-anchor="middle" class="mono">
+    <text x="282" y="75">ACCESSIBILITY</text>
+    <text x="444" y="75">SLOP / GOV</text>
+    <text x="606" y="75">FUNCTIONAL</text>
+    <text x="768" y="75">RESPONSIVE</text>
+    <text x="930" y="75">STATE</text>
+    <text x="1092" y="75">VISUAL</text>
+  </g>
+
+  <!-- Row 1: BEFORE Baseline -->
+  <g class="rl-row" transform="translate(0, 86)">
+    <text x="32" y="19" font-size="11.5" font-weight="700" fill="var(--ink-2)">BEFORE Baseline</text>
+    <text x="32" y="33" font-size="8.4" fill="var(--muted)" class="mono">10 open findings</text>
+    <rect x="206" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.12" stroke="var(--rule)" stroke-width="1" />
+    <text x="282" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-2)" class="mono">P1 / P2</text>
+
+    <rect x="368" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.14" stroke="var(--rule)" stroke-width="1" />
+    <text x="444" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-2)" class="mono">3 open</text>
+
+    <rect x="530" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.10" stroke="var(--rule)" stroke-width="1" />
+    <text x="606" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-2)" class="mono">dead click</text>
+
+    <rect x="692" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.12" stroke="var(--rule)" stroke-width="1" />
+    <text x="768" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-2)" class="mono">1230 px</text>
+
+    <rect x="854" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.13" stroke="var(--rule)" stroke-width="1" />
+    <text x="930" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-2)" class="mono">idle only</text>
+
+    <rect x="1016" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.15" stroke="var(--rule)" stroke-width="1" />
+    <text x="1092" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-2)" class="mono">mixed units</text>
+  </g>
+
+  <!-- Row 2: Scan & Gate -->
+  <g class="rl-row" transform="translate(0, 138)" style="animation-delay:0.14s">
+    <text x="32" y="19" font-size="11.5" font-weight="700" fill="var(--ink)">Scan &amp; Gate</text>
+    <text x="32" y="33" font-size="8.4" fill="var(--muted)" class="mono">url_scan.py + capture</text>
+    <rect x="206" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.34" stroke="var(--rule)" stroke-width="1" />
+    <text x="282" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)" class="mono">3 static</text>
+
+    <rect x="368" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.30" stroke="var(--rule)" stroke-width="1" />
+    <text x="444" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)" class="mono">labelled</text>
+
+    <rect x="530" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.38" stroke="var(--rule)" stroke-width="1" />
+    <text x="606" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)" class="mono">repro shot</text>
+
+    <rect x="692" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.36" stroke="var(--rule)" stroke-width="1" />
+    <text x="768" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)" class="mono">390 px log</text>
+
+    <rect x="854" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.32" stroke="var(--rule)" stroke-width="1" />
+    <text x="930" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)" class="mono">DOM trace</text>
+
+    <rect x="1016" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.28" stroke="var(--rule)" stroke-width="1" />
+    <text x="1092" y="25" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink)" class="mono">1280x900</text>
+  </g>
+
+  <!-- Row 3: AFTER Rebuild (contrast token ensures crisp legibility on custom colors) -->
+  <g class="rl-row" transform="translate(0, 190)" style="animation-delay:0.28s">
+    <text x="32" y="19" font-size="11.5" font-weight="800" fill="var(--accent)">AFTER Rebuild</text>
+    <text x="32" y="33" font-size="8.4" fill="var(--accent)" class="mono">0 static scan findings</text>
+    <rect x="206" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.94" />
+    <text x="282" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--on-accent)" class="mono">OK · AA</text>
+
+    <rect x="368" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.90" />
+    <text x="444" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--on-accent)" class="mono">OK · clean</text>
+
+    <rect x="530" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.98" />
+    <text x="606" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--on-accent)" class="mono">OK · live</text>
+
+    <rect x="692" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.96" />
+    <text x="768" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--on-accent)" class="mono">OK · 402 px</text>
+
+    <rect x="854" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.92" />
+    <text x="930" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--on-accent)" class="mono">OK · 4 states</text>
+
+    <rect x="1016" y="0" width="152" height="42" rx="4" fill="var(--accent)" fill-opacity="0.88" />
+    <text x="1092" y="25" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--on-accent)" class="mono">OK · aligned</text>
+  </g>
+
+  <!-- Bottom Legend (Gestalt closure + quick reading scale) -->
+  <text x="32" y="254" font-size="8.4" fill="var(--muted)" class="mono">Fills use var(--accent) with fill-opacity so custom palette picks recolor every cell cleanly.</text>
+  <g transform="translate(970, 244)" font-size="8.0" fill="var(--muted)" class="mono">
+    <text x="0" y="10">open</text>
+    <rect x="28" y="2" width="16" height="9" rx="1.5" fill="var(--accent)" fill-opacity="0.14" stroke="var(--rule)" stroke-width="0.6" />
+    <rect x="47" y="2" width="16" height="9" rx="1.5" fill="var(--accent)" fill-opacity="0.34" stroke="var(--rule)" stroke-width="0.6" />
+    <rect x="66" y="2" width="16" height="9" rx="1.5" fill="var(--accent)" fill-opacity="0.64" />
+    <rect x="85" y="2" width="16" height="9" rx="1.5" fill="var(--accent)" fill-opacity="0.94" />
+    <text x="107" y="10">verified OK</text>
+  </g>
+</svg>

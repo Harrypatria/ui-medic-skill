@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">UI Medic Hero Masthead</title>
+  <desc id="hero-desc">Title-case UI Medic masthead with value hook, 4-column metric ledger, and a 7-node bidirectional arc Sankey representing the web application diagnostic lifecycle.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+        --on-accent: #FFFFFF;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+          --on-accent: #FFFFFF;
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .arc-base {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: arcDraw 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .arc-delay-1 { animation-delay: 0.14s; }
+      .arc-delay-2 { animation-delay: 0.28s; }
+      .arc-delay-3 { animation-delay: 0.42s; }
+      .arc-delay-4 { animation-delay: 0.56s; }
+      .arc-delay-5 { animation-delay: 0.70s; }
+
+      .crown-arc {
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: crownDraw 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .crown-signal {
+        stroke-dasharray: 14 86;
+        stroke-dashoffset: 14;
+        animation: signalPulse 9.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .node-halo {
+        animation: nodePulse 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .dot-pulse {
+        animation: dotBeat 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      @keyframes arcDraw {
+        0% { stroke-dashoffset: 100; opacity: 0.12; }
+        22% { stroke-dashoffset: 0; opacity: 1; }
+        78% { stroke-dashoffset: 0; opacity: 1; }
+        94% { stroke-dashoffset: -100; opacity: 0.15; }
+        100% { stroke-dashoffset: 100; opacity: 0.12; }
+      }
+      @keyframes crownDraw {
+        0% { stroke-dashoffset: 100; opacity: 0.18; }
+        20% { stroke-dashoffset: 0; opacity: 1; }
+        80% { stroke-dashoffset: 0; opacity: 1; }
+        95% { stroke-dashoffset: -100; opacity: 0.2; }
+        100% { stroke-dashoffset: 100; opacity: 0.18; }
+      }
+      @keyframes signalPulse {
+        0% { stroke-dashoffset: 14; opacity: 0; }
+        12% { opacity: 1; }
+        78% { stroke-dashoffset: -100; opacity: 1; }
+        90% { stroke-dashoffset: -100; opacity: 0; }
+        100% { stroke-dashoffset: 14; opacity: 0; }
+      }
+      @keyframes nodePulse {
+        0% { opacity: 0.4; }
+        16% { opacity: 1; }
+        82% { opacity: 1; }
+        96% { opacity: 0.45; }
+        100% { opacity: 0.4; }
+      }
+      @keyframes dotBeat {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.38; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .arc-base, .crown-arc, .crown-signal, .node-halo, .dot-pulse {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+        .crown-signal { opacity: 0 !important; }
+      }
+    </style>
+    <linearGradient id="heroCrownGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" />
+      <stop offset="50%" stop-color="var(--accent-hi)" />
+      <stop offset="100%" stop-color="var(--accent)" />
+    </linearGradient>
+    <filter id="heroSoftGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Left Masthead Zone (x = 28..768) -->
+  <g transform="translate(28, 0)">
+    <!-- Eyebrow Row -->
+    <circle cx="5" cy="40" r="3.5" fill="var(--accent)" class="dot-pulse" />
+    <text x="17" y="43.5" font-size="9.6" font-weight="600" letter-spacing="0.06em" fill="var(--muted)" class="mono">AGENT SKILLS STANDARD · EVIDENCE-LED WEB AUDITOR</text>
+    <a href="https://github.com/Harrypatria/ui-medic-skill">
+      <text x="740" y="43.5" text-anchor="end" font-size="9.6" font-weight="500" fill="var(--accent)" class="mono">Harrypatria/ui-medic-skill</text>
+    </a>
+    <line x1="0" y1="56" x2="740" y2="56" stroke="var(--rule)" stroke-width="1" />
+
+    <!-- Title Case Display Name -->
+    <text x="0" y="114" font-size="52" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">UI Medic</text>
+
+    <!-- Value Hook & Role Line (Gestalt proximity grouping) -->
+    <text x="0" y="145" font-size="16" font-weight="600" fill="var(--ink-2)">Find what is broken. Understand why. Fix it. Prove it works.</text>
+    <text x="0" y="167" font-size="9.4" font-weight="500" fill="var(--muted)" class="mono">Prototype to Production · URL-Only, White-Box &amp; Telemetry · MIT License</text>
+
+    <!-- Outlined Action Buttons (rx="6", crisp horizontal rhythm) -->
+    <a href="https://www.npmjs.com/package/ui-medic-skill">
+      <rect x="0" y="185" width="192" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+      <text x="96" y="205" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)" class="mono">npm i ui-medic-skill</text>
+    </a>
+    <a href="https://github.com/Harrypatria/ui-medic-skill">
+      <rect x="204" y="185" width="148" height="32" rx="6" fill="none" stroke="var(--rule)" stroke-width="1.2" />
+      <text x="278" y="205" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-2)" class="mono">View Repository</text>
+    </a>
+
+    <!-- Unboxed 4-Column Metric Ledger (equal 185px cells) -->
+    <line x1="0" y1="236" x2="740" y2="236" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 267)">
+      <text x="0" y="0" font-size="27" font-weight="800" letter-spacing="-0.02em" fill="var(--accent)">25</text>
+      <text x="0" y="17" font-size="10.2" font-weight="600" fill="var(--ink-2)">Subskills</text>
+      <text x="0" y="30" font-size="8.6" fill="var(--muted)" class="mono">modular SKILL.md pack</text>
+    </g>
+    <line x1="178" y1="248" x2="178" y2="296" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(196, 267)">
+      <text x="0" y="0" font-size="27" font-weight="800" letter-spacing="-0.02em" fill="var(--ink)">10</text>
+      <text x="0" y="17" font-size="10.2" font-weight="600" fill="var(--ink-2)">Harnesses</text>
+      <text x="0" y="30" font-size="8.6" fill="var(--muted)" class="mono">Claude to Muse portable</text>
+    </g>
+    <line x1="368" y1="248" x2="368" y2="296" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(386, 267)">
+      <text x="0" y="0" font-size="27" font-weight="800" letter-spacing="-0.02em" fill="var(--ink)">5</text>
+      <text x="0" y="17" font-size="10.2" font-weight="600" fill="var(--ink-2)">Operating Modes</text>
+      <text x="0" y="30" font-size="8.6" fill="var(--muted)" class="mono">URL-only to CI drift</text>
+    </g>
+    <line x1="556" y1="248" x2="556" y2="296" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(574, 267)">
+      <text x="0" y="0" font-size="27" font-weight="800" letter-spacing="-0.02em" fill="var(--ink)">3 -&gt; 0</text>
+      <text x="0" y="17" font-size="10.2" font-weight="600" fill="var(--ink-2)">Demo Static Scan</text>
+      <text x="0" y="30" font-size="8.6" fill="var(--muted)" class="mono">10/10 findings resolved</text>
+    </g>
+  </g>
+
+  <!-- Vertical Separator -->
+  <line x1="794" y1="36" x2="794" y2="296" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Right Visualization: 7-Node Bidirectional Arc Sankey (x = 824..1160, CY = 156) -->
+  <g>
+    <text x="992" y="43.5" text-anchor="middle" font-size="9.2" font-weight="600" letter-spacing="0.06em" fill="var(--muted)" class="mono">DIAGNOSTIC FLOW · 7 STAGES</text>
+
+    <!-- Baseline Track + Micro Tick Marks -->
+    <line x1="824" y1="156" x2="1160" y2="156" stroke="var(--track)" stroke-width="1.5" />
+    <g stroke="var(--rule)" stroke-width="1">
+      <line x1="852" y1="151" x2="852" y2="161" />
+      <line x1="908" y1="151" x2="908" y2="161" />
+      <line x1="964" y1="151" x2="964" y2="161" />
+      <line x1="1020" y1="151" x2="1020" y2="161" />
+      <line x1="1076" y1="151" x2="1076" y2="161" />
+      <line x1="1132" y1="151" x2="1132" y2="161" />
+    </g>
+
+    <!-- Upper Semicircular Arcs (equal 56px pitch: 824, 880, 936, 992, 1048, 1104, 1160) -->
+    <path d="M 824 156 A 28 28 0 0 1 880 156" fill="none" stroke="var(--g3)" stroke-width="1.2" opacity="0.6" pathLength="100" class="arc-base arc-delay-1" />
+    <path d="M 880 156 A 28 28 0 0 1 936 156" fill="none" stroke="var(--g2)" stroke-width="1.8" opacity="0.72" pathLength="100" class="arc-base arc-delay-1" />
+    <path d="M 824 156 A 56 56 0 0 1 936 156" fill="none" stroke="var(--g3)" stroke-width="2.2" opacity="0.52" pathLength="100" class="arc-base arc-delay-2" />
+    <path d="M 936 156 A 56 56 0 0 1 1048 156" fill="none" stroke="var(--g2)" stroke-width="2.8" opacity="0.56" pathLength="100" class="arc-base arc-delay-3" />
+    <path d="M 992 156 A 56 56 0 0 1 1104 156" fill="none" stroke="var(--g3)" stroke-width="1.6" opacity="0.6" pathLength="100" class="arc-base arc-delay-4" />
+    <path d="M 1048 156 A 56 56 0 0 1 1160 156" fill="none" stroke="var(--g2)" stroke-width="2" opacity="0.65" pathLength="100" class="arc-base arc-delay-5" />
+    <path d="M 880 156 A 112 90 0 0 1 1104 156" fill="none" stroke="var(--g4)" stroke-width="1.3" opacity="0.48" pathLength="100" class="arc-base arc-delay-3" />
+
+    <!-- Lower Semicircular Return / Feedback Arcs -->
+    <path d="M 992 156 A 28 28 0 0 1 936 156" fill="none" stroke="var(--g3)" stroke-width="1.4" opacity="0.56" pathLength="100" class="arc-base arc-delay-2" />
+    <path d="M 1048 156 A 56 46 0 0 1 936 156" fill="none" stroke="var(--g4)" stroke-width="1.5" opacity="0.5" pathLength="100" class="arc-base arc-delay-3" />
+    <path d="M 1104 156 A 84 68 0 0 1 936 156" fill="none" stroke="var(--g3)" stroke-width="1.8" opacity="0.44" pathLength="100" class="arc-base arc-delay-4" />
+    <path d="M 1160 156 A 112 88 0 0 1 936 156" fill="none" stroke="var(--g4)" stroke-width="1.2" opacity="0.44" pathLength="100" class="arc-base arc-delay-5" />
+    <path d="M 1104 156 A 28 28 0 0 1 1048 156" fill="none" stroke="var(--g2)" stroke-width="1.5" opacity="0.6" pathLength="100" class="arc-base arc-delay-4" />
+    <path d="M 1160 156 A 168 106 0 0 1 824 156" fill="none" stroke="var(--accent)" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.62" pathLength="100" class="arc-base arc-delay-5" />
+
+    <!-- Outer Flagship Crown Arc (Royal Blue + Traveling Signal) -->
+    <path d="M 824 156 A 168 98 0 0 1 1160 156" fill="none" stroke="url(#heroCrownGrad)" stroke-width="2.8" opacity="0.92" pathLength="100" class="crown-arc" filter="url(#heroSoftGlow)" />
+    <path d="M 824 156 A 168 98 0 0 1 1160 156" fill="none" stroke="var(--accent-hi)" stroke-width="3.2" stroke-linecap="round" pathLength="100" class="crown-signal" />
+
+    <!-- Weighted Mid-span Flagship Gate Arc -->
+    <path d="M 936 156 A 28 28 0 0 1 992 156" fill="none" stroke="var(--accent)" stroke-width="2.4" opacity="0.92" pathLength="100" class="arc-base arc-delay-2" />
+
+    <!-- Circular Nodes Drawn LAST (opaque node background masks crossing lines) -->
+    <g class="node-halo">
+      <circle cx="824" cy="156" r="10" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+      <circle cx="824" cy="156" r="3" fill="var(--g1)" />
+    </g>
+    <g class="node-halo" style="animation-delay:0.08s">
+      <circle cx="880" cy="156" r="9" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.4" />
+      <circle cx="880" cy="156" r="2.5" fill="var(--g2)" />
+    </g>
+    <g class="node-halo" style="animation-delay:0.16s">
+      <circle cx="936" cy="156" r="10.5" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.6" />
+      <circle cx="936" cy="156" r="3" fill="var(--ink)" />
+    </g>
+    <g class="node-halo" style="animation-delay:0.24s">
+      <circle cx="992" cy="156" r="17" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.6" />
+      <circle cx="992" cy="156" r="12.5" fill="var(--node-bg)" stroke="var(--accent)" stroke-width="2" />
+      <circle cx="992" cy="156" r="4.2" fill="var(--accent)" />
+    </g>
+    <g class="node-halo" style="animation-delay:0.32s">
+      <circle cx="1048" cy="156" r="9" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.4" />
+      <circle cx="1048" cy="156" r="2.5" fill="var(--g1)" />
+    </g>
+    <g class="node-halo" style="animation-delay:0.40s">
+      <circle cx="1104" cy="156" r="9" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.4" />
+      <circle cx="1104" cy="156" r="2.5" fill="var(--g2)" />
+    </g>
+    <g class="node-halo" style="animation-delay:0.48s">
+      <circle cx="1160" cy="156" r="10.5" fill="var(--node-bg)" stroke="var(--accent)" stroke-width="1.8" />
+      <circle cx="1160" cy="156" r="3.2" fill="var(--accent-hi)" />
+    </g>
+
+    <!-- Node Labels (centered beneath ticks) -->
+    <g font-size="8.0" font-weight="600" fill="var(--muted)" text-anchor="middle" class="mono">
+      <text x="824" y="184">FRAME</text>
+      <text x="880" y="184">SCAN</text>
+      <text x="936" y="184">AUDIT</text>
+      <text x="992" y="187" fill="var(--accent)">GATE</text>
+      <text x="1048" y="184">FIX</text>
+      <text x="1104" y="184">TEST</text>
+      <text x="1160" y="184" fill="var(--ink-2)">PROVE</text>
+    </g>
+
+    <!-- Bottom Legend (generous spacing for fallback mono fonts) -->
+    <g transform="translate(824, 294)" font-size="8.2" fill="var(--muted)" class="mono">
+      <line x1="0" y1="-3" x2="18" y2="-3" stroke="var(--accent)" stroke-width="2" />
+      <text x="24" y="0">Gate &amp; proof path</text>
+      <line x1="168" y1="-3" x2="186" y2="-3" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3" />
+      <text x="192" y="0">Regression loop</text>
+    </g>
+  </g>
+</svg>

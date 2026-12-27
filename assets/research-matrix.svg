@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="rm-title rm-desc">
+  <title id="rm-title">Severity vs Observability Matrix</title>
+  <desc id="rm-desc">2x2 quadrant scatter plotting the 10 verified Table 1 demo findings by impact severity versus observability, with direct micro-labels on the three P1 findings and WCAG AA contrast tokens.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+        --on-accent: #FFFFFF;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+          --on-accent: #FFFFFF;
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .dot-pop {
+        animation: rmPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .beacon {
+        animation: rmBeacon 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      @keyframes rmPop {
+        0% { opacity: 0.3; }
+        20% { opacity: 1; }
+        80% { opacity: 1; }
+        95% { opacity: 0.35; }
+        100% { opacity: 0.3; }
+      }
+      @keyframes rmBeacon {
+        0% { transform: scale(0.95); opacity: 0.72; }
+        72% { transform: scale(1.72); opacity: 0; }
+        100% { transform: scale(1.72); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dot-pop, .beacon {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+        .beacon { opacity: 0 !important; }
+      }
+    </style>
+  </defs>
+
+  <text x="32" y="40" font-size="19" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">02. SEVERITY VS OBSERVABILITY MATRIX</text>
+  <text x="1168" y="38" text-anchor="end" font-size="9.6" font-weight="500" fill="var(--muted)" class="mono">TABLE 1 FINDINGS (#1 TO #10) · P1 PRIORITY QUADRANT</text>
+  <line x1="32" y1="52" x2="1168" y2="52" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Left 2x2 Quadrant Plot (x = 74..714, y = 74..274) -->
+  <g>
+    <rect x="394" y="74" width="320" height="100" rx="4" fill="var(--accent-soft)" />
+    <rect x="74" y="74" width="640" height="200" rx="4" fill="none" stroke="var(--rule)" stroke-width="1" />
+    <line x1="394" y1="74" x2="394" y2="274" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 4" />
+    <line x1="74" y1="174" x2="714" y2="174" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 4" />
+
+    <!-- Quadrant labels -->
+    <text x="86" y="92" font-size="8.2" fill="var(--muted)" class="mono">P1/P2 · STATIC OBSERVED</text>
+    <text x="702" y="92" text-anchor="end" font-size="8.2" font-weight="700" fill="var(--accent)" class="mono">P1 PRIORITY · SYNTHETIC + DOM</text>
+    <text x="86" y="264" font-size="8.2" fill="var(--muted)" class="mono">P2/P3 · VISUAL &amp; GOVERNANCE</text>
+    <text x="702" y="264" text-anchor="end" font-size="8.2" fill="var(--muted)" class="mono">P2 · INTERACTION STATE</text>
+
+    <!-- P1 Findings (Royal Blue + high-contrast dot text + micro-labels) -->
+    <g class="dot-pop">
+      <circle cx="276" cy="118" r="12" fill="none" stroke="var(--accent)" stroke-width="1.2" class="beacon" />
+      <circle cx="276" cy="118" r="9.5" fill="var(--accent)" />
+      <text x="276" y="121.4" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--on-accent)" class="mono">2</text>
+      <text x="291" y="121" font-size="8.2" font-weight="600" fill="var(--accent)" class="mono">contrast</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.1s">
+      <circle cx="486" cy="132" r="12" fill="none" stroke="var(--accent)" stroke-width="1.2" class="beacon" />
+      <circle cx="486" cy="132" r="9.5" fill="var(--accent)" />
+      <text x="486" y="135.4" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--on-accent)" class="mono">6</text>
+      <text x="501" y="135" font-size="8.2" font-weight="600" fill="var(--accent)" class="mono">dead links</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.18s">
+      <circle cx="622" cy="114" r="12.5" fill="none" stroke="var(--accent)" stroke-width="1.3" class="beacon" />
+      <circle cx="622" cy="114" r="10" fill="var(--accent)" />
+      <text x="622" y="117.4" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--on-accent)" class="mono">8</text>
+      <text x="637" y="117" font-size="8.2" font-weight="600" fill="var(--accent)" class="mono">dead click</text>
+    </g>
+
+    <!-- P2/P3 Findings (Monochrome) -->
+    <g class="dot-pop" style="animation-delay:0.22s">
+      <circle cx="152" cy="148" r="8" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.8" />
+      <text x="152" y="151.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)" class="mono">1</text>
+      <text x="165" y="151" font-size="7.8" fill="var(--muted)" class="mono">meta</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.26s">
+      <circle cx="196" cy="198" r="8" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.8" />
+      <text x="196" y="201.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink-2)" class="mono">3</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.3s">
+      <circle cx="244" cy="216" r="8" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.8" />
+      <text x="244" y="219.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink-2)" class="mono">4</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.34s">
+      <circle cx="136" cy="238" r="7.5" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.6" />
+      <text x="136" y="241" text-anchor="middle" font-size="8" font-weight="700" fill="var(--muted)" class="mono">5</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.38s">
+      <circle cx="316" cy="158" r="8" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.8" />
+      <text x="316" y="161.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)" class="mono">7</text>
+      <text x="329" y="161" font-size="7.8" fill="var(--muted)" class="mono">1230 px</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.42s">
+      <circle cx="294" cy="232" r="8" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.8" />
+      <text x="294" y="235.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink-2)" class="mono">9</text>
+    </g>
+    <g class="dot-pop" style="animation-delay:0.46s">
+      <circle cx="552" cy="212" r="8" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.8" />
+      <text x="552" y="215.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="var(--ink)" class="mono">10</text>
+      <text x="565" y="215" font-size="7.8" fill="var(--muted)" class="mono">idle form</text>
+    </g>
+
+    <!-- Axis Labels -->
+    <text x="394" y="294" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--muted)" class="mono">OBSERVABILITY: STATIC HTML  -&gt;  INTERACTIVE SYNTHETIC PLAYWRIGHT</text>
+    <text x="38" y="174" text-anchor="middle" font-size="8.6" font-weight="600" fill="var(--muted)" class="mono" transform="rotate(-90 38 174)">IMPACT: P3  -&gt;  P1</text>
+  </g>
+
+  <!-- Right-side Takeaway Ledger (x = 754..1168) -->
+  <g transform="translate(754, 74)">
+    <text x="0" y="14" font-size="9.2" font-weight="700" letter-spacing="0.06em" fill="var(--muted)" class="mono">VERIFIED TAKEAWAYS</text>
+    <line x1="0" y1="26" x2="414" y2="26" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 52)">
+      <text x="0" y="0" font-size="13" font-weight="800" fill="var(--accent)">3 P1 Defects Caught</text>
+      <text x="0" y="17" font-size="10" fill="var(--ink-2)">#2 low-contrast lavender text, #6 dead anchors, #8 dead click.</text>
+    </g>
+    <line x1="0" y1="86" x2="414" y2="86" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 112)">
+      <text x="0" y="0" font-size="13" font-weight="800" fill="var(--ink)">6 P2 + 1 P3 Findings</text>
+      <text x="0" y="17" font-size="10" fill="var(--muted)">Viewport overflow (1230 px), bare % KPIs, mixed units, idle form.</text>
+    </g>
+    <line x1="0" y1="146" x2="414" y2="146" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 172)">
+      <text x="0" y="0" font-size="13" font-weight="800" fill="var(--ink)">10/10 Resolved on AFTER</text>
+      <text x="0" y="17" font-size="10" fill="var(--muted)">Static scan dropped from 3 actionable findings to 0.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 736" width="1200" height="736" role="img" aria-labelledby="scurve-title scurve-desc">
+  <title id="scurve-title">UI Medic Pipeline Chronicle</title>
+  <desc id="scurve-desc">12 ordered UI Medic diagnostic tracks flowing across 5 lifecycle domain groups as concentric parallel S-curves, paired with sqrt-scaled vertical bars and a 12-row index gutter.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .sc-track {
+        fill: none;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: scDraw 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .bar-rise {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: scBar 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .sigil-pop {
+        animation: scSigil 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      @keyframes scDraw {
+        0% { stroke-dashoffset: 100; opacity: 0.14; }
+        22% { stroke-dashoffset: 0; opacity: 1; }
+        78% { stroke-dashoffset: 0; opacity: 1; }
+        94% { stroke-dashoffset: -100; opacity: 0.14; }
+        100% { stroke-dashoffset: 100; opacity: 0.14; }
+      }
+      @keyframes scBar {
+        0% { transform: scaleY(0.18); opacity: 0.35; }
+        20% { transform: scaleY(1); opacity: 1; }
+        80% { transform: scaleY(1); opacity: 1; }
+        95% { transform: scaleY(0.22); opacity: 0.38; }
+        100% { transform: scaleY(0.18); opacity: 0.35; }
+      }
+      @keyframes scSigil {
+        0% { opacity: 0.55; }
+        16% { opacity: 1; }
+        82% { opacity: 1; }
+        96% { opacity: 0.58; }
+        100% { opacity: 0.55; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sc-track, .bar-rise, .sigil-pop {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Upper Left: Sqrt-Scaled Vertical Bars aligned to 12 track origins (x = 76 + i*20) -->
+  <g>
+    <text x="36" y="40" font-size="9.2" font-weight="600" letter-spacing="0.06em" fill="var(--muted)" class="mono">SUBSKILL DEPTH (SQRT SCALE)</text>
+    <line x1="58" y1="68" x2="322" y2="68" stroke="var(--track)" stroke-width="1" stroke-dasharray="2 4" />
+    <line x1="58" y1="116" x2="322" y2="116" stroke="var(--track)" stroke-width="1" stroke-dasharray="2 4" />
+    <line x1="58" y1="164" x2="322" y2="164" stroke="var(--rule)" stroke-width="1" />
+
+    <text x="50" y="71" text-anchor="end" font-size="8" fill="var(--muted)" class="mono">5</text>
+    <text x="50" y="119" text-anchor="end" font-size="8" fill="var(--muted)" class="mono">3</text>
+    <text x="50" y="167" text-anchor="end" font-size="8" fill="var(--muted)" class="mono">0</text>
+
+    <!-- 12 bars aligned directly above origins x = 76, 96, ..., 296 -->
+    <rect x="69" y="108" width="14" height="56" rx="2" fill="var(--g3)" fill-opacity="0.72" class="bar-rise" />
+    <rect x="89" y="96" width="14" height="68" rx="2" fill="var(--g2)" fill-opacity="0.78" class="bar-rise" style="animation-delay:0.04s" />
+    <rect x="109" y="116" width="14" height="48" rx="2" fill="var(--g3)" fill-opacity="0.7" class="bar-rise" style="animation-delay:0.08s" />
+    <rect x="129" y="84" width="14" height="80" rx="2" fill="var(--g2)" fill-opacity="0.82" class="bar-rise" style="animation-delay:0.12s" />
+    <rect x="149" y="68" width="14" height="96" rx="2" fill="var(--accent)" fill-opacity="0.94" class="bar-rise" style="animation-delay:0.16s" />
+    <rect x="169" y="88" width="14" height="76" rx="2" fill="var(--g1)" fill-opacity="0.84" class="bar-rise" style="animation-delay:0.2s" />
+    <rect x="189" y="104" width="14" height="60" rx="2" fill="var(--g2)" fill-opacity="0.76" class="bar-rise" style="animation-delay:0.24s" />
+    <rect x="209" y="92" width="14" height="72" rx="2" fill="var(--g2)" fill-opacity="0.8" class="bar-rise" style="animation-delay:0.28s" />
+    <rect x="229" y="112" width="14" height="52" rx="2" fill="var(--g3)" fill-opacity="0.72" class="bar-rise" style="animation-delay:0.32s" />
+    <rect x="249" y="100" width="14" height="64" rx="2" fill="var(--g2)" fill-opacity="0.76" class="bar-rise" style="animation-delay:0.36s" />
+    <rect x="269" y="108" width="14" height="56" rx="2" fill="var(--g3)" fill-opacity="0.72" class="bar-rise" style="animation-delay:0.4s" />
+    <rect x="289" y="80" width="14" height="84" rx="2" fill="var(--g1)" fill-opacity="0.82" class="bar-rise" style="animation-delay:0.44s" />
+
+    <!-- Domain Indicator Strip with Non-Overlapping Centered Short Labels -->
+    <rect x="69" y="172" width="34" height="5" rx="1" fill="var(--g3)" />
+    <rect x="109" y="172" width="34" height="5" rx="1" fill="var(--g2)" />
+    <rect x="149" y="172" width="54" height="5" rx="1" fill="var(--accent)" />
+    <rect x="209" y="172" width="34" height="5" rx="1" fill="var(--g2)" />
+    <rect x="249" y="172" width="54" height="5" rx="1" fill="var(--g1)" />
+    <g font-size="7.4" fill="var(--muted)" text-anchor="middle" class="mono">
+      <text x="86" y="191">FRM</text>
+      <text x="126" y="191">SCN</text>
+      <text x="176" y="191" fill="var(--accent)" font-weight="700">GATE</text>
+      <text x="226" y="191">FIX</text>
+      <text x="276" y="191">PROVE</text>
+    </g>
+  </g>
+
+  <!-- Upper Right: Editorial Header + 5 Circular Domain Sigil Medallions -->
+  <g transform="translate(380, 0)">
+    <text x="0" y="42" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">PIPELINE CHRONICLE</text>
+    <a href="https://github.com/Harrypatria/ui-medic-skill/blob/main/SKILL.md">
+      <text x="784" y="40" text-anchor="end" font-size="10" font-weight="500" fill="var(--accent)" class="mono">SKILL.md · 25 subskills</text>
+    </a>
+    <line x1="0" y1="54" x2="784" y2="54" stroke="var(--rule)" stroke-width="1" />
+    <text x="0" y="77" font-size="12.2" fill="var(--ink-2)">Twelve parallel diagnostic tracks map every phase from product framing to regression CI.</text>
+    <text x="0" y="95" font-size="11.2" fill="var(--muted)">Track 05 (Evidence Gate) carries the Royal Blue accent: no claim passes without labelled proof.</text>
+
+    <!-- 5 Domain Sigil Medallions (even 156px pitch) -->
+    <g transform="translate(0, 122)" class="sigil-pop">
+      <g transform="translate(24, 24)">
+        <circle r="21" fill="var(--sigil-bg)" stroke="var(--g3)" stroke-width="1.2" />
+        <rect x="-6.5" y="-6.5" width="13" height="13" rx="2" fill="none" stroke="var(--g1)" stroke-width="1.4" />
+        <line x1="-6.5" y1="-2" x2="6.5" y2="-2" stroke="var(--g1)" stroke-width="1.2" />
+        <text x="30" y="-2" font-size="10.2" font-weight="700" fill="var(--ink)">01 Frame</text>
+        <text x="30" y="11" font-size="8.2" fill="var(--muted)" class="mono">brief &amp; tokens</text>
+      </g>
+      <g transform="translate(180, 24)">
+        <circle r="21" fill="var(--sigil-bg)" stroke="var(--g2)" stroke-width="1.2" />
+        <circle r="5.5" fill="none" stroke="var(--g1)" stroke-width="1.4" />
+        <line x1="4" y1="4" x2="8.5" y2="8.5" stroke="var(--g1)" stroke-width="1.5" stroke-linecap="round" />
+        <text x="30" y="-2" font-size="10.2" font-weight="700" fill="var(--ink)">02 Inspect</text>
+        <text x="30" y="11" font-size="8.2" fill="var(--muted)" class="mono">URL &amp; DOM</text>
+      </g>
+      <g transform="translate(336, 24)">
+        <circle r="21" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+        <polygon points="0,-8.5 7.5,0 0,8.5 -7.5,0" fill="none" stroke="var(--accent)" stroke-width="1.6" />
+        <circle r="2" fill="var(--accent)" />
+        <text x="30" y="-2" font-size="10.2" font-weight="700" fill="var(--accent)">03 Gate</text>
+        <text x="30" y="11" font-size="8.2" fill="var(--muted)" class="mono">schema &amp; labels</text>
+      </g>
+      <g transform="translate(492, 24)">
+        <circle r="21" fill="var(--sigil-bg)" stroke="var(--g2)" stroke-width="1.2" />
+        <path d="M-6.5,2.5 L-2,7 L7.5,-5.5" fill="none" stroke="var(--g1)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="30" y="-2" font-size="10.2" font-weight="700" fill="var(--ink)">04 Repair</text>
+        <text x="30" y="11" font-size="8.2" fill="var(--muted)" class="mono">patch &amp; states</text>
+      </g>
+      <g transform="translate(648, 24)">
+        <circle r="21" fill="var(--sigil-bg)" stroke="var(--g1)" stroke-width="1.2" />
+        <path d="M-7.5,2 C-3.5,-5.5 3.5,-5.5 7.5,2" fill="none" stroke="var(--g1)" stroke-width="1.4" />
+        <circle cx="0" cy="4" r="2" fill="var(--g1)" />
+        <text x="30" y="-2" font-size="10.2" font-weight="700" fill="var(--ink)">05 Monitor</text>
+        <text x="30" y="11" font-size="8.2" fill="var(--muted)" class="mono">telemetry &amp; CI</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle Horizontal Section Rule -->
+  <line x1="36" y1="214" x2="1164" y2="214" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Subtle Vertical Grid References behind tracks -->
+  <g stroke="var(--track)" stroke-width="1" stroke-dasharray="2 5">
+    <line x1="420" y1="230" x2="420" y2="684" />
+    <line x1="620" y1="230" x2="620" y2="684" />
+  </g>
+
+  <!-- 12 Concentric Parallel Track Curves (constant spacing, exact tangent arcs, zero crossing) -->
+  <g>
+    <path d="M 76 214 L 76 644 A 24 24 0 0 0 100 668 L 830 668" stroke="var(--g4)" stroke-width="4" pathLength="100" class="sc-track" />
+    <path d="M 96 214 L 96 610 A 24 24 0 0 0 120 634 L 830 634" stroke="var(--g3)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.05s" />
+    <path d="M 116 214 L 116 576 A 24 24 0 0 0 140 600 L 830 600" stroke="var(--g3)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.1s" />
+    <path d="M 136 214 L 136 542 A 24 24 0 0 0 160 566 L 830 566" stroke="var(--g2)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.15s" />
+    <!-- Track 05: FLAGSHIP EVIDENCE GATE (Royal Blue, cleanly split around callout pocket) -->
+    <path d="M 156 214 L 156 508 A 24 24 0 0 0 180 532 L 326 532" stroke="var(--accent)" stroke-width="6.5" pathLength="100" class="sc-track" style="animation-delay:0.2s" />
+    <path d="M 590 532 L 830 532" stroke="var(--accent)" stroke-width="6.5" pathLength="100" class="sc-track" style="animation-delay:0.25s" />
+    <path d="M 176 214 L 176 474 A 24 24 0 0 0 200 498 L 830 498" stroke="var(--g1)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.28s" />
+    <path d="M 196 214 L 196 440 A 24 24 0 0 0 220 464 L 830 464" stroke="var(--g2)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.32s" />
+    <path d="M 216 214 L 216 406 A 24 24 0 0 0 240 430 L 830 430" stroke="var(--g2)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.36s" />
+    <path d="M 236 214 L 236 372 A 24 24 0 0 0 260 396 L 830 396" stroke="var(--g3)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.4s" />
+    <path d="M 256 214 L 256 338 A 24 24 0 0 0 280 362 L 830 362" stroke="var(--g3)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.44s" />
+    <path d="M 276 214 L 276 304 A 24 24 0 0 0 300 328 L 830 328" stroke="var(--g4)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.48s" />
+    <path d="M 296 214 L 296 270 A 24 24 0 0 0 320 294 L 830 294" stroke="var(--g1)" stroke-width="4" pathLength="100" class="sc-track" style="animation-delay:0.52s" />
+
+    <!-- Origin Dots on Section Rule -->
+    <circle cx="76" cy="214" r="3" fill="var(--g4)" />
+    <circle cx="96" cy="214" r="3" fill="var(--g3)" />
+    <circle cx="116" cy="214" r="3" fill="var(--g3)" />
+    <circle cx="136" cy="214" r="3" fill="var(--g2)" />
+    <circle cx="156" cy="214" r="4.5" fill="var(--accent)" />
+    <circle cx="176" cy="214" r="3" fill="var(--g1)" />
+    <circle cx="196" cy="214" r="3" fill="var(--g2)" />
+    <circle cx="216" cy="214" r="3" fill="var(--g2)" />
+    <circle cx="236" cy="214" r="3" fill="var(--g3)" />
+    <circle cx="256" cy="214" r="3" fill="var(--g3)" />
+    <circle cx="276" cy="214" r="3" fill="var(--g4)" />
+    <circle cx="296" cy="214" r="3" fill="var(--g1)" />
+
+    <!-- Transparent Callout Pocket on Flagship Track 05 (zero opaque bg box!) -->
+    <rect x="328" y="517" width="260" height="30" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+    <circle cx="342" cy="532" r="3.2" fill="var(--accent)" />
+    <text x="352" y="535.5" font-size="9.2" font-weight="600" fill="var(--accent)" class="mono">GATE: schemas/finding.schema.json</text>
+
+    <!-- Terminal Endpoint Nodes -->
+    <circle cx="830" cy="294" r="3.5" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.5" />
+    <circle cx="830" cy="328" r="3.5" fill="var(--node-bg)" stroke="var(--g4)" stroke-width="1.5" />
+    <circle cx="830" cy="362" r="3.5" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+    <circle cx="830" cy="396" r="3.5" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+    <circle cx="830" cy="430" r="3.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <circle cx="830" cy="464" r="3.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <circle cx="830" cy="498" r="3.5" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.5" />
+    <circle cx="830" cy="532" r="5" fill="var(--node-bg)" stroke="var(--accent)" stroke-width="2" />
+    <circle cx="830" cy="566" r="3.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.5" />
+    <circle cx="830" cy="600" r="3.5" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+    <circle cx="830" cy="634" r="3.5" fill="var(--node-bg)" stroke="var(--g3)" stroke-width="1.5" />
+    <circle cx="830" cy="668" r="3.5" fill="var(--node-bg)" stroke="var(--g4)" stroke-width="1.5" />
+  </g>
+
+  <!-- Right Gutter: 12-Row Track Index (x = 848..1164) -->
+  <g font-size="11">
+    <text x="848" y="256" font-size="9" font-weight="600" letter-spacing="0.08em" fill="var(--muted)" class="mono">TRACK INDEX</text>
+    <text x="1164" y="256" text-anchor="end" font-size="9" font-weight="600" letter-spacing="0.08em" fill="var(--muted)" class="mono">PROOF</text>
+    <line x1="848" y1="264" x2="1164" y2="264" stroke="var(--rule)" stroke-width="1" />
+
+    <text x="848" y="298" font-weight="600" fill="var(--ink)">12. CI Regression Gates</text>
+    <text x="1164" y="298" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">drift watch</text>
+    <text x="848" y="332" font-weight="600" fill="var(--ink-2)">11. Telemetry Correlation</text>
+    <text x="1164" y="332" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">OTel / Sentry</text>
+    <text x="848" y="366" font-weight="600" fill="var(--ink-2)">10. Annotated Figures</text>
+    <text x="1164" y="366" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">annotate.py</text>
+    <text x="848" y="400" font-weight="600" fill="var(--ink-2)">09. Visual &amp; Decimal Audit</text>
+    <text x="1164" y="400" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">table align</text>
+    <text x="848" y="434" font-weight="600" fill="var(--ink-2)">08. State Validation</text>
+    <text x="1164" y="434" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">idle to err</text>
+    <text x="848" y="468" font-weight="600" fill="var(--ink-2)">07. Responsive Reflow</text>
+    <text x="1164" y="468" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">1230 -&gt; 402</text>
+    <text x="848" y="502" font-weight="600" fill="var(--ink)">06. Dead-Click Probes</text>
+    <text x="1164" y="502" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">DOM + net</text>
+    <text x="848" y="536" font-weight="700" fill="var(--accent)">05. Evidence Schema Gate</text>
+    <text x="1164" y="536" text-anchor="end" font-size="9.2" font-weight="700" fill="var(--accent)" class="mono">EXIT 0</text>
+    <text x="848" y="570" font-weight="600" fill="var(--ink-2)">04. Slop &amp; Design Audit</text>
+    <text x="1164" y="570" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">no bare %</text>
+    <text x="848" y="604" font-weight="600" fill="var(--ink-2)">03. Accessibility Check</text>
+    <text x="1164" y="604" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">WCAG AA</text>
+    <text x="848" y="638" font-weight="600" fill="var(--ink-2)">02. Passive URL Scan</text>
+    <text x="1164" y="638" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">3 -&gt; 0</text>
+    <text x="848" y="672" font-weight="600" fill="var(--ink-2)">01. Product Framing</text>
+    <text x="1164" y="672" text-anchor="end" font-size="9.2" fill="var(--muted)" class="mono">brief + plan</text>
+  </g>
+
+  <!-- Footer Hairline -->
+  <line x1="36" y1="704" x2="1164" y2="704" stroke="var(--rule)" stroke-width="1" />
+  <text x="36" y="722" font-size="9" fill="var(--muted)" class="mono">Every finding labelled Observed / Synthetic / Telemetry-backed / Inferred / Unknown</text>
+  <text x="1164" y="722" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">12 tracks · zero crossing</text>
+</svg>

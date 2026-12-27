@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="rt-title rt-desc">
+  <title id="rt-title">Subskill Lifecycle Distribution</title>
+  <desc id="rt-desc">18-bar lifecycle distribution chart mapping UI Medic's 25 modular subskills across framing, inspection, audit gates, repair, and telemetry monitoring.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      .rt-bar {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: rtRise 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes rtRise {
+        0% { transform: scaleY(0.14); opacity: 0.3; }
+        22% { transform: scaleY(1); opacity: 1; }
+        78% { transform: scaleY(1); opacity: 1; }
+        94% { transform: scaleY(0.18); opacity: 0.35; }
+        100% { transform: scaleY(0.14); opacity: 0.3; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rt-bar {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <text x="32" y="40" font-size="19" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">01. LIFECYCLE CHECKPOINT COVERAGE</text>
+  <text x="1168" y="38" text-anchor="end" font-size="10" font-weight="500" fill="var(--muted)" class="mono">25 SUBSKILLS · 18 CHECKPOINTS · PEAK: AUDIT &amp; GATE</text>
+  <line x1="32" y1="52" x2="1168" y2="52" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Subtle Horizontal Gridlines -->
+  <line x1="64" y1="88" x2="1164" y2="88" stroke="var(--track)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="64" y1="138" x2="1164" y2="138" stroke="var(--track)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="64" y1="188" x2="1164" y2="188" stroke="var(--track)" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="64" y1="226" x2="1164" y2="226" stroke="var(--rule)" stroke-width="1" />
+
+  <g font-size="8.5" fill="var(--muted)" class="mono" text-anchor="end">
+    <text x="54" y="91">max</text>
+    <text x="54" y="141">mid</text>
+    <text x="54" y="229">0</text>
+  </g>
+
+  <!-- Peak window soft highlight (cols 7..11: Audit & Evidence Gate) -->
+  <rect x="434" y="72" width="302" height="154" rx="4" fill="var(--accent-soft)" />
+  <text x="585" y="84" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--accent)" class="mono">PEAK AUDIT &amp; EVIDENCE GATE WINDOW</text>
+
+  <!-- 18 vertical bars: x = 78 + i*60, width = 38 -->
+  <g>
+    <rect x="78" y="168" width="38" height="58" rx="3" fill="var(--g3)" class="rt-bar" />
+    <rect x="138" y="152" width="38" height="74" rx="3" fill="var(--g3)" class="rt-bar" style="animation-delay:0.04s" />
+    <rect x="198" y="144" width="38" height="82" rx="3" fill="var(--g2)" class="rt-bar" style="animation-delay:0.08s" />
+    <rect x="258" y="138" width="38" height="88" rx="3" fill="var(--g2)" class="rt-bar" style="animation-delay:0.12s" />
+    <rect x="318" y="156" width="38" height="70" rx="3" fill="var(--g2)" class="rt-bar" style="animation-delay:0.16s" />
+    <rect x="378" y="132" width="38" height="94" rx="3" fill="var(--g1)" class="rt-bar" style="animation-delay:0.2s" />
+
+    <!-- Peak Window (Royal Blue) -->
+    <rect x="438" y="114" width="38" height="112" rx="3" fill="var(--accent)" fill-opacity="0.78" class="rt-bar" style="animation-delay:0.24s" />
+    <rect x="498" y="102" width="38" height="124" rx="3" fill="var(--accent)" fill-opacity="0.88" class="rt-bar" style="animation-delay:0.28s" />
+    <rect x="558" y="96" width="38" height="130" rx="3" fill="var(--accent)" fill-opacity="1" class="rt-bar" style="animation-delay:0.32s" />
+    <rect x="618" y="108" width="38" height="118" rx="3" fill="var(--accent)" fill-opacity="0.85" class="rt-bar" style="animation-delay:0.36s" />
+    <rect x="678" y="122" width="38" height="104" rx="3" fill="var(--accent)" fill-opacity="0.72" class="rt-bar" style="animation-delay:0.4s" />
+
+    <rect x="738" y="130" width="38" height="96" rx="3" fill="var(--g1)" class="rt-bar" style="animation-delay:0.44s" />
+    <rect x="798" y="142" width="38" height="84" rx="3" fill="var(--g2)" class="rt-bar" style="animation-delay:0.48s" />
+    <rect x="858" y="126" width="38" height="100" rx="3" fill="var(--g1)" class="rt-bar" style="animation-delay:0.52s" />
+    <rect x="918" y="148" width="38" height="78" rx="3" fill="var(--g2)" class="rt-bar" style="animation-delay:0.56s" />
+    <rect x="978" y="158" width="38" height="68" rx="3" fill="var(--g3)" class="rt-bar" style="animation-delay:0.6s" />
+    <rect x="1038" y="140" width="38" height="86" rx="3" fill="var(--g2)" class="rt-bar" style="animation-delay:0.64s" />
+    <rect x="1098" y="154" width="38" height="72" rx="3" fill="var(--g3)" class="rt-bar" style="animation-delay:0.68s" />
+  </g>
+
+  <!-- X-axis Labels -->
+  <g font-size="8.4" fill="var(--muted)" text-anchor="middle" class="mono">
+    <text x="97" y="246">C01</text><text x="157" y="246">C02</text><text x="217" y="246">C03</text>
+    <text x="277" y="246">C04</text><text x="337" y="246">C05</text><text x="397" y="246">C06</text>
+    <text x="457" y="246" fill="var(--accent)">A01</text><text x="517" y="246" fill="var(--accent)">A02</text>
+    <text x="577" y="246" fill="var(--accent)">GATE</text><text x="637" y="246" fill="var(--accent)">A04</text>
+    <text x="697" y="246" fill="var(--accent)">A05</text>
+    <text x="757" y="246">R01</text><text x="817" y="246">R02</text><text x="877" y="246">R03</text>
+    <text x="937" y="246">T01</text><text x="997" y="246">T02</text><text x="1057" y="246">T03</text>
+    <text x="1117" y="246">CI</text>
+  </g>
+
+  <text x="32" y="266" font-size="8.8" fill="var(--muted)" class="mono">C: Framing &amp; Recon · A/GATE: Accessibility, Slop, Functional, Dead-Click &amp; Schema · R: Repair &amp; Tests · T/CI: Telemetry &amp; Drift</text>
+</svg>

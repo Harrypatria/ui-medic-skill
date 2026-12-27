@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" width="1200" height="412" role="img" aria-labelledby="rad-title rad-desc">
+  <title id="rad-title">Operating Modes and Supported Harnesses</title>
+  <desc id="rad-desc">Concentric 270 degree radial bar chart of UI Medic audit coverage paired with a two-column ledger of operating modes and 10 supported agent harnesses.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      .rad-arc {
+        fill: none;
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: radDraw 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes radDraw {
+        0% { stroke-dashoffset: 100; opacity: 0.2; }
+        22% { stroke-dashoffset: 0; opacity: 1; }
+        78% { stroke-dashoffset: 0; opacity: 1; }
+        94% { stroke-dashoffset: 100; opacity: 0.2; }
+        100% { stroke-dashoffset: 100; opacity: 0.2; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rad-arc {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Editorial Header -->
+  <text x="32" y="42" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">MODES &amp; HARNESSES</text>
+  <text x="1168" y="40" text-anchor="end" font-size="10.2" font-weight="500" fill="var(--muted)" class="mono">PORTABLE MARKDOWN · 10 HOST AGENTS</text>
+  <line x1="32" y1="54" x2="1168" y2="54" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Left Half: Exact Concentric 270 deg Radial Bar Chart (cx=244, cy=224, step=20, stroke=9.5) -->
+  <!-- 270 deg starts at 12 o'clock (244, cy-R) clockwise to 9 o'clock (244-R, cy) -->
+  <!-- Using pathLength="100" for crisp normalized draws! -->
+  <g>
+    <text x="32" y="80" font-size="9" font-weight="600" letter-spacing="0.08em" fill="var(--muted)" class="mono">SUBSKILL CONCENTRATION (25 TOTAL)</text>
+
+    <!-- Background 270 deg tracks (r = 128, 108, 88, 68, 48) -->
+    <g fill="none" stroke="var(--track)" stroke-width="9.5" stroke-linecap="round">
+      <path d="M 244 96 A 128 128 0 1 1 116 224" />
+      <path d="M 244 116 A 108 108 0 1 1 136 224" />
+      <path d="M 244 136 A 88 88 0 1 1 156 224" />
+      <path d="M 244 156 A 68 68 0 1 1 176 224" />
+      <path d="M 244 176 A 48 48 0 1 1 196 224" />
+    </g>
+
+    <!-- Active Value Arcs (strictly within 0..270 deg, zero label collision) -->
+    <!-- r=128: Demo Findings 10/10 = 270 deg (100% of track) -->
+    <path d="M 244 96 A 128 128 0 1 1 116 224" stroke="var(--accent)" stroke-width="9.5" pathLength="100" class="rad-arc" />
+    <!-- r=108: Audit & Scan = 10 -> 240 deg (ends bottom-left 150.5, 278.0; exact 2x of 5) -->
+    <path d="M 244 116 A 108 108 0 1 1 150.5 278" stroke="var(--g1)" stroke-width="9.5" pathLength="100" class="rad-arc" style="animation-delay:0.1s" />
+    <!-- r=88: Frame & Design = 5 -> 120 deg (ends 320.2, 268.0) -->
+    <path d="M 244 136 A 88 88 0 0 1 320.2 268" stroke="var(--g2)" stroke-width="9.5" pathLength="100" class="rad-arc" style="animation-delay:0.2s" />
+    <!-- r=68: Repair & Test = 5 -> 120 deg (ends 302.9, 258.0) -->
+    <path d="M 244 156 A 68 68 0 0 1 302.9 258" stroke="var(--g3)" stroke-width="9.5" pathLength="100" class="rad-arc" style="animation-delay:0.3s" />
+    <!-- r=48: Telemetry & CI = 5 -> 120 deg (ends 285.6, 248.0) -->
+    <path d="M 244 176 A 48 48 0 0 1 285.6 248" stroke="var(--g4)" stroke-width="9.5" pathLength="100" class="rad-arc" style="animation-delay:0.4s" />
+
+    <!-- Center Readout -->
+    <text x="244" y="220" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">25</text>
+    <text x="244" y="234" text-anchor="middle" font-size="7.8" fill="var(--muted)" class="mono">SUBSKILLS</text>
+
+    <!-- Right-Aligned Label / Metric Pairs beside 12 o'clock (x = 232..365) -->
+    <g font-size="9.5" text-anchor="end">
+      <text x="230" y="99" font-weight="700" fill="var(--accent)" class="mono">Demo OK · 10/10</text>
+      <text x="230" y="119" font-weight="600" fill="var(--ink-2)" class="mono">Audit &amp; Scan · 10</text>
+      <text x="230" y="139" font-weight="600" fill="var(--ink-2)" class="mono">Frame &amp; Design · 5</text>
+      <text x="230" y="159" font-weight="600" fill="var(--ink-2)" class="mono">Repair &amp; Test · 5</text>
+      <text x="230" y="179" font-weight="600" fill="var(--ink-2)" class="mono">Telemetry &amp; CI · 5</text>
+    </g>
+
+    <text x="32" y="388" font-size="8.8" fill="var(--muted)" class="mono">Outer ring = 10/10 verified demo audit findings resolved</text>
+  </g>
+
+  <!-- 1px Vertical Divider -->
+  <line x1="484" y1="74" x2="484" y2="388" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Right Half: 2 Crisp Hairline Ledger Columns -->
+  <!-- Col 1: 5 Operating Modes (x = 514..852) -->
+  <g transform="translate(514, 0)">
+    <text x="0" y="80" font-size="9" font-weight="600" letter-spacing="0.08em" fill="var(--muted)" class="mono">OPERATING MODES (5)</text>
+    <line x1="0" y1="90" x2="340" y2="90" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 114)">
+      <text x="0" y="0" font-size="12" font-weight="700" fill="var(--ink)">01. Greenfield / vibe coding</text>
+      <text x="0" y="16" font-size="9.2" fill="var(--muted)" class="mono">brief, repo, local browser · slices &amp; tests</text>
+    </g>
+    <line x1="0" y1="142" x2="340" y2="142" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 166)">
+      <text x="0" y="0" font-size="12" font-weight="700" fill="var(--accent)">02. URL-only black-box</text>
+      <text x="0" y="16" font-size="9.2" fill="var(--muted)" class="mono">public URL · DOM, responsive, console</text>
+    </g>
+    <line x1="0" y1="194" x2="340" y2="194" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 218)">
+      <text x="0" y="0" font-size="12" font-weight="700" fill="var(--ink)">03. Authorised white-box</text>
+      <text x="0" y="16" font-size="9.2" fill="var(--muted)" class="mono">URL + repo · root-cause, patches, tests</text>
+    </g>
+    <line x1="0" y1="246" x2="340" y2="246" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 270)">
+      <text x="0" y="0" font-size="12" font-weight="700" fill="var(--ink)">04. Production intelligence</text>
+      <text x="0" y="16" font-size="9.2" fill="var(--muted)" class="mono">PostHog, Sentry, OTel · real-user friction</text>
+    </g>
+    <line x1="0" y1="298" x2="340" y2="298" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 322)">
+      <text x="0" y="0" font-size="12" font-weight="700" fill="var(--ink)">05. Continuous quality</text>
+      <text x="0" y="16" font-size="9.2" fill="var(--muted)" class="mono">CI/CD gates · regression trends &amp; drift</text>
+    </g>
+    <line x1="0" y1="350" x2="340" y2="350" stroke="var(--rule)" stroke-width="1" />
+
+    <text x="0" y="388" font-size="8.8" fill="var(--muted)" class="mono">Zero-install URL scan blocks all mutations</text>
+  </g>
+
+  <!-- Col 2: 10 Supported Harnesses (x = 886..1168) -->
+  <g transform="translate(886, 0)">
+    <text x="0" y="80" font-size="9" font-weight="600" letter-spacing="0.08em" fill="var(--muted)" class="mono">SUPPORTED HARNESSES (10)</text>
+    <line x1="0" y1="90" x2="282" y2="90" stroke="var(--rule)" stroke-width="1" />
+
+    <g font-size="11.5" font-weight="600" fill="var(--ink-2)">
+      <text x="0" y="116" fill="var(--accent)">Claude</text>
+      <text x="282" y="116" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">/ui-medic</text>
+      <line x1="0" y1="126" x2="282" y2="126" stroke="var(--rule)" stroke-width="1" />
+
+      <text x="0" y="146">Codex</text>
+      <text x="282" y="146" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">SKILL.md</text>
+      <line x1="0" y1="156" x2="282" y2="156" stroke="var(--rule)" stroke-width="1" />
+
+      <text x="0" y="176">Gemini</text>
+      <text x="282" y="176" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">SKILL.md</text>
+      <line x1="0" y1="186" x2="282" y2="186" stroke="var(--rule)" stroke-width="1" />
+
+      <text x="0" y="206">Cursor</text>
+      <text x="282" y="206" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">SKILL.md</text>
+      <line x1="0" y1="216" x2="282" y2="216" stroke="var(--rule)" stroke-width="1" />
+
+      <text x="0" y="236">OpenCode · Copilot</text>
+      <text x="282" y="236" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">portable</text>
+      <line x1="0" y1="246" x2="282" y2="246" stroke="var(--rule)" stroke-width="1" />
+
+      <text x="0" y="266">Antigravity · Hermes</text>
+      <text x="282" y="266" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">portable</text>
+      <line x1="0" y1="276" x2="282" y2="276" stroke="var(--rule)" stroke-width="1" />
+
+      <text x="0" y="296">Kimi · Muse</text>
+      <text x="282" y="296" text-anchor="end" font-size="9" fill="var(--muted)" class="mono">portable</text>
+      <line x1="0" y1="306" x2="282" y2="306" stroke="var(--rule)" stroke-width="1" />
+    </g>
+
+    <g transform="translate(0, 330)" font-size="9.5" fill="var(--muted)" class="mono">
+      <text x="0" y="0" fill="var(--ink)">Standard: agentskills.io</text>
+      <text x="0" y="16">Runtime: Python 3.11 + Playwright</text>
+      <text x="0" y="32">License: MIT</text>
+    </g>
+    <text x="0" y="388" font-size="8.8" fill="var(--muted)" class="mono">Host-adaptive tool inspection</text>
+  </g>
+</svg>

@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="pt-title pt-desc">
+  <title id="pt-title">Periodic Table of UI Medic</title>
+  <desc id="pt-desc">Stepped 10x4 periodic matrix cataloging 25 UI Medic subskills plus 3 core schemas and scripts with unique symbols and logical 01 to 28 ordering.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .tile-bar {
+        transform-box: fill-box;
+        transform-origin: left center;
+        transform: scaleX(1);
+        animation: barSweep 13s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .d1 { animation-delay: 0.06s; }
+      .d2 { animation-delay: 0.14s; }
+      .d3 { animation-delay: 0.22s; }
+      .d4 { animation-delay: 0.30s; }
+      .d5 { animation-delay: 0.38s; }
+      .d6 { animation-delay: 0.46s; }
+      .d7 { animation-delay: 0.54s; }
+
+      @keyframes barSweep {
+        0% { transform: scaleX(0.25); opacity: 0.45; }
+        20% { transform: scaleX(1); opacity: 1; }
+        80% { transform: scaleX(1); opacity: 1; }
+        94% { transform: scaleX(0.32); opacity: 0.5; }
+        100% { transform: scaleX(0.25); opacity: 0.45; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tile-bar {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Editorial Header -->
+  <text x="32" y="42" font-size="22" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">PERIODIC TABLE OF UI MEDIC</text>
+  <text x="1168" y="40" text-anchor="end" font-size="10" font-weight="500" fill="var(--muted)" class="mono">25 SUBSKILLS + 3 CORE GATES = 28 ELEMENTS</text>
+  <line x1="32" y1="54" x2="1168" y2="54" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Specimen Anatomy Key (left) + Exact Stacked Horizontal Domain Share Bar (right) -->
+  <g transform="translate(32, 68)">
+    <rect x="0" y="0" width="118" height="72" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+    <text x="8" y="14" font-size="8" fill="var(--accent)" class="mono">KEY</text>
+    <text x="110" y="14" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">GRP</text>
+    <text x="8" y="39" font-size="19" font-weight="800" fill="var(--accent)">Sy</text>
+    <text x="8" y="53" font-size="8.4" font-weight="600" fill="var(--ink-2)">Subskill Label</text>
+    <rect x="8" y="60" width="102" height="4" rx="1" fill="var(--accent)" fill-opacity="0.9" />
+
+    <g font-size="8.8" fill="var(--muted)" class="mono" transform="translate(132, 12)">
+      <text x="0" y="3">index #  /  family code</text>
+      <text x="0" y="21" fill="var(--ink-2)">unique 2-letter symbol</text>
+      <text x="0" y="39">short capability name</text>
+      <text x="0" y="54">inline coverage bar</text>
+    </g>
+  </g>
+
+  <g transform="translate(480, 74)">
+    <text x="0" y="8" font-size="8.8" font-weight="600" letter-spacing="0.06em" fill="var(--muted)" class="mono">FAMILY SHARE (EXACT: 5 + 6 + 7 + 5 + 5 = 28)</text>
+    <!-- Total bar = 688px: gap 3px x 4 = 12 -> 676px: 5/28=121, 6/28=145, 7/28=169, 5/28=121, 5/28=120 -->
+    <rect x="0" y="20" width="121" height="14" rx="2" fill="var(--g3)" fill-opacity="0.8" />
+    <rect x="124" y="20" width="145" height="14" rx="2" fill="var(--g2)" fill-opacity="0.85" />
+    <rect x="272" y="20" width="169" height="14" rx="2" fill="var(--accent)" fill-opacity="0.92" />
+    <rect x="444" y="20" width="121" height="14" rx="2" fill="var(--g1)" fill-opacity="0.8" />
+    <rect x="568" y="20" width="120" height="14" rx="2" fill="var(--g4)" fill-opacity="0.85" />
+    <g font-size="8.6" fill="var(--muted)" class="mono">
+      <text x="0" y="50">FRM (5)</text>
+      <text x="124" y="50">INS (6)</text>
+      <text x="272" y="50" fill="var(--accent)" font-weight="700">AUD + GATE (7)</text>
+      <text x="444" y="50">REP (5)</text>
+      <text x="568" y="50">TEL (5)</text>
+    </g>
+  </g>
+
+  <!-- 10x4 Stepped Matrix: col width 106, gap 8, x start 34; logical reading order 01..28, zero duplicate symbols -->
+  <g transform="translate(34, 162)">
+    <!-- Row 1 (y=0): FRM 01-02 (left shoulder) + GATE 16-17 (right shoulder) -->
+    <g transform="translate(0, 0)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">01</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">FRM</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Fr</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Product Brief</text>
+      <rect x="8" y="67" width="84" height="4" rx="1" fill="var(--g3)" class="tile-bar d1" />
+    </g>
+    <g transform="translate(114, 0)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">02</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">FRM</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Ar</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Architecture</text>
+      <rect x="8" y="67" width="76" height="4" rx="1" fill="var(--g3)" class="tile-bar d2" />
+    </g>
+
+    <g transform="translate(244, 24)">
+      <text x="322" y="14" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">Royal Blue highlights core Audit &amp; Schema Gates</text>
+      <text x="322" y="32" text-anchor="middle" font-size="8.8" fill="var(--muted)" class="mono">Every symbol is unique · ordered 01 to 28 by lifecycle family</text>
+    </g>
+
+    <g transform="translate(912, 0)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">16</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">GATE</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">Sc</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">finding.schema</text>
+      <rect x="8" y="67" width="90" height="4" rx="1" fill="var(--accent)" class="tile-bar d6" />
+    </g>
+    <g transform="translate(1026, 0)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">17</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">GATE</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">Us</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">url_scan.py</text>
+      <rect x="8" y="67" width="90" height="4" rx="1" fill="var(--accent)" class="tile-bar d7" />
+    </g>
+
+    <!-- Row 2 (y=92): FRM 03-05 | GATE 18 | TEL 24-25 -->
+    <g transform="translate(0, 92)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">03</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">FRM</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Ux</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Journey Flow</text>
+      <rect x="8" y="67" width="72" height="4" rx="1" fill="var(--g3)" class="tile-bar d1" />
+    </g>
+    <g transform="translate(114, 92)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">04</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">FRM</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Ui</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">UI Generation</text>
+      <rect x="8" y="67" width="78" height="4" rx="1" fill="var(--g3)" class="tile-bar d2" />
+    </g>
+    <g transform="translate(228, 92)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">05</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">FRM</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Dg</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Design Gov</text>
+      <rect x="8" y="67" width="80" height="4" rx="1" fill="var(--g2)" class="tile-bar d3" />
+    </g>
+    <g transform="translate(798, 92)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">18</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">GATE</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">An</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">annotate.py</text>
+      <rect x="8" y="67" width="86" height="4" rx="1" fill="var(--accent)" class="tile-bar d5" />
+    </g>
+    <g transform="translate(912, 92)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">24</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">TEL</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Dr</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Drift Monitor</text>
+      <rect x="8" y="67" width="68" height="4" rx="1" fill="var(--g4)" class="tile-bar d6" />
+    </g>
+    <g transform="translate(1026, 92)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">25</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">TEL</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Fb</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Feedback Loop</text>
+      <rect x="8" y="67" width="64" height="4" rx="1" fill="var(--g4)" class="tile-bar d7" />
+    </g>
+
+    <!-- Row 3 (y=184): INS 06-08 | AUD 12-15 | REP 19-20 -->
+    <g transform="translate(0, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">06</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">INS</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Rc</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">URL Recon</text>
+      <rect x="8" y="67" width="84" height="4" rx="1" fill="var(--g2)" class="tile-bar d1" />
+    </g>
+    <g transform="translate(114, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">07</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">INS</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Dm</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">DOM Inspect</text>
+      <rect x="8" y="67" width="82" height="4" rx="1" fill="var(--g2)" class="tile-bar d2" />
+    </g>
+    <g transform="translate(228, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">08</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">INS</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Nw</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Network Trace</text>
+      <rect x="8" y="67" width="76" height="4" rx="1" fill="var(--g2)" class="tile-bar d3" />
+    </g>
+    <g transform="translate(342, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">12</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">AUD</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">Ac</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">Accessibility</text>
+      <rect x="8" y="67" width="90" height="4" rx="1" fill="var(--accent)" class="tile-bar d3" />
+    </g>
+    <g transform="translate(456, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">13</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">AUD</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">Sl</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">Slop Detector</text>
+      <rect x="8" y="67" width="88" height="4" rx="1" fill="var(--accent)" class="tile-bar d4" />
+    </g>
+    <g transform="translate(570, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">14</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">AUD</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">Dc</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">Dead Clicks</text>
+      <rect x="8" y="67" width="90" height="4" rx="1" fill="var(--accent)" class="tile-bar d4" />
+    </g>
+    <g transform="translate(684, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+      <text x="8" y="15" font-size="8" fill="var(--accent)" class="mono">15</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--accent)" class="mono">AUD</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--accent)">Fn</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink)">Functional</text>
+      <rect x="8" y="67" width="88" height="4" rx="1" fill="var(--accent)" class="tile-bar d5" />
+    </g>
+    <g transform="translate(798, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">19</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">REP</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Pt</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Patch Builder</text>
+      <rect x="8" y="67" width="80" height="4" rx="1" fill="var(--g1)" class="tile-bar d5" />
+    </g>
+    <g transform="translate(912, 184)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">20</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">REP</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Pr</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">PR Workflow</text>
+      <rect x="8" y="67" width="74" height="4" rx="1" fill="var(--g1)" class="tile-bar d6" />
+    </g>
+
+    <!-- Row 4 (y=276): INS 09-11 | REP 21-23 | TEL 26-28 -->
+    <g transform="translate(0, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">09</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">INS</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Rp</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Responsive</text>
+      <rect x="8" y="67" width="84" height="4" rx="1" fill="var(--g2)" class="tile-bar d1" />
+    </g>
+    <g transform="translate(114, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">10</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">INS</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Vs</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Visual Audit</text>
+      <rect x="8" y="67" width="78" height="4" rx="1" fill="var(--g2)" class="tile-bar d2" />
+    </g>
+    <g transform="translate(228, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">11</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">INS</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Pf</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Perf Checks</text>
+      <rect x="8" y="67" width="72" height="4" rx="1" fill="var(--g2)" class="tile-bar d3" />
+    </g>
+    <g transform="translate(342, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">21</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">REP</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">St</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">State Check</text>
+      <rect x="8" y="67" width="84" height="4" rx="1" fill="var(--g1)" class="tile-bar d3" />
+    </g>
+    <g transform="translate(456, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">22</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">REP</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Rt</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Root Cause</text>
+      <rect x="8" y="67" width="82" height="4" rx="1" fill="var(--g1)" class="tile-bar d4" />
+    </g>
+    <g transform="translate(570, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">23</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">REP</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Rg</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Regression</text>
+      <rect x="8" y="67" width="86" height="4" rx="1" fill="var(--g1)" class="tile-bar d4" />
+    </g>
+    <g transform="translate(684, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">26</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">TEL</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Ph</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">PostHog Link</text>
+      <rect x="8" y="67" width="70" height="4" rx="1" fill="var(--g4)" class="tile-bar d5" />
+    </g>
+    <g transform="translate(798, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">27</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">TEL</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Sn</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">Sentry Errors</text>
+      <rect x="8" y="67" width="72" height="4" rx="1" fill="var(--g4)" class="tile-bar d6" />
+    </g>
+    <g transform="translate(912, 276)">
+      <rect width="106" height="82" rx="6" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.1" />
+      <text x="8" y="15" font-size="8" fill="var(--muted)" class="mono">28</text><text x="98" y="15" text-anchor="end" font-size="7.5" fill="var(--muted)" class="mono">TEL</text>
+      <text x="8" y="42" font-size="20" font-weight="800" fill="var(--ink)">Ot</text>
+      <text x="8" y="58" font-size="8.6" font-weight="600" fill="var(--ink-2)">OpenTelemetry</text>
+      <rect x="8" y="67" width="70" height="4" rx="1" fill="var(--g4)" class="tile-bar d7" />
+    </g>
+
+    <!-- Col 9 Summary Column aligned with Rows 3 & 4 -->
+    <g transform="translate(1026, 184)" font-size="8.4" fill="var(--muted)" class="mono">
+      <line x1="0" y1="8" x2="106" y2="8" stroke="var(--rule)" stroke-width="1" />
+      <text x="0" y="28" font-weight="700" fill="var(--ink-2)">TOTAL PACK</text>
+      <text x="0" y="48">25 subskills</text>
+      <text x="0" y="64">3 core gates</text>
+      <text x="0" y="80">10 harnesses</text>
+      <text x="0" y="96">5 modes</text>
+      <text x="0" y="112">MIT License</text>
+      <line x1="0" y1="128" x2="106" y2="128" stroke="var(--rule)" stroke-width="1" />
+      <text x="0" y="146" fill="var(--accent)">0 duplicate syms</text>
+    </g>
+  </g>
+
+  <!-- Compact Single-Line Footer Legend -->
+  <line x1="32" y1="532" x2="1168" y2="532" stroke="var(--rule)" stroke-width="1" />
+  <text x="32" y="549" font-size="8.8" fill="var(--muted)" class="mono">FRM Framing (5) · INS Inspection (6) · AUD/GATE Core Audits &amp; Schemas (7, Royal Blue) · REP Repair (5) · TEL Telemetry (5)</text>
+  <text x="1168" y="549" text-anchor="end" font-size="8.8" fill="var(--muted)" class="mono">skills/ + schemas/</text>
+</svg>

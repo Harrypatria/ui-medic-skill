@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="cj-title cj-desc">
+  <title id="cj-title">Claude AI /ui-medic Journey</title>
+  <desc id="cj-desc">Animated zero-JS chatbot journey showing /ui-medic user prompt, four sequential subskill thinking layers including the Royal Blue Evidence Gate, verified outcome panel, and Bezier annotations explaining why each subskill matters.</desc>
+  <defs>
+    <style>
+      :root {
+        --ink: #F4F4F5; --ink-2: #D4D4D8; --muted: #A1A1AA;
+        --rule: rgba(161,161,170,0.22); --track: rgba(161,161,170,0.14);
+        --node-bg: #0D1117; --sigil-bg: rgba(161,161,170,0.06);
+        --g1: #D4D4D8; --g2: #A1A1AA; --g3: #71717A; --g4: #52525B;
+        --accent: #3B82F6; --accent-hi: #93C5FD; --accent-soft: rgba(59,130,246,0.12);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ink: #09090B; --ink-2: #27272A; --muted: #52525B;
+          --rule: rgba(24,24,27,0.14); --track: rgba(24,24,27,0.08);
+          --node-bg: #FFFFFF; --sigil-bg: rgba(24,24,27,0.04);
+          --g1: #27272A; --g2: #52525B; --g3: #71717A; --g4: #A1A1AA;
+          --accent: #1D4ED8; --accent-hi: #3B82F6; --accent-soft: rgba(29,78,216,0.09);
+        }
+      }
+      text { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .cursor { animation: blink 1.1s step-end infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+      .step-s1 { animation: stepShow 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .step-s2 { animation: stepShow2 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .step-s3 { animation: stepShow3 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .step-s4 { animation: stepShow4 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .step-s5 { animation: stepShow5 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .step-s6 { animation: stepShow6 14s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+      .conn {
+        fill: none;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: connDraw 14s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .conn-l2 { animation-name: connDraw2; }
+      .conn-l3 { animation-name: connDraw3; }
+      .conn-l4 { animation-name: connDraw4; }
+
+      @keyframes stepShow { 0%, 2% { opacity: 0.25; } 10%, 84% { opacity: 1; } 96%, 100% { opacity: 0.25; } }
+      @keyframes stepShow2 { 0%, 5% { opacity: 0.18; } 14%, 84% { opacity: 1; } 96%, 100% { opacity: 0.18; } }
+      @keyframes stepShow3 { 0%, 8% { opacity: 0.18; } 18%, 84% { opacity: 1; } 96%, 100% { opacity: 0.18; } }
+      @keyframes stepShow4 { 0%, 11% { opacity: 0.18; } 22%, 84% { opacity: 1; } 96%, 100% { opacity: 0.18; } }
+      @keyframes stepShow5 { 0%, 14% { opacity: 0.18; } 26%, 84% { opacity: 1; } 96%, 100% { opacity: 0.18; } }
+      @keyframes stepShow6 { 0%, 17% { opacity: 0.18; } 30%, 84% { opacity: 1; } 96%, 100% { opacity: 0.18; } }
+
+      @keyframes connDraw { 0%, 6% { stroke-dashoffset: 100; opacity: 0.15; } 18%, 84% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: -100; opacity: 0.15; } }
+      @keyframes connDraw2 { 0%, 10% { stroke-dashoffset: 100; opacity: 0.15; } 22%, 84% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: -100; opacity: 0.15; } }
+      @keyframes connDraw3 { 0%, 14% { stroke-dashoffset: 100; opacity: 0.15; } 26%, 84% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: -100; opacity: 0.15; } }
+      @keyframes connDraw4 { 0%, 18% { stroke-dashoffset: 100; opacity: 0.15; } 30%, 84% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: -100; opacity: 0.15; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .step-s1, .step-s2, .step-s3, .step-s4, .step-s5, .step-s6, .conn {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+    <linearGradient id="cjGateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent)" />
+      <stop offset="100%" stop-color="var(--accent-hi)" />
+    </linearGradient>
+  </defs>
+
+  <!-- Editorial Header -->
+  <text x="28" y="40" font-size="21" font-weight="800" letter-spacing="-0.03em" fill="var(--ink)">CLAUDE AI · /ui-medic JOURNEY</text>
+  <text x="1172" y="38" text-anchor="end" font-size="9.6" font-weight="500" fill="var(--muted)" class="mono">PROMPT -&gt; THOUGHT LAYERS -&gt; GATE -&gt; PROOF</text>
+  <line x1="28" y1="52" x2="1172" y2="52" stroke="var(--rule)" stroke-width="1" />
+
+  <!-- Left Chat Window Panel (x = 28..704, y = 68..476) -->
+  <rect x="28" y="68" width="676" height="408" rx="8" fill="var(--sigil-bg)" stroke="var(--rule)" stroke-width="1.2" />
+  <line x1="28" y1="100" x2="704" y2="100" stroke="var(--rule)" stroke-width="1" />
+  <circle cx="46" cy="84" r="4" fill="var(--accent)" />
+  <text x="58" y="87.5" font-size="10.5" font-weight="700" fill="var(--ink)">Claude · ui-medic active</text>
+  <text x="688" y="87.5" text-anchor="end" font-size="8.8" font-weight="600" fill="var(--muted)" class="mono">25 SUBSKILLS</text>
+
+  <!-- 1. User Prompt Bubble (tight cursor alignment next to /ui-medic) -->
+  <g transform="translate(46, 114)" class="step-s1">
+    <rect width="640" height="54" rx="6" fill="var(--node-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text x="14" y="21" font-size="10.8" font-weight="700" fill="var(--accent)" class="mono">/ui-medic</text>
+    <rect x="78" y="11.5" width="5.5" height="11.5" fill="var(--accent)" class="cursor" />
+    <text x="92" y="21" font-size="11" font-weight="600" fill="var(--ink)">Audit analytics dashboard before/index.html and prove every fix.</text>
+    <text x="14" y="40" font-size="8.8" fill="var(--muted)" class="mono">desktop 1280x900 + mobile 390x844 · zero fabricated telemetry</text>
+  </g>
+
+  <!-- Vertical Timeline Spine -->
+  <line x1="68" y1="184" x2="68" y2="394" stroke="var(--rule)" stroke-width="1.2" stroke-dasharray="3 3" />
+
+  <!-- Layer 01: Observe & Classify -->
+  <g transform="translate(46, 182)" class="step-s2">
+    <circle cx="22" cy="22" r="10.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.4" />
+    <text x="22" y="25.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink-2)" class="mono">01</text>
+    <rect x="44" y="0" width="596" height="44" rx="6" fill="var(--node-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text x="58" y="17" font-size="9.2" font-weight="700" fill="var(--ink)" class="mono">UI-ACCESSIBILITY + UI-SLOP-DETECTOR</text>
+    <text x="626" y="17" text-anchor="end" font-size="8.2" fill="var(--muted)" class="mono">findings-before.json</text>
+    <text x="58" y="33" font-size="9.8" fill="var(--ink-2)">Flags #c4b5fd contrast failure, missing title/lang/viewport meta, bare % KPIs.</text>
+  </g>
+
+  <!-- Layer 02: Probe Interactions -->
+  <g transform="translate(46, 236)" class="step-s3">
+    <circle cx="22" cy="22" r="10.5" fill="var(--node-bg)" stroke="var(--g2)" stroke-width="1.4" />
+    <text x="22" y="25.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink-2)" class="mono">02</text>
+    <rect x="44" y="0" width="596" height="44" rx="6" fill="var(--node-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text x="58" y="17" font-size="9.2" font-weight="700" fill="var(--ink)" class="mono">UI-FUNCTIONAL + UI-DEAD-CLICK-DETECTION</text>
+    <text x="626" y="17" text-anchor="end" font-size="8.2" fill="var(--muted)" class="mono">capture.js</text>
+    <text x="58" y="33" font-size="9.8" fill="var(--ink-2)">Send invite click alters only a 2 px :active border. Zero DOM or network update.</text>
+  </g>
+
+  <!-- Layer 03: Deterministic Evidence Gate (Highlighted in Royal Blue) -->
+  <g transform="translate(46, 290)" class="step-s4">
+    <circle cx="22" cy="24" r="11.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+    <text x="22" y="27.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--accent)" class="mono">03</text>
+    <rect x="44" y="0" width="596" height="48" rx="6" fill="var(--accent-soft)" stroke="url(#cjGateGrad)" stroke-width="1.5" />
+    <text x="58" y="18" font-size="9.4" font-weight="700" fill="var(--accent)" class="mono">URL_SCAN.PY · EVIDENCE SCHEMA GATE</text>
+    <text x="626" y="18" text-anchor="end" font-size="8.6" font-weight="700" fill="var(--accent)" class="mono">EXIT 0 · before.scan.json</text>
+    <text x="58" y="35" font-size="9.8" fill="var(--ink)">3 static scanner findings locked. Every claim tagged Observed or Synthetic.</text>
+  </g>
+
+  <!-- Layer 04: Rebuild & Verify -->
+  <g transform="translate(46, 348)" class="step-s5">
+    <circle cx="22" cy="22" r="10.5" fill="var(--node-bg)" stroke="var(--g1)" stroke-width="1.4" />
+    <text x="22" y="25.2" text-anchor="middle" font-size="8" font-weight="700" fill="var(--ink)" class="mono">04</text>
+    <rect x="44" y="0" width="596" height="44" rx="6" fill="var(--node-bg)" stroke="var(--rule)" stroke-width="1" />
+    <text x="58" y="17" font-size="9.2" font-weight="700" fill="var(--ink)" class="mono">UI-RESPONSIVE + UI-STATE-VALIDATOR</text>
+    <text x="626" y="17" text-anchor="end" font-size="8.2" fill="var(--muted)" class="mono">after/index.html</text>
+    <text x="58" y="33" font-size="9.8" fill="var(--ink-2)">Mobile width 1230 px -&gt; 402 px. Idle, sending, sent, and aria-live error states.</text>
+  </g>
+
+  <!-- 3. Verified Response Panel -->
+  <g transform="translate(46, 404)" class="step-s6">
+    <rect width="640" height="58" rx="6" fill="var(--node-bg)" stroke="var(--accent)" stroke-width="1.2" />
+    <text x="14" y="20" font-size="9.4" font-weight="700" fill="var(--accent)" class="mono">VERIFIED RESPONSE · 10/10 FINDINGS OK</text>
+    <text x="626" y="20" text-anchor="end" font-size="8.8" font-weight="600" fill="var(--ink-2)" class="mono">scan: 3 -&gt; 0</text>
+    <line x1="14" y1="28" x2="626" y2="28" stroke="var(--rule)" stroke-width="1" />
+    <text x="14" y="45" font-size="8.6" fill="var(--muted)" class="mono">artifacts: findings-before.json · before.scan.json · after/index.html · after.scan.json</text>
+  </g>
+
+  <!-- Center Bezier Callout Connectors with Paired Start/End Anchor Dots (Gestalt connectedness) -->
+  <path d="M 686 204 C 730 204, 730 138, 772 138" stroke="var(--g3)" stroke-width="1.3" pathLength="100" class="conn" />
+  <path d="M 686 258 C 730 258, 730 226, 772 226" stroke="var(--g2)" stroke-width="1.3" pathLength="100" class="conn conn-l2" />
+  <path d="M 686 314 C 730 314, 730 314, 772 314" stroke="url(#cjGateGrad)" stroke-width="2" pathLength="100" class="conn conn-l3" />
+  <path d="M 686 370 C 730 370, 730 404, 772 404" stroke="var(--g2)" stroke-width="1.3" pathLength="100" class="conn conn-l4" />
+
+  <circle cx="686" cy="204" r="2.8" fill="var(--g3)" />
+  <circle cx="772" cy="138" r="2.8" fill="var(--g3)" />
+  <circle cx="686" cy="258" r="2.8" fill="var(--g2)" />
+  <circle cx="772" cy="226" r="2.8" fill="var(--g2)" />
+  <circle cx="686" cy="314" r="3.6" fill="var(--accent)" />
+  <circle cx="772" cy="314" r="3.6" fill="var(--accent)" />
+  <circle cx="686" cy="370" r="2.8" fill="var(--g2)" />
+  <circle cx="772" cy="404" r="2.8" fill="var(--g2)" />
+
+  <!-- Right Column: Unboxed Hairline-Divided Annotations (x = 786..1172) -->
+  <g transform="translate(786, 0)">
+    <text x="0" y="84" font-size="9" font-weight="700" letter-spacing="0.06em" fill="var(--muted)" class="mono">WHY SUBSKILLS MATTER (RATIONALE &amp; URGENCY)</text>
+    <line x1="0" y1="96" x2="386" y2="96" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 126)" class="step-s2">
+      <text x="0" y="0" font-size="11.5" font-weight="800" fill="var(--ink-2)" class="mono">A</text>
+      <text x="20" y="0" font-size="11.8" font-weight="700" fill="var(--ink)">Catches real WCAG &amp; slop defects</text>
+      <text x="20" y="18" font-size="10" fill="var(--muted)">Plain prompts praise pastel chrome and miss unreadable</text>
+      <text x="20" y="32" font-size="10" fill="var(--muted)">#c4b5fd text and bare percentage KPIs without baselines.</text>
+    </g>
+    <line x1="0" y1="178" x2="386" y2="178" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 212)" class="step-s3">
+      <text x="0" y="0" font-size="11.5" font-weight="800" fill="var(--ink-2)" class="mono">B</text>
+      <text x="20" y="0" font-size="11.8" font-weight="700" fill="var(--ink)">Proves dead clicks in the live DOM</text>
+      <text x="20" y="18" font-size="10" fill="var(--muted)">Static code reading skips empty-form clicks that produce</text>
+      <text x="20" y="32" font-size="10" fill="var(--muted)">no validation, no aria-live update, and no network call.</text>
+    </g>
+    <line x1="0" y1="264" x2="386" y2="264" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 298)" class="step-s4">
+      <text x="0" y="0" font-size="11.5" font-weight="800" fill="var(--accent)" class="mono">C</text>
+      <text x="20" y="0" font-size="11.8" font-weight="700" fill="var(--accent)">Blocks fabricated user telemetry</text>
+      <text x="20" y="18" font-size="10" fill="var(--ink-2)">URL-only scans cannot claim "27 users clicked Save."</text>
+      <text x="20" y="32" font-size="10" fill="var(--muted)">Every statement must carry a verified evidence label.</text>
+    </g>
+    <line x1="0" y1="354" x2="386" y2="354" stroke="var(--rule)" stroke-width="1" />
+
+    <g transform="translate(0, 388)" class="step-s5">
+      <text x="0" y="0" font-size="11.5" font-weight="800" fill="var(--ink-2)" class="mono">D</text>
+      <text x="20" y="0" font-size="11.8" font-weight="700" fill="var(--ink)">Confirms desktop &amp; mobile parity</text>
+      <text x="20" y="18" font-size="10" fill="var(--muted)">Re-running Playwright proves 390 px mobile reflow</text>
+      <text x="20" y="32" font-size="10" fill="var(--muted)">(1230 px -&gt; 402 px) and 0 static scanner regressions.</text>
+    </g>
+  </g>
+
+  <!-- Footer Rule -->
+  <line x1="28" y1="494" x2="1172" y2="494" stroke="var(--rule)" stroke-width="1" />
+  <text x="28" y="510" font-size="9" fill="var(--muted)" class="mono">Plain prompt skips A to D · /ui-medic enforces every layer before claiming done</text>
+  <text x="1172" y="510" text-anchor="end" font-size="9" font-weight="600" fill="var(--accent)" class="mono">npm install ui-medic-skill</text>
+</svg>
